@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "holger_retro") (type "KiCad") (uri "/Users/richardrothwell/git/MECB_video_mono/Kicad 10") (options "") (descr "HD6445 etc"))
+)

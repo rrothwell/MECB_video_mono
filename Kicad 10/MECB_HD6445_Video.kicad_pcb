@@ -2897,7 +2897,7 @@
 			(uuid "97cf80bb-99e1-454f-97ee-bad7be5197bc")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Connector_DIN.3dshapes/DIN41612_C_2x32_Male_Horizontal_THT.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_DIN.3dshapes/DIN41612_C_2x32_Male_Horizontal_THT.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9799,6 +9799,14 @@
 		)
 	)
 	(segment
+		(start 189.505 60.77)
+		(end 189.505 69.15)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "44444444-0000-0000-0000-000000000009")
+	)
+	(segment
 		(start 58.235 45.82)
 		(end 63.885 45.82)
 		(width 0.8)
@@ -9853,14 +9861,6 @@
 		(layer "F.Cu")
 		(net "+5V")
 		(uuid "44444444-0000-0000-0000-000000000008")
-	)
-	(segment
-		(start 189.505 60.77)
-		(end 189.505 69.15)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "44444444-0000-0000-0000-000000000009")
 	)
 	(segment
 		(start 189.505 69.15)

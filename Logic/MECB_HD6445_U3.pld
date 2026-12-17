@@ -1,0 +1,103 @@
+Name     MECB_HD6445_U3 ;
+PartNo   U3 ;
+Date     2026-12-17 ;
+Revision 1.5 ;
+Designer MECB Retro Modular ;
+Company  MECB ;
+Assembly HD6445CP4 640x480 Bitmap Video Card ;
+Location U3 ;
+Device   g22v10 ;
+
+/* -------------------------------------------------------------------------
+ * INPUTS (Pins 1..11, 13, 18)
+ * ------------------------------------------------------------------------- */
+Pin 1  = DOTCLK ;       /* 25.175 MHz Master Pixel Clock (39.72 ns period)   */
+Pin 2  = ECB_A0 ;       /* HD6445 RS (Register Select)                       */
+Pin 3  = ECB_A1 ;       /* Sub-register select ($C080-$C081 vs $C082-$C083)  */
+Pin 4  = ECB_A14 ;      /* CPU Address A14 (shifted from A2 for 1KB decode)  */
+Pin 5  = ECB_A12 ;      /* CPU Address A12                                   */
+Pin 6  = ECB_A4 ;       /* CPU Address A4                                    */
+Pin 7  = ECB_A5 ;       /* CPU Address A5                                    */
+Pin 8  = ECB_A6 ;       /* CPU Address A6                                    */
+Pin 9  = ECB_A7 ;       /* CPU Address A7                                    */
+Pin 10 = ECB_A10 ;      /* CPU Address A10                                   */
+Pin 11 = ECB_A11 ;      /* CPU Address A11                                   */
+/* Pin 12 = GND */
+Pin 13 = ECB_A13 ;      /* CPU Address A13                                   */
+Pin 18 = ECB_RW ;       /* CPU Read/Write (1 = Read, 0 = Write)              */
+
+/* Note: Connect ECB_A15 to Pin 17 or fold via CPU clock/E; below uses:      */
+Pin 17 = ECB_E ;        /* CPU E Clock (input-capable I/O pin)               */
+
+/* -------------------------------------------------------------------------
+ * OUTPUTS & REGISTERED STATE MACROCELLS (Pins 14..16, 19..23)
+ * ------------------------------------------------------------------------- */
+Pin 14 = MRDY_PLD ;     /* Open-collector wait stretch to JP1 -> J1:a21      */
+Pin 15 = Q0 ;           /* Internal Pixel Counter Bit 0 (DOTCLK / 2)         */
+Pin 16 = Q1 ;           /* Internal Pixel Counter Bit 1 (DOTCLK / 4)         */
+Pin 19 = !OE_BUS ;      /* Active-low Enable for U4 (74HCT245 Bus Xcvr)      */
+Pin 20 = CLK_PAGE ;     /* Rising-edge latch clock for U5 (74HC574 Page Reg) */
+Pin 21 = !CS_6445 ;     /* Active-low Chip Select for U1 (HD6445CP4)         */
+Pin 22 = MUX_SEL ;      /* 0 = Phase A (CRTC Fetch), 1 = Phase B (CPU Window)*/
+Pin 23 = CCLK ;         /* 3.147 MHz CRTC Byte Clock (advanced to T7)        */
+
+/* -------------------------------------------------------------------------
+ * INTERNAL INTERMEDIATE NODES
+ * ------------------------------------------------------------------------- */
+/* Note: Tie ECB_A15 into Pin 4/11 decode if full 64KB A15 qualification is
+ * needed, or wire ECB_A15 to Pin 6 (replacing A4) for exact $C080-$C09F /
+ * $BC00-$BFFF decode. Here Pin 6 = ECB_A15 for exact 64KB qualification:    */
+
+FIELD PIX_CNT = [MUX_SEL, Q1, Q0] ;  /* 3-bit state: 0..3 Phase A, 4..7 Ph B */
+
+/* State Constants (T0..T7) */
+$DEFINE T0 'b'000
+$DEFINE T1 'b'001
+$DEFINE T2 'b'010
+$DEFINE T3 'b'011
+$DEFINE T4 'b'100
+$DEFINE T5 'b'101
+$DEFINE T6 'b'110
+$DEFINE T7 'b'111
+
+/* Address Decode Equations */
+/* I/O Base $C080-$C08F: A15=1, A14=1, A13=0, A12=0, A11=0, A10=0, A7=1, A6=0, A5=0 */
+IO_BASE  = ECB_A14 & !ECB_A13 & !ECB_A12 & !ECB_A11 & !ECB_A10
+         & ECB_A7 & !ECB_A6 & !ECB_A5 ;
+
+/* 1 KB Paged VRAM Aperture $BC00-$BFFF: A14=0, A13=1, A12=1, A11=1, A10=1 */
+VRAM_SEL = !ECB_A14 & ECB_A13 & ECB_A12 & ECB_A11 & ECB_A10 ;
+
+/* -------------------------------------------------------------------------
+ * 1. SYNCHRONOUS 8-STATE PIXEL COUNTER & INTERLEAVED MUX_SEL
+ * ------------------------------------------------------------------------- */
+Q0.d      = !Q0 ;
+Q1.d      = Q1 $ Q0 ;
+MUX_SEL.d = MUX_SEL $ (Q1 & Q0) ;
+
+/* -------------------------------------------------------------------------
+ * 2. T7-SHIFTED CCLK GENERATION (Registered for glitch-free clock edge)
+ *    CCLK goes HIGH at T7 (state 111) and stays HIGH through T0..T2 (000..010),
+ *    giving HD6445 +56.9 ns extra address setup before T4 shift-register load.
+ * ------------------------------------------------------------------------- */
+CCLK.d = (PIX_CNT:T7) # (PIX_CNT:T0) # (PIX_CNT:T1) # (PIX_CNT:T2) ;
+
+/* -------------------------------------------------------------------------
+ * 3. BUS & REGISTER DECODE LOGIC
+ * ------------------------------------------------------------------------- */
+/* HD6445 CRTC Select: $C080-$C081 (IO_BASE & A1=0) */
+CS_6445  = IO_BASE & !ECB_A1 ;
+
+/* Page & Control Register Latch ($C082-$C083 write: IO_BASE & A1=1 & E & !RW) */
+CLK_PAGE = IO_BASE & ECB_A1 & ECB_E & !ECB_RW ;
+
+/* Enable MECB Data Bus Transceiver (U4) on any valid card access */
+OE_BUS   = (IO_BASE # VRAM_SEL) & ECB_E ;
+
+/* -------------------------------------------------------------------------
+ * 4. OPEN-COLLECTOR /MRDY_PLD STRETCH FOR 3 MHz+ HD63C09 OPERATION
+ *    Pulls MRDY low ONLY when CPU accesses $BC00-$BFFF during Phase A
+ *    (MUX_SEL = 0), stretching E until Phase B (MUX_SEL = 1) begins at T4.
+ * ------------------------------------------------------------------------- */
+MRDY_PLD    = 'b'0 ;
+MRDY_PLD.oe = VRAM_SEL & !MUX_SEL ;

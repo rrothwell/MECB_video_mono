@@ -1,0 +1,22 @@
+(footprint "PinHoles_1x06_P2.54mm" (version 20221018) (generator pcbnew)
+  (layer "F.Cu")
+  (attr through_hole)
+  (fp_text reference "REF**" (at 0 -4.04 unlocked) (layer "F.SilkS") hide
+      (effects (font (size 1 1) (thickness 0.1)))
+    (tstamp 47bc61b3-61c2-4a5b-8617-33773001d00d)
+  )
+  (fp_text value "PinHoles_1x06_P2.54mm" (at 0 -2.54 unlocked) (layer "F.Fab") hide
+      (effects (font (size 1 1) (thickness 0.15)))
+    (tstamp 550170b3-5e62-4974-a2c5-8f78661fd456)
+  )
+  (fp_text user "${REFERENCE}" (at 0 10.16 90) (layer "F.Fab") hide
+      (effects (font (size 1 1) (thickness 0.15)))
+    (tstamp c8e6d6a3-6c4c-4cbf-8773-2ca4a50c3f49)
+  )
+  (pad "1" thru_hole circle (at 0 0) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (tstamp c963513f-94c0-45cb-84fd-6019c96470fe))
+  (pad "2" thru_hole oval (at 0 2.54) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 8ddb2470-80a9-4591-a879-044abe396364))
+  (pad "3" thru_hole oval (at 0 5.08) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 109f4bf5-d069-452b-aaa2-495c7547baa9))
+  (pad "4" thru_hole oval (at 0 7.62) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 9f9afb8b-8660-4fda-888d-25bd7ba6007d))
+  (pad "5" thru_hole oval (at 0 10.16) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 7287a044-ec41-42fd-9c95-3a6f52430cf3))
+  (pad "6" thru_hole oval (at 0 12.7) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 2d6e1a39-b4e9-4c7f-8751-ad6ef50a171f))
+)

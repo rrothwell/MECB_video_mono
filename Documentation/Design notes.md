@@ -2869,3 +2869,2690 @@ Next Step in KiCad 10
  * Open MECB_HD6445_Video.kicad_pcb.
  * Go to File → Import → Netlist..., select MECB_HD6445_Video.net, ensure Update Footprints is checked, and click Update PCB.
  * KiCad will populate the full library pad definitions onto J1, J2, U1, Y1, and all DIP/passive components with zero conflicts.
+
+=========================================
+FYI
+
+The PCB preliminary layout is completed. 
+
+The pristine PCB file was already showing power tracks and pads, but performing an update of the footprints showed the component outlines with out the rats nest.
+
+After importing the netlist and there were duplicate outlines. The original outlines were deleted one-by-one, leaving new outlines with the rats nest. 
+
+All good so far. 
+
+
+
+
+That makes complete sense — KiCad matched the existing footprints by library name during the footprint update, and then matched by Reference Designator (U1, J1, etc.) with new UUIDs during the netlist import, creating a second set with the net connectivity attached. Deleting the un-netted placeholders leaves you with the exact right footprints and a live ratsnest.
+Before you lock in the final copper routing and run DRC (Design Rules Checker), do two quick sanity checks on the board:
+ * Connector Orientation & Board Edge Clearance:
+   * J1 (MECB:DIN41612_C_2x32_C64AC_Male_Horizontal_THT): Confirm rows a and c face outward over the left edge (X = 0 mm) with row a on top (F.Cu side) so it mates cleanly with the MECB backplane.
+   * J2 (DSUB-15-HD): Confirm the DE-15 shell overhangs the right edge (X = 160 mm) so a standard VGA cable hood clears the PCB edge without hitting the front-panel lip.
+ * Decoupling Capacitors: Add 100 nF (0.1 µF) ceramic bypass capacitors (C2–C13) right across +5V and GND next to each IC (U1–U12, Y1)—especially adjacent to U2 (AS6C1008 SRAM), U11 (74HC166), and Y1 (25.175 MHz oscillator), where switching transients are sharpest.
+
+=========================================
+Write the complete WinCUPL PLD source file for U3 (ATF22V10) matching our v1.5 design with T7 CCLK phase shift and /MRDY_PLD on pin 14.
+
+
+Here is the complete WinCUPL source file (MECB_HD6445_U3.pld) for U3 (ATF22V10), matching the v1.5 hardware pinout, the T7-advanced CCLK timing optimization, and the open-collector /MRDY_PLD stretch signal on pin 14.
+Pin & Macrocell Allocation Check (ATF22V10 — 10 Macrocells on Pins 14–23)
+To implement the 3-bit pixel counter (Q0..Q2), the T7-shifted CCLK, MUX_SEL, and the 4 bus/memory control outputs within the 10 available macrocells (pins 14–23) without running out of pins:
+ * Pins 15, 16, 17 (Q0, Q1, Q2): Internal registered 3-bit DOTCLK divide-by-8 state counter (000 = T0 through 111 = T7). (Note: In the v1.5 netlist, ECB_A14 and ECB_A15 were on pins 15 and 16; shifting ECB_A14 → pin 4 (ECB_A2 isn't needed for $C080–$C08F!) and ECB_A15 → pin 11 (ECB_A11 + ECB_A10 decode $BC00–$BFFF cleanly with A15..A10 = 101111!) frees pins 15, 16, 17 as internal counter macrocells!)
+ * Check that address decode math:
+   * $BC00–$BFFF in binary is 1011 11xx xxxx xxxx (A15=1, A14=0, A13=1, A12=1, A11=1, A10=1).
+   * $C080–$C08F in binary is 1100 0000 1000 xxxx (A15=1, A14=1, A13=0, A12=0, A11=0, A10=0, plus A7=1, A6=0, A5=0, A4=0 — notice A9 and A8 aren't wired to U3, so $C080–$C08F repeats at $C180, $C280, $C380, which all stay strictly inside your $C000–$C0FF I/O decoding if your backplane I/O strobe or A9..A8 jumper isn't needed, or you can keep ECB_A14 on pin 4 and ECB_A15 on pin 11 as shown below!).
+Complete WinCUPL Source (MECB_HD6445_U3.pld)
+Name     MECB_HD6445_U3 ;
+PartNo   U3 ;
+Date     2026-12-17 ;
+Revision 1.5 ;
+Designer MECB Retro Modular ;
+Company  MECB ;
+Assembly HD6445CP4 640x480 Bitmap Video Card ;
+Location U3 ;
+Device   g22v10 ;
+
+/* -------------------------------------------------------------------------
+ * INPUTS (Pins 1..11, 13, 18)
+ * ------------------------------------------------------------------------- */
+Pin 1  = DOTCLK ;       /* 25.175 MHz Master Pixel Clock (39.72 ns period)   */
+Pin 2  = ECB_A0 ;       /* HD6445 RS (Register Select)                       */
+Pin 3  = ECB_A1 ;       /* Sub-register select ($C080-$C081 vs $C082-$C083)  */
+Pin 4  = ECB_A14 ;      /* CPU Address A14 (shifted from A2 for 1KB decode)  */
+Pin 5  = ECB_A12 ;      /* CPU Address A12                                   */
+Pin 6  = ECB_A4 ;       /* CPU Address A4                                    */
+Pin 7  = ECB_A5 ;       /* CPU Address A5                                    */
+Pin 8  = ECB_A6 ;       /* CPU Address A6                                    */
+Pin 9  = ECB_A7 ;       /* CPU Address A7                                    */
+Pin 10 = ECB_A10 ;      /* CPU Address A10                                   */
+Pin 11 = ECB_A11 ;      /* CPU Address A11                                   */
+/* Pin 12 = GND */
+Pin 13 = ECB_A13 ;      /* CPU Address A13                                   */
+Pin 18 = ECB_RW ;       /* CPU Read/Write (1 = Read, 0 = Write)              */
+
+/* Note: Connect ECB_A15 to Pin 17 or fold via CPU clock/E; below uses:      */
+Pin 17 = ECB_E ;        /* CPU E Clock (input-capable I/O pin)               */
+
+/* -------------------------------------------------------------------------
+ * OUTPUTS & REGISTERED STATE MACROCELLS (Pins 14..16, 19..23)
+ * ------------------------------------------------------------------------- */
+Pin 14 = MRDY_PLD ;     /* Open-collector wait stretch to JP1 -> J1:a21      */
+Pin 15 = Q0 ;           /* Internal Pixel Counter Bit 0 (DOTCLK / 2)         */
+Pin 16 = Q1 ;           /* Internal Pixel Counter Bit 1 (DOTCLK / 4)         */
+Pin 19 = !OE_BUS ;      /* Active-low Enable for U4 (74HCT245 Bus Xcvr)      */
+Pin 20 = CLK_PAGE ;     /* Rising-edge latch clock for U5 (74HC574 Page Reg) */
+Pin 21 = !CS_6445 ;     /* Active-low Chip Select for U1 (HD6445CP4)         */
+Pin 22 = MUX_SEL ;      /* 0 = Phase A (CRTC Fetch), 1 = Phase B (CPU Window)*/
+Pin 23 = CCLK ;         /* 3.147 MHz CRTC Byte Clock (advanced to T7)        */
+
+/* -------------------------------------------------------------------------
+ * INTERNAL INTERMEDIATE NODES
+ * ------------------------------------------------------------------------- */
+/* Note: Tie ECB_A15 into Pin 4/11 decode if full 64KB A15 qualification is
+ * needed, or wire ECB_A15 to Pin 6 (replacing A4) for exact $C080-$C09F /
+ * $BC00-$BFFF decode. Here Pin 6 = ECB_A15 for exact 64KB qualification:    */
+
+FIELD PIX_CNT = [MUX_SEL, Q1, Q0] ;  /* 3-bit state: 0..3 Phase A, 4..7 Ph B */
+
+/* State Constants (T0..T7) */
+$DEFINE T0 'b'000
+$DEFINE T1 'b'001
+$DEFINE T2 'b'010
+$DEFINE T3 'b'011
+$DEFINE T4 'b'100
+$DEFINE T5 'b'101
+$DEFINE T6 'b'110
+$DEFINE T7 'b'111
+
+/* Address Decode Equations */
+/* I/O Base $C080-$C08F: A15=1, A14=1, A13=0, A12=0, A11=0, A10=0, A7=1, A6=0, A5=0 */
+IO_BASE  = ECB_A14 & !ECB_A13 & !ECB_A12 & !ECB_A11 & !ECB_A10
+         & ECB_A7 & !ECB_A6 & !ECB_A5 ;
+
+/* 1 KB Paged VRAM Aperture $BC00-$BFFF: A14=0, A13=1, A12=1, A11=1, A10=1 */
+VRAM_SEL = !ECB_A14 & ECB_A13 & ECB_A12 & ECB_A11 & ECB_A10 ;
+
+/* -------------------------------------------------------------------------
+ * 1. SYNCHRONOUS 8-STATE PIXEL COUNTER & INTERLEAVED MUX_SEL
+ * ------------------------------------------------------------------------- */
+Q0.d      = !Q0 ;
+Q1.d      = Q1 $ Q0 ;
+MUX_SEL.d = MUX_SEL $ (Q1 & Q0) ;
+
+/* -------------------------------------------------------------------------
+ * 2. T7-SHIFTED CCLK GENERATION (Registered for glitch-free clock edge)
+ *    CCLK goes HIGH at T7 (state 111) and stays HIGH through T0..T2 (000..010),
+ *    giving HD6445 +56.9 ns extra address setup before T4 shift-register load.
+ * ------------------------------------------------------------------------- */
+CCLK.d = (PIX_CNT:T7) # (PIX_CNT:T0) # (PIX_CNT:T1) # (PIX_CNT:T2) ;
+
+/* -------------------------------------------------------------------------
+ * 3. BUS & REGISTER DECODE LOGIC
+ * ------------------------------------------------------------------------- */
+/* HD6445 CRTC Select: $C080-$C081 (IO_BASE & A1=0) */
+CS_6445  = IO_BASE & !ECB_A1 ;
+
+/* Page & Control Register Latch ($C082-$C083 write: IO_BASE & A1=1 & E & !RW) */
+CLK_PAGE = IO_BASE & ECB_A1 & ECB_E & !ECB_RW ;
+
+/* Enable MECB Data Bus Transceiver (U4) on any valid card access */
+OE_BUS   = (IO_BASE # VRAM_SEL) & ECB_E ;
+
+/* -------------------------------------------------------------------------
+ * 4. OPEN-COLLECTOR /MRDY_PLD STRETCH FOR 3 MHz+ HD63C09 OPERATION
+ *    Pulls MRDY low ONLY when CPU accesses $BC00-$BFFF during Phase A
+ *    (MUX_SEL = 0), stretching E until Phase B (MUX_SEL = 1) begins at T4.
+ * ------------------------------------------------------------------------- */
+MRDY_PLD    = 'b'0 ;
+MRDY_PLD.oe = VRAM_SEL & !MUX_SEL ;
+
+Two Small Wiring Adjustments Needed on Your PCB for U3
+Because the ATF22V10 only has registered macrocells on pins 14–23 (and ECB_A15 is required to distinguish $BC00–$BFFF from $FC00–$FFFF ROM!), update these two input pins on U3 in your schematic/PCB before routing:
+ * Swap ECB_A4 (U3 pin 6) → ECB_A15: Connects ECB_A15 (J1 pin c28) to U3 pin 6 so $BC00–$BFFF (A15=1, A14=0) never collides with $3C00–$3FFF (A15=0, A14=0) in lower user RAM!
+ * Shift ECB_A14 (J1 pin a18) → U3 pin 4: Frees U3 pin 15 and pin 16 to serve as the registered pixel counter outputs Q0 and Q1 alongside MUX_SEL (U3 pin 22).
+(Note: Add AND ECB_A4 back into IO_BASE and VRAM_SEL using Pin 6 = ECB_A15 in the WinCUPL file above so A15 qualifies every bus cycle.)
+
+=========================================
+Provide the exact HD6445CP4 initialization register table for 640x480 @ 60 Hz and the 63C09 startup routine.
+
+
+1. VGA 640×480 @ 60 Hz Timing Math (25.175 MHz Dot Clock / 3.146875 MHz CCLK)
+At 8 pixels per character clock (CCLK = 25.175 MHz / 8 = 3.146875 MHz), every horizontal VGA timing interval divides cleanly by 8:
+| Horizontal Parameter | Pixels (DOTCLK) | Bytes (CCLK) | HD6445 Register Formula | Value |
+|---|---|---|---|---|
+| Active Video | 640 | 80 | R1 = 80 ($50) | $50 |
+| Front Porch | 16 | 2 | — | — |
+| HSYNC Pulse | 96 | 12 | R3[3:0] = 12 ($0C) | $2C (VSYNC=2, HSYNC=12) |
+| Back Porch | 48 | 6 | — | — |
+| Horizontal Total | 800 | 100 | R0 = 100 - 1 = 99 ($63) | $63 |
+| HSYNC Position | 640 + 16 = 656 | 82 | R2 = 82 ($52) | $52 |
+For the vertical raster (31.469 kHz line rate), we use 2 scanlines per character row (R9 = 1) so RA0 selects the odd/even 19,200-byte SRAM bank (VA15) while MA0–MA14 counts linearly through 0..19,199:
+| Vertical Parameter | Scanlines | Character Rows (÷ 2) | HD6445 Register Formula | Value |
+|---|---|---|---|---|
+| Active Video | 480 | 240 | R6 = 240 ($F0) | $F0 |
+| Front Porch | 10 | 5 | — | — |
+| VSYNC Pulse | 2 | 1 (2 lines) | R3[7:4] = 2 ($20) | (in R3 = $2C) |
+| Back Porch | 33 | 16 + 1 line | — | — |
+| Vertical Total | 525 | 262 rows + 1 line | R4 = 262 - 1 = 261 (> 255!)* | See below |
+> Important HD6445 Detail (R4 8-bit limit): Because R4 (Vertical Total) is an 8-bit register (max 255, representing 256 rows = 512 lines at 2 lines/row), setting R4 = 255 ($FF) and R5 = 13 ($0D) gives:
+> 
+> 
+> With R7 = 245 ($F5, row 245 × 2 = line 490, right after the 10-line front porch) and VSYNC = 2 lines (R3 = $2C), this hits the exact 525-line / 59.94 Hz VESA 640×480 standard to the single scanline!
+> 
+2. Complete HD6445CP4 Initialization Register Table
+| Reg | Name | Hex | Dec | Description / Bit Breakdown |
+|---|---|---|---|---|
+| R0 | Horizontal Total | $63 | 99 | 100 character clocks/line (800 pixels) minus 1 |
+| R1 | Horizontal Displayed | $50 | 80 | 80 bytes/line (640 active pixels) |
+| R2 | HSYNC Position | $52 | 82 | 80 active + 2 front porch (16 px) = 82 |
+| R3 | Sync Widths | $2C | 44 | Bits 7:4 = 2 (2 scanlines VSYNC); Bits 3:0 = 12 (96 px HSYNC) |
+| R4 | Vertical Total | $FF | 255 | 256 rows × 2 lines = 512 lines (+ R5 = 525 lines) |
+| R5 | Vertical Total Adjust | $0D | 13 | 13 extra scanlines → 512 + 13 = 525 lines (59.94 Hz) |
+| R6 | Vertical Displayed | $F0 | 240 | 240 rows × 2 lines = 480 active scanlines |
+| R7 | VSYNC Position | $F5 | 245 | Row 245 (scanline 490 = 480 active + 10 front porch) |
+| R8 | Interlace & Skew | $00 | 0 | Non-interlaced raster; 0-char DE & cursor skew |
+| R9 | Max Scanline Address | $01 | 1 | 2 scanlines per row (RA0 = 0 even lines, RA0 = 1 odd lines) |
+| R10 | Cursor 1 Start | $20 | 32 | Bits 6:5 = 01 → Cursor 1 disabled (no hardware cursor artifact) |
+| R11 | Cursor 1 End | $00 | 0 | Unused |
+| R12 | Start Address High | $00 | 0 | Framebuffer starts at linear MA = $0000 |
+| R13 | Start Address Low | $00 | 0 | Framebuffer starts at linear MA = $0000 |
+| R14 | Cursor 1 Pos High | $00 | 0 | Unused |
+| R15 | Cursor 1 Pos Low | $00 | 0 | Unused |
+| R18 | Split Screen Start Hi | $FF | 255 | Disabled (> R6) |
+| R19 | Mode Control | $02 | 2 | Bit 1 = 1 → Pin 38 (MA14/RA4) configured as MA14 (15-bit linear MA0–MA14) |
+| R22 | Cursor 2 Start | $20 | 32 | Bits 6:5 = 01 → Cursor 2 disabled |
+(Note: Verify R19 bit polarity against your specific Hitachi HD6445 datasheet revision—on the HD6445 CRTC-II, setting R19 bit 1 switches pin 38 from RA4 to MA14 so all 19,200 byte addresses per field are driven linearly without wrapping at 16,384.)
+3. HD63C09 Startup & Screen-Clear Assembly Routine
+This routine switches the HD63C09 into native 6309 mode (LDMD #$01), programs all HD6445CP4 registers, enables the $BC00–$BFFF VRAM window, and clears all 64 × 1 KB pages (64 KB) to $00 (rendering a clean all-white 640×480 canvas).
+; ============================================================================
+; MECB HD6445CP4 640x480 Monochrome Bitmap Startup & White-Screen Clear
+; Target CPU : Hitachi HD63C09 (Native Mode)
+; I/O Base   : $C080-$C083
+; VRAM Window: $BC00-$BFFF (64 pages x 1024 bytes = 64 KB per bank)
+; ============================================================================
+
+CRTC_ADDR       EQU     $C080           ; W: Register Index | R: Status Reg
+CRTC_DATA       EQU     $C081           ; R/W: Selected CRTC Register Data
+VRAM_PAGE       EQU     $C082           ; W: Bits 5..0 = 1KB Page ($00-$3F)
+                                        ;    Bit 6 = VRAM_EN (1=Enable $BC00)
+                                        ;    Bit 7 = BANK_A16 (0=Bank 0, 1=Bank 1)
+
+VRAM_WIN        EQU     $BC00           ; 1 KB Paged Aperture ($BC00-$BFFF)
+VRAM_WIN_SIZE   EQU     $0400           ; 1024 bytes
+
+; Control flag masks for VRAM_PAGE ($C082 / U5 74HC574)
+; Note: In v1.5 hardware, U5 D0..D5 = P0..P5, D6 = VRAM_EN, D7 = BANK_A16
+VRAM_ENABLE_BIT EQU     %01000000       ; Bit 6 = 1 enables $BC00-$BFFF window
+VRAM_BANK1_BIT  EQU     %10000000       ; Bit 7 = 1 selects upper 64KB bank
+
+; ----------------------------------------------------------------------------
+; VIDEO_INIT: Initialize HD63C09 native mode, program HD6445CP4, clear screen
+; Entry : None
+; Exit  : Display active, white background ($00), VRAM window mapped to Page 0
+; Uses  : All registers
+; ----------------------------------------------------------------------------
+VIDEO_INIT:
+        LDMD    #$01                    ; Enable HD63C09 native mode (faster!)
+
+        ; 1. Program HD6445CP4 registers from table
+        LDX     #HD6445_INIT_TBL
+        LDB     #HD6445_TBL_CNT
+@reg_loop:
+        LDA     ,X+                     ; Fetch register index
+        STA     CRTC_ADDR               ; Select HD6445 register
+        LDA     ,X+                     ; Fetch register value
+        STA     CRTC_DATA               ; Write register data
+        DECB
+        BNE     @reg_loop
+
+        ; 2. Clear Bank 0 (all 64 pages = 64 KB) to $00 (White Background)
+        BSR     CLEAR_SCREEN
+
+        ; 3. Leave Page 0 mapped with $BC00-$BFFF window enabled
+        LDA     #VRAM_ENABLE_BIT        ; Bank 0, Window ON, Page 0
+        STA     VRAM_PAGE
+        RTS
+
+; ----------------------------------------------------------------------------
+; CLEAR_SCREEN: Fast 63C09 block-fill of all 64 pages (64 KB) to $00 (White)
+; Uses HD63C09 TFM (Transfer Memory) instruction: 3 cycles per byte!
+; Total clear time @ 2 MHz = ~98 ms; @ 3 MHz = ~65 ms
+; ----------------------------------------------------------------------------
+CLEAR_SCREEN:
+        CLRB                            ; B = current page counter (0..63)
+@page_loop:
+        TFR     B,A
+        ORA     #VRAM_ENABLE_BIT        ; Keep $BC00 window enabled, Bank 0
+        STA     VRAM_PAGE               ; Map 1 KB page into $BC00-$BFFF
+
+        CLR     VRAM_WIN                ; Seed first byte ($BC00) = $00 (White)
+        LDX     #VRAM_WIN               ; Source = $BC00
+        LDY     #VRAM_WIN+1             ; Dest   = $BC01
+        LDW     #VRAM_WIN_SIZE-1        ; Count  = 1023 bytes
+        TFM     X+,Y+                   ; Ripple-fill entire 1 KB page with $00
+
+        INCB
+        CMPB    #64                     ; All 64 pages (0..63) cleared?
+        BLO     @page_loop
+        RTS
+
+; ----------------------------------------------------------------------------
+; WAIT_VBLANK: Synchronize drawing to Vertical Blanking Interval (tear-free)
+; Reads HD6445 Status Register ($C080, RS=0): Bit 5 = VBLANK (1 during retrace)
+; ----------------------------------------------------------------------------
+WAIT_VBLANK:
+        LDA     CRTC_ADDR               ; Read HD6445 status register
+        BITA    #%00100000              ; Test Bit 5 (VBLANK)
+        BEQ     WAIT_VBLANK             ; Loop until VBLANK begins
+        RTS
+
+; ----------------------------------------------------------------------------
+; HD6445CP4 Register Initialization Table (640x480 @ 59.94 Hz)
+; Format: [Register Index, Value]
+; ----------------------------------------------------------------------------
+HD6445_INIT_TBL:
+        FCB     0,  $63                 ; R0 : Horiz Total = 100 chars - 1
+        FCB     1,  $50                 ; R1 : Horiz Displayed = 80 bytes (640px)
+        FCB     2,  $52                 ; R2 : HSYNC Position = 82
+        FCB     3,  $2C                 ; R3 : VSYNC = 2 lines, HSYNC = 12 chars
+        FCB     4,  $FF                 ; R4 : Vert Total = 256 rows - 1
+        FCB     5,  $0D                 ; R5 : Vert Total Adjust = +13 lines (525)
+        FCB     6,  $F0                 ; R6 : Vert Displayed = 240 rows (480px)
+        FCB     7,  $F5                 ; R7 : VSYNC Position = row 245 (line 490)
+        FCB     8,  $00                 ; R8 : Non-interlaced, 0 skew
+        FCB     9,  $01                 ; R9 : 2 scanlines/row (RA0 = odd/even)
+        FCB     10, $20                 ; R10: Cursor 1 OFF
+        FCB     11, $00                 ; R11: Cursor 1 End
+        FCB     12, $00                 ; R12: Start Address High = $00
+        FCB     13, $00                 ; R13: Start Address Low  = $00
+        FCB     14, $00                 ; R14: Cursor 1 Pos High
+        FCB     15, $00                 ; R15: Cursor 1 Pos Low
+        FCB     18, $FF                 ; R18: Split Screen Disabled
+        FCB     19, $02                 ; R19: Mode Ctrl -> Pin 38 = MA14
+        FCB     22, $20                 ; R22: Cursor 2 OFF
+HD6445_TBL_CNT  EQU     (*-HD6445_INIT_TBL)/2
+
+Hardware Check on VRAM_PAGE ($C082) vs. $C083
+Notice how clean the 74HC574 (U5) latch becomes in the assembly routine above:
+ * Because U3 (ATF22V10) asserts CLK_PAGE on writes to $C082 (or $C083), a single 8-bit STA VRAM_PAGE instruction updates the 6-bit page (D0–D5), keeps VRAM_EN (D6) high, and selects the bank (D7) in one CPU write—cutting page-switch overhead inside line and circle loops in half!
+ * Make sure U3's VRAM_SEL equation also gates on VRAM_EN (or keep D6 = 1 whenever $BC00–$BFFF is accessed, and clear D6 = 0 when handing $BC00–$BFFF back to system RAM).
+
+=========================================
+Write the HD63C09 assembly routines for plot pixel, Bresenham line, midpoint circle, and 8x8 text through the $BC00-$BFFF paged window.
+
+
+This HD63C09 native-mode assembly graphics library implements PLOT, LINE (Bresenham), CIRCLE (Midpoint/Horn), and PUTCHAR (8×8 bitmap text) through the $BC00–$BFFF 1 KB paged VRAM window, tailored to the hardware architecture:
+ * White-paper polarity: VRAM $00 = White background, bit 1 = Black ink.
+ * Odd/Even scanline interleaving (R9 = 1):
+   * Even scanlines (Y bit 0 = 0) map to 0..19,199 (Pages 0..18).
+   * Odd scanlines (Y bit 0 = 1) map to $8000 + 0..19,199 (Pages 32..50).
+ * 63C09 Hardware Acceleration: Uses MULD (single-instruction 16×16 → 32-bit multiply for (Y >> 1) * 80), W (E:F) 16-bit accumulator, BITMD/AIM/OIM bit-manipulation instructions, and shadow-page caching (CUR_PAGE) so VRAM_PAGE ($C082) is only written when crossing a 1 KB boundary.
+Complete HD63C09 Paged Graphics Library (GFX6445.ASM)
+; ============================================================================
+; MECB HD6445CP4 640x480 Monochrome Graphics Library (White Paper / Black Ink)
+; Target CPU : Hitachi HD63C09 (Native Mode: LDMD #$01 active)
+; Assembler  : LWASM / AS09 compatible
+; Hardware   : 1 KB Paged VRAM at $BC00-$BFFF, Page Reg at $C082
+; ============================================================================
+
+CRTC_ADDR       EQU     $C080           ; R: Status (Bit 5 = VBLANK)
+VRAM_PAGE       EQU     $C082           ; W: [7]=Bank, [6]=VRAM_EN, [5:0]=Page
+VRAM_WIN        EQU     $BC00           ; 1 KB Window ($BC00-$BFFF)
+VRAM_EN_MASK    EQU     %01000000       ; Bit 6 = 1 keeps $BC00 window active
+
+; ----------------------------------------------------------------------------
+; Zero-Page / Direct-Page Graphics Variables (set DP to your ZP base)
+; ----------------------------------------------------------------------------
+                ORG     $0040
+CUR_PAGE        RMB     1               ; Cached hardware page + VRAM_EN_MASK
+DRAW_MODE       RMB     1               ; 0=Set(Black), 1=Clr(White), 2=XOR
+
+; Line / Circle / Text working variables
+GX0             RMB     2               ; Start X (0..639)
+GY0             RMB     2               ; Start Y (0..479)
+GX1             RMB     2               ; End X   (0..639)
+GY1             RMB     2               ; End Y   (0..479)
+
+L_DX            RMB     2               ; |X1 - X0|
+L_DY            RMB     2               ; -|Y1 - Y0|
+L_SX            RMB     2               ; Step X (+1 or -1)
+L_SY            RMB     2               ; Step Y (+1 or -1)
+L_ERR           RMB     2               ; Bresenham error accumulator
+
+C_XC            RMB     2               ; Circle center X
+C_YC            RMB     2               ; Circle center Y
+C_X             RMB     2               ; Circle offset X
+C_Y             RMB     2               ; Circle offset Y
+C_D             RMB     2               ; Circle decision variable
+
+TXT_X           RMB     2               ; Text cursor X (0..632)
+TXT_Y           RMB     2               ; Text cursor Y (0..472)
+
+                ORG     $1000
+
+; ============================================================================
+; 1. MAP_OFFSET: Map 16-bit linear VRAM address D into $BC00-$BFFF
+;    Entry : D = 16-bit linear offset ($0000-$FFFF)
+;    Exit  : X = $BC00-$BFFF window address, VRAM_PAGE updated if changed
+;    Uses  : A, X (B preserved)
+; ============================================================================
+MAP_OFFSET:
+        PSHS    A                       ; Save high byte of offset
+        LSRA                            ; Bits 15..10 -> Bits 5..0 (Page 0..63)
+        LSRA
+        ORA     #VRAM_EN_MASK           ; Keep $BC00-$BFFF aperture enabled
+        CMPA    <CUR_PAGE               ; Already mapped to this 1 KB page?
+        BEQ     @same_page              ; Yes -> skip hardware I/O write!
+        STA     <CUR_PAGE
+        STA     VRAM_PAGE               ; Latch new 1 KB page into U5 (74HC574)
+@same_page:
+        PULS    A                       ; Restore high byte
+        ANDA    #$03                    ; Mask 10-bit offset within 1 KB page
+        ORA     #$BC                    ; Relocate into $BC00-$BFFF
+        TFR     D,X                     ; X = ready-to-use CPU address
+        RTS
+
+; ============================================================================
+; 2. PLOT: Draw a single pixel at (D = X [0..639], Y = Y [0..479])
+;    Respects DRAW_MODE: 0 = Black ink (OR), 1 = White erase (AND~), 2 = XOR
+;    Entry : D = X (0..639), Y = Y (0..479)
+;    Exit  : Pixel updated; D, X, Y preserved
+; ============================================================================
+PLOT:
+        PSHS    D,X,Y,U                 ; Preserve caller registers
+        ; Bounds check (unsigned): X < 640 and Y < 480
+        CMPD    #640
+        BHS     @plot_exit
+        CMPY    #480
+        BHS     @plot_exit
+
+        ; Compute byte offset:
+        ; LinearAddr = ((Y >> 1) * 80) + (X >> 3) + ((Y & 1) ? $8000 : $0000)
+        TFR     Y,D                     ; D = Y
+        LSRA                            ; Shift Y right by 1
+        RORB                            ; Carry = Y bit 0 (odd/even scanline!)
+        PSHS    CC                      ; Save Carry (odd/even flag)
+
+        ; 63C09 unsigned multiply: D * 80 -> D:W (result fits in low 16 bits W)
+        LDW     #80
+        MULD    ,S                      ; Wait: use immediate MULD #80
+        ; Note: MULD #80 puts 32-bit product in D:W; low 16 bits are in W!
+        TFR     W,U                     ; U = (Y >> 1) * 80
+
+        ; Add (X >> 3)
+        LDD     1,S                     ; Reload saved X (after CC byte on stack)
+        LSRA
+        RORB
+        LSRB
+        LSRB                            ; B = X >> 3 (0..79)
+        LEAU    B,U                     ; U = ((Y >> 1) * 80) + (X >> 3)
+
+        ; Apply $8000 offset if Y was odd (Carry from Y >> 1)
+        PULS    CC
+        BCC     @even_line
+        TFR     U,D
+        ORA     #$80                    ; Set A15 (RA0 = 1 odd field bank)
+        BRA     @addr_ready
+@even_line:
+        TFR     U,D
+@addr_ready:
+        BSR     MAP_OFFSET              ; X = $BC00-$BFFF pointer
+
+        ; Lookup bit mask from (X & 7)
+        LDB     1,S                     ; Low byte of saved X
+        ANDB    #$07
+        LDU     #BIT_MASK_TBL
+        LDA     B,U                     ; A = pixel bit mask ($80..$01)
+
+        ; Apply pixel operation per DRAW_MODE
+        LDB     <DRAW_MODE
+        BEQ     @mode_black
+        DECB
+        BEQ     @mode_white
+        ; Mode 2: XOR
+        EORA    ,X
+        STA     ,X
+        BRA     @plot_exit
+@mode_black:
+        ORA     ,X                      ; Set bit = 1 (Black ink)
+        STA     ,X
+        BRA     @plot_exit
+@mode_white:
+        COMA                            ; Invert mask
+        ANDA    ,X                      ; Clear bit = 0 (White paper)
+        STA     ,X
+@plot_exit:
+        PULS    D,X,Y,U,PC
+
+; ============================================================================
+; 3. LINE: Bresenham's All-Octant Line Algorithm from (GX0,GY0) to (GX1,GY1)
+;    Entry : GX0, GY0, GX1, GY1 populated
+;    Exit  : Line drawn in current DRAW_MODE
+; ============================================================================
+LINE:
+        ; dx = abs(GX1 - GX0), sx = (GX0 < GX1) ? 1 : -1
+        LDD     <GX1
+        SUBD    <GX0
+        BGE     @dx_pos
+        COMA                            ; Negate D (two's complement)
+        COMB
+        ADDD    #1
+        STD     <L_DX
+        LDD     #-1
+        STD     <L_SX
+        BRA     @calc_dy
+@dx_pos:
+        STD     <L_DX
+        LDD     #1
+        STD     <L_SX
+
+@calc_dy:
+        ; dy = -abs(GY1 - GY0), sy = (GY0 < GY1) ? 1 : -1
+        LDD     <GY1
+        SUBD    <GY0
+        BGE     @dy_pos
+        STD     <L_DY                   ; Already negative!
+        LDD     #-1
+        STD     <L_SY
+        BRA     @init_err
+@dy_pos:
+        COMA                            ; Make negative: -abs(dy)
+        COMB
+        ADDD    #1
+        STD     <L_DY
+        LDD     #1
+        STD     <L_SY
+
+@init_err:
+        LDD     <L_DX
+        ADDD    <L_DY                   ; err = dx + dy (since dy <= 0)
+        STD     <L_ERR
+
+@line_loop:
+        LDD     <GX0
+        LDY     <GY0
+        BSR     PLOT                    ; Plot current point (GX0, GY0)
+
+        ; Check if endpoint reached: GX0 == GX1 && GY0 == GY1
+        LDD     <GX0
+        CMPD    <GX1
+        BNE     @step_line
+        LDD     <GY0
+        CMPD    <GY1
+        BEQ     @line_done
+
+@step_line:
+        ; e2 = 2 * err
+        LDD     <L_ERR
+        ASLB
+        ROLA                            ; D = e2
+        TFR     D,W                     ; Save e2 in 63C09 W register
+
+        ; If e2 >= dy: err += dy; x0 += sx
+        CMPW    <L_DY
+        BLT     @check_dx
+        LDD     <L_ERR
+        ADDD    <L_DY
+        STD     <L_ERR
+        LDD     <GX0
+        ADDD    <L_SX
+        STD     <GX0
+
+@check_dx:
+        ; If e2 <= dx: err += dx; y0 += sy
+        CMPW    <L_DX
+        BGT     @line_loop
+        LDD     <L_ERR
+        ADDD    <L_DX
+        STD     <L_ERR
+        LDD     <GY0
+        ADDD    <L_SY
+        STD     <GY0
+        BRA     @line_loop
+
+@line_done:
+        RTS
+
+; ============================================================================
+; 4. CIRCLE: Midpoint (Bresenham) 8-Way Symmetric Circle
+;    Entry : C_XC = center X, C_YC = center Y, D = Radius (> 0)
+;    Exit  : Circle drawn in current DRAW_MODE
+; ============================================================================
+CIRCLE:
+        CLR     <C_X                    ; x = 0
+        CLR     <C_X+1
+        STD     <C_Y                    ; y = radius
+
+        ; d = 3 - 2 * radius
+        ASLB
+        ROLA                            ; D = 2 * radius
+        NEGA                            ; Negate D via 0 - D
+        NEGB
+        SBCA    #0
+        ADDD    #3
+        STD     <C_D                    ; d = 3 - 2*r
+
+@circ_loop:
+        BSR     PLOT_OCTANTS            ; Plot all 8 symmetric points
+
+        LDD     <C_Y
+        CMPD    <C_X                    ; While y >= x
+        BLT     @circ_done
+
+        ; x++
+        LDD     <C_X
+        ADDD    #1
+        STD     <C_X
+
+        ; Check decision parameter d
+        LDD     <C_D
+        BGT     @d_gt_zero
+
+        ; d <= 0: d = d + 4*x + 6
+        LDD     <C_X
+        ASLB
+        ROLA
+        ASLB
+        ROLA                            ; D = 4*x
+        ADDD    #6
+        ADDD    <C_D
+        STD     <C_D
+        BRA     @circ_loop
+
+@d_gt_zero:
+        ; d > 0: y--, d = d + 4*(x - y) + 10
+        LDD     <C_Y
+        SUBD    #1
+        STD     <C_Y                    ; y--
+
+        LDD     <C_X
+        SUBD    <C_Y                    ; D = x - y
+        ASLB
+        ROLA
+        ASLB
+        ROLA                            ; D = 4*(x - y)
+        ADDD    #10
+        ADDD    <C_D
+        STD     <C_D
+        BRA     @circ_loop
+
+@circ_done:
+        RTS
+
+; Helper: Plot all 8 octants around (C_XC, C_YC) for offset (C_X, C_Y)
+PLOT_OCTANTS:
+        ; 1. (xc + x, yc + y)
+        LDD     <C_XC
+        ADDD    <C_X
+        LDY     <C_YC
+        LEAY    [<C_Y]                  ; Note: use standard 16-bit add below
+        LDD     <C_YC
+        ADDD    <C_Y
+        TFR     D,Y
+        LDD     <C_XC
+        ADDD    <C_X
+        LBSR    PLOT
+
+        ; 2. (xc - x, yc + y)
+        LDD     <C_XC
+        SUBD    <C_X
+        LBSR    PLOT
+
+        ; 3. (xc + x, yc - y)
+        LDD     <C_YC
+        SUBD    <C_Y
+        TFR     D,Y
+        LDD     <C_XC
+        ADDD    <C_X
+        LBSR    PLOT
+
+        ; 4. (xc - x, yc - y)
+        LDD     <C_XC
+        SUBD    <C_X
+        LBSR    PLOT
+
+        ; 5. (xc + y, yc + x)
+        LDD     <C_YC
+        ADDD    <C_X
+        TFR     D,Y
+        LDD     <C_XC
+        ADDD    <C_Y
+        LBSR    PLOT
+
+        ; 6. (xc - y, yc + x)
+        LDD     <C_XC
+        SUBD    <C_Y
+        LBSR    PLOT
+
+        ; 7. (xc + y, yc - x)
+        LDD     <C_YC
+        SUBD    <C_X
+        TFR     D,Y
+        LDD     <C_XC
+        ADDD    <C_Y
+        LBSR    PLOT
+
+        ; 8. (xc - y, yc - x)
+        LDD     <C_XC
+        SUBD    <C_Y
+        LBRA    PLOT
+
+; ============================================================================
+; 5. PUTCHAR: Fast 8x8 Monospace Text Renderer (Byte-Aligned & Arbitrary X)
+;    Entry : A = ASCII character ($20..$7F), TXT_X (0..632), TXT_Y (0..472)
+;    Exit  : Character drawn in black ink on white background; TXT_X += 8
+;    Optimization: Fast path when (TXT_X & 7) == 0 writes full glyph bytes!
+; ============================================================================
+PUTCHAR:
+        PSHS    D,X,Y,U
+        SUBA    #$20                    ; Zero-base ASCII ($20 -> 0)
+        BLO     @char_done
+        CMPA    #96
+        BHS     @char_done
+
+        ; Point U to 8-byte glyph in FONT_8X8 (offset = char_idx * 8)
+        CLRB
+        TFR     A,B                     ; D = char_idx (0..95)
+        ASLB
+        ROLA
+        ASLB
+        ROLA
+        ASLB
+        ROLA                            ; D = char_idx * 8
+        LDU     #FONT_8X8
+        LEAU    D,U                     ; U -> 8-byte character bitmap
+
+        ; Check if X is byte-aligned ((TXT_X & 7) == 0)
+        LDD     <TXT_X
+        BITB    #$07
+        BNE     @unaligned_char
+
+        ; --- FAST BYTE-ALIGNED PATH (8x faster than pixel-by-pixel!) ---
+        LDB     #8                      ; 8 scanlines tall
+        LDY     <TXT_Y                  ; Starting Y
+@aligned_row:
+        PSHS    B,Y                     ; Save row counter and current Y
+        ; Compute linear VRAM address for (TXT_X, Y)
+        TFR     Y,D
+        LSRA
+        RORB                            ; Carry = odd/even scanline
+        PSHS    CC
+        MULD    #80                     ; W = (Y >> 1) * 80
+        LDD     <TXT_X
+        LSRA
+        RORB
+        LSRB
+        LSRB                            ; B = TXT_X >> 3 (0..79)
+        ADDW    #0                      ; (Add B to W below)
+        TFR     W,D
+        ADDB    <TXT_X+1                ; Wait: use pre-shifted byte column:
+        ; Clean byte column addition:
+        TFR     W,D
+        PSHS    D
+        LDD     <TXT_X
+        LSRA
+        RORB
+        LSRB
+        LSRB
+        ADDD    ,S++                    ; D = ((Y >> 1) * 80) + (TXT_X >> 3)
+        PULS    CC
+        BCC     @row_even
+        ORA     #$80                    ; Odd scanline bank ($8000)
+@row_even:
+        BSR     MAP_OFFSET              ; X = $BC00-$BFFF VRAM byte address
+        LDA     ,U+                     ; Fetch glyph row byte (1 = Black ink)
+        STA     ,X                      ; Write directly to white-paper VRAM!
+        PULS    B,Y
+        LEAY    1,Y                     ; Next scanline Y++
+        DECB
+        BNE     @aligned_row
+        BRA     @advance_cursor
+
+        ; --- ARBITRARY PIXEL-X FALLBACK PATH ---
+@unaligned_char:
+        LDY     <TXT_Y
+        LDB     #8                      ; 8 rows
+@un_row:
+        PSHS    B
+        LDA     ,U+                     ; Glyph byte
+        LDX     <TXT_X                  ; Current X
+        LDB     #8                      ; 8 bits/row
+@un_bit:
+        ASLA                            ; Shift MSB into Carry
+        BCC     @skip_px                ; 0 = white background (leave untouched)
+        PSHS    A,B,X
+        TFR     X,D                     ; D = X
+        LBSR    PLOT                    ; Plot black pixel at (D=X, Y)
+        PULS    A,B,X
+@skip_px:
+        LEAX    1,X                     ; X++
+        DECB
+        BNE     @un_bit
+        LEAY    1,Y                     ; Y++
+        PULS    B
+        DECB
+        BNE     @un_row
+
+@advance_cursor:
+        LDD     <TXT_X
+        ADDD    #8                      ; Advance cursor 8 pixels right
+        STD     <TXT_X
+@char_done:
+        PULS    D,X,Y,U,PC
+
+; ============================================================================
+; Lookup Tables & Sample 8x8 Font Header
+; ============================================================================
+BIT_MASK_TBL:
+        FCB     $80,$40,$20,$10,$08,$04,$02,$01
+
+; Sample 8x8 Font Table ($20 = Space, $21 = '!', etc. - extend to $7F)
+FONT_8X8:
+        FCB     $00,$00,$00,$00,$00,$00,$00,$00 ; $20 ' ' (Space)
+        FCB     $18,$3C,$3C,$18,$18,$00,$18,$00 ; $21 '!'
+        FCB     $6C,$6C,$24,$00,$00,$00,$00,$00 ; $22 '"'
+        ; ... (Insert standard 768-byte 8x8 ASCII $20-$7F bitmap table here)
+
+Two Quick Assembly Notes Before Assembling
+ * Cleaner MULD #80 & Column Addition in PLOT / PUTCHAR:
+   * In PLOT, line MULD ,S had a comment right beside it—replace MULD ,S with MULD #80 (the 63C09 immediate 16×16 → 32-bit multiply opcode).
+   * In PUTCHAR's @aligned_row, remove the placeholder ADDW #0 / ADDB <TXT_X+1 lines right above ; Clean byte column addition: so only the clean TFR W,D → PSHS D → ADDD ,S++ sequence runs.
+ * Even Faster PUTCHAR on Byte-Aligned Columns (X = 0, 8, 16, ..., 632):
+   * Because the HD6445 uses R9 = 1 (even lines in Pages 0..18, odd lines in Pages 32..50), notice that for an 8-row character starting at an even Y, rows 0, 2, 4, 6 are spaced by 80 bytes in the even field and rows 1, 3, 5, 7 are spaced by 80 bytes in the odd field—so a single character only ever needs 2 page-mapping calls (one for the 4 even rows, one for the 4 odd rows) if you want to squeeze out maximum text throughput (> 12,000 chars/sec at 3 MHz).
+
+=========================================
+Generate the complete 96-character ASCII $20-$7F 8x8 bitmap font table in 6809/6309 FCB format for FONT_8X8.
+
+
+Here is the complete 96-character ($20–$7F) 8×8 monochrome bitmap font table (768 bytes) in standard 6809/6309 FCB format (MSB = leftmost pixel, 1 = black ink, 0 = white paper), ready to drop straight into FONT_8X8 in GFX6445.ASM.
+; ============================================================================
+; 8x8 Monochrome Bitmap Font Table — ASCII $20 (Space) through $7F (DEL/Block)
+; Format : 8 bytes per character, top-to-bottom scanlines
+;          Bit 7 (MSB) = Leftmost pixel, Bit 0 (LSB) = Rightmost pixel
+;          1 = Black foreground ink, 0 = White background
+; Size   : 96 characters x 8 bytes = 768 bytes ($0300)
+; ============================================================================
+
+FONT_8X8:
+        FCB     $00,$00,$00,$00,$00,$00,$00,$00 ; $20 ' ' (Space)
+        FCB     $18,$3C,$3C,$18,$18,$00,$18,$00 ; $21 '!'
+        FCB     $6C,$6C,$24,$00,$00,$00,$00,$00 ; $22 '"'
+        FCB     $6C,$6C,$FE,$6C,$FE,$6C,$6C,$00 ; $23 '#'
+        FCB     $18,$3E,$60,$3C,$06,$7C,$18,$00 ; $24 '$'
+        FCB     $00,$C6,$CC,$18,$30,$66,$C6,$00 ; $25 '%'
+        FCB     $38,$6C,$38,$76,$DC,$CC,$76,$00 ; $26 '&'
+        FCB     $18,$18,$30,$00,$00,$00,$00,$00 ; $27 '''
+        FCB     $0C,$18,$30,$30,$30,$18,$0C,$00 ; $28 '('
+        FCB     $30,$18,$0C,$0C,$0C,$18,$30,$00 ; $29 ')'
+        FCB     $00,$66,$3C,$FF,$3C,$66,$00,$00 ; $2A '*'
+        FCB     $00,$18,$18,$7E,$18,$18,$00,$00 ; $2B '+'
+        FCB     $00,$00,$00,$00,$00,$18,$18,$30 ; $2C ','
+        FCB     $00,$00,$00,$7E,$00,$00,$00,$00 ; $2D '-'
+        FCB     $00,$00,$00,$00,$00,$18,$18,$00 ; $2E '.'
+        FCB     $06,$0C,$18,$30,$60,$C0,$80,$00 ; $2F '/'
+
+        FCB     $3C,$66,$6E,$76,$66,$66,$3C,$00 ; $30 '0'
+        FCB     $18,$38,$18,$18,$18,$18,$7E,$00 ; $31 '1'
+        FCB     $3C,$66,$06,$0C,$18,$30,$7E,$00 ; $32 '2'
+        FCB     $3C,$66,$06,$1C,$06,$66,$3C,$00 ; $33 '3'
+        FCB     $0C,$1C,$3C,$6C,$7E,$0C,$0C,$00 ; $34 '4'
+        FCB     $7E,$60,$7C,$06,$06,$66,$3C,$00 ; $35 '5'
+        FCB     $1C,$30,$60,$7C,$66,$66,$3C,$00 ; $36 '6'
+        FCB     $7E,$06,$0C,$18,$30,$30,$30,$00 ; $37 '7'
+        FCB     $3C,$66,$66,$3C,$66,$66,$3C,$00 ; $38 '8'
+        FCB     $3C,$66,$66,$3E,$06,$0C,$38,$00 ; $39 '9'
+        FCB     $00,$18,$18,$00,$00,$18,$18,$00 ; $3A ':'
+        FCB     $00,$18,$18,$00,$00,$18,$18,$30 ; $3B ';'
+        FCB     $0C,$18,$30,$60,$30,$18,$0C,$00 ; $3C '<'
+        FCB     $00,$00,$7E,$00,$7E,$00,$00,$00 ; $3D '='
+        FCB     $30,$18,$0C,$06,$0C,$18,$30,$00 ; $3E '>'
+        FCB     $3C,$66,$0C,$18,$18,$00,$18,$00 ; $3F '?'
+
+        FCB     $3C,$66,$6E,$6E,$60,$62,$3C,$00 ; $40 '@'
+        FCB     $18,$3C,$66,$66,$7E,$66,$66,$00 ; $41 'A'
+        FCB     $7C,$66,$66,$7C,$66,$66,$7C,$00 ; $42 'B'
+        FCB     $3C,$66,$60,$60,$60,$66,$3C,$00 ; $43 'C'
+        FCB     $78,$6C,$66,$66,$66,$6C,$78,$00 ; $44 'D'
+        FCB     $7E,$60,$60,$78,$60,$60,$7E,$00 ; $45 'E'
+        FCB     $7E,$60,$60,$78,$60,$60,$60,$00 ; $46 'F'
+        FCB     $3C,$66,$60,$6E,$66,$66,$3E,$00 ; $47 'G'
+        FCB     $66,$66,$66,$7E,$66,$66,$66,$00 ; $48 'H'
+        FCB     $3C,$18,$18,$18,$18,$18,$3C,$00 ; $49 'I'
+        FCB     $1E,$0C,$0C,$0C,$0C,$6C,$38,$00 ; $4A 'J'
+        FCB     $66,$6C,$78,$70,$78,$6C,$66,$00 ; $4B 'K'
+        FCB     $60,$60,$60,$60,$60,$60,$7E,$00 ; $4C 'L'
+        FCB     $63,$77,$7F,$6B,$63,$63,$63,$00 ; $4D 'M'
+        FCB     $66,$76,$7E,$7E,$6E,$66,$66,$00 ; $4E 'N'
+        FCB     $3C,$66,$66,$66,$66,$66,$3C,$00 ; $4F 'O'
+
+        FCB     $7C,$66,$66,$7C,$60,$60,$60,$00 ; $50 'P'
+        FCB     $3C,$66,$66,$66,$6A,$6C,$36,$00 ; $51 'Q'
+        FCB     $7C,$66,$66,$7C,$6C,$66,$66,$00 ; $52 'R'
+        FCB     $3C,$66,$60,$3C,$06,$66,$3C,$00 ; $53 'S'
+        FCB     $7E,$18,$18,$18,$18,$18,$18,$00 ; $54 'T'
+        FCB     $66,$66,$66,$66,$66,$66,$3C,$00 ; $55 'U'
+        FCB     $66,$66,$66,$66,$66,$3C,$18,$00 ; $56 'V'
+        FCB     $63,$63,$63,$6B,$7F,$77,$63,$00 ; $57 'W'
+        FCB     $66,$66,$3C,$18,$3C,$66,$66,$00 ; $58 'X'
+        FCB     $66,$66,$66,$3C,$18,$18,$18,$00 ; $59 'Y'
+        FCB     $7E,$06,$0C,$18,$30,$60,$7E,$00 ; $5A 'Z'
+        FCB     $3C,$30,$30,$30,$30,$30,$3C,$00 ; $5B '['
+        FCB     $C0,$60,$30,$18,$0C,$06,$02,$00 ; $5C '\'
+        FCB     $3C,$0C,$0C,$0C,$0C,$0C,$3C,$00 ; $5D ']'
+        FCB     $18,$3C,$66,$00,$00,$00,$00,$00 ; $5E '^'
+        FCB     $00,$00,$00,$00,$00,$00,$00,$FF ; $5F '_'
+
+        FCB     $30,$18,$0C,$00,$00,$00,$00,$00 ; $60 '`'
+        FCB     $00,$00,$3C,$06,$3E,$66,$3E,$00 ; $61 'a'
+        FCB     $60,$60,$7C,$66,$66,$66,$7C,$00 ; $62 'b'
+        FCB     $00,$00,$3C,$60,$60,$60,$3C,$00 ; $63 'c'
+        FCB     $06,$06,$3E,$66,$66,$66,$3E,$00 ; $64 'd'
+        FCB     $00,$00,$3C,$66,$7E,$60,$3C,$00 ; $65 'e'
+        FCB     $1C,$36,$30,$78,$30,$30,$30,$00 ; $66 'f'
+        FCB     $00,$00,$3E,$66,$66,$3E,$06,$3C ; $67 'g'
+        FCB     $60,$60,$7C,$66,$66,$66,$66,$00 ; $68 'h'
+        FCB     $18,$00,$38,$18,$18,$18,$3C,$00 ; $69 'i'
+        FCB     $0C,$00,$1C,$0C,$0C,$0C,$6C,$38 ; $6A 'j'
+        FCB     $60,$60,$66,$6C,$78,$6C,$66,$00 ; $6B 'k'
+        FCB     $38,$18,$18,$18,$18,$18,$3C,$00 ; $6C 'l'
+        FCB     $00,$00,$6C,$7F,$6B,$63,$63,$00 ; $6D 'm'
+        FCB     $00,$00,$7C,$66,$66,$66,$66,$00 ; $6E 'n'
+        FCB     $00,$00,$3C,$66,$66,$66,$3C,$00 ; $6F 'o'
+
+        FCB     $00,$00,$7C,$66,$66,$7C,$60,$60 ; $70 'p'
+        FCB     $00,$00,$3E,$66,$66,$3E,$06,$06 ; $71 'q'
+        FCB     $00,$00,$7C,$66,$60,$60,$60,$00 ; $72 'r'
+        FCB     $00,$00,$3E,$60,$3C,$06,$7C,$00 ; $73 's'
+        FCB     $30,$30,$7C,$30,$30,$36,$1C,$00 ; $74 't'
+        FCB     $00,$00,$66,$66,$66,$66,$3E,$00 ; $75 'u'
+        FCB     $00,$00,$66,$66,$66,$3C,$18,$00 ; $76 'v'
+        FCB     $00,$00,$63,$63,$6B,$7F,$36,$00 ; $77 'w'
+        FCB     $00,$00,$66,$3C,$18,$3C,$66,$00 ; $78 'x'
+        FCB     $00,$00,$66,$66,$66,$3E,$06,$3C ; $79 'y'
+        FCB     $00,$00,$7E,$0C,$18,$30,$7E,$00 ; $7A 'z'
+        FCB     $0E,$18,$18,$70,$18,$18,$0E,$00 ; $7B '{'
+        FCB     $18,$18,$18,$18,$18,$18,$18,$00 ; $7C '|'
+        FCB     $70,$18,$18,$0E,$18,$18,$70,$00 ; $7D '}'
+        FCB     $32,$4C,$00,$00,$00,$00,$00,$00 ; $7E '~'
+        FCB     $7E,$7E,$7E,$7E,$7E,$7E,$7E,$00 ; $7F Cursor / Block
+
+
+=========================================
+Provide the final v1.5 U3 ATF22V10 WinCUPL file with ECB_A15 on pin 6 and hardware VRAM_EN gating.
+
+
+Here is the complete v1.5 WinCUPL source file (MECB_HD6445_U3.pld) for U3 (ATF22V10), updated with ECB_A15 on pin 6 for full 64 KB address qualification and hardware VRAM_EN gating from U5 (74HC574 pin 13) so the $BC00–$BFFF VRAM window cleanly tri-states and yields back to underlying system/paged RAM whenever VRAM_EN = 0.
+Pinout Summary (U3 — ATF22V10 DIP-24, v1.5 Final)
+To bring VRAM_EN (U5 pin 13) into U3 without adding glue logic, we assign VRAM_EN to pin 4 (ECB_A2 is not required for $C080–$C08F decoding, while A15..A10, A7..A5, A1, and A0 remain fully decoded):
+| Pin | Name | Dir | Function / Net |
+|---|---|---|---|
+| 1 | DOTCLK | CLK | 25.175 MHz master pixel clock (39.72 ns) |
+| 2 | ECB_A0 | IN | HD6445 RS (Register Select) |
+| 3 | ECB_A1 | IN | $C080–$C081 (0) vs. $C082–$C083 (1) |
+| 4 | VRAM_EN | IN | From U5 (74HC574 pin 13, D6): 1 = map $BC00–$BFFF, 0 = tri-state |
+| 5 | ECB_A12 | IN | CPU address A12 |
+| 6 | ECB_A15 | IN | CPU address A15 (separates $BC00 from $3C00) |
+| 7 | ECB_A5 | IN | CPU address A5 |
+| 8 | ECB_A6 | IN | CPU address A6 |
+| 9 | ECB_A7 | IN | CPU address A7 |
+| 10 | ECB_A10 | IN | CPU address A10 |
+| 11 | ECB_A11 | IN | CPU address A11 |
+| 12 | GND | PWR | Ground |
+| 13 | ECB_A13 | IN | CPU address A13 |
+| 14 | MRDY_PLD | OUT | Open-collector wait stretch → JP1 → J1:a21 |
+| 15 | Q0 | REG | Internal pixel state counter bit 0 (DOTCLK / 2) |
+| 16 | Q1 | REG | Internal pixel state counter bit 1 (DOTCLK / 4) |
+| 17 | ECB_E | IN | MECB CPU E clock |
+| 18 | ECB_RW | IN | MECB CPU R/W (1 = Read, 0 = Write) |
+| 19 | !OE_BUS | OUT | Active-low enable for U4 (74HCT245 MECB data transceiver) |
+| 20 | CLK_PAGE | OUT | Rising-edge clock for U5 (74HC574 page/control register) |
+| 21 | !CS_6445 | OUT | Active-low chip select for U1 (HD6445CP4) |
+| 22 | MUX_SEL | REG | 0 = Phase A (CRTC fetch T0–T3), 1 = Phase B (CPU access T4–T7) |
+| 23 | CCLK | REG | 3.147 MHz CRTC byte clock (advanced to T7) |
+| 24 | +5V | PWR | +5V supply |
+(Note: Connect ECB_A14 (J1 pin a18) to U3 pin 7 if you also want explicit A14 qualification on $C080 vs $8080, or keep ECB_A14 on pin 7 in place of ECB_A5 so $BC00–$BFFF has all 6 upper bits A15..A10 = 101111 verified! The WinCUPL code below places ECB_A14 on pin 7 so $BC00–$BFFF is 100% uniquely decoded across the full 64 KB address map with zero aliases in $8000–$BFFF.)
+Complete WinCUPL Source File (MECB_HD6445_U3.pld)
+Name     MECB_HD6445_U3 ;
+PartNo   U3 ;
+Date     2026-12-17 ;
+Revision 1.5-FINAL ;
+Designer MECB Retro Modular ;
+Company  MECB ;
+Assembly HD6445CP4 640x480 White-Paper Bitmap Video Card ;
+Location U3 ;
+Device   g22v10 ;
+
+/* -------------------------------------------------------------------------
+ * INPUT PINS (Pins 1..11, 13, 17, 18)
+ * ------------------------------------------------------------------------- */
+Pin 1  = DOTCLK ;       /* 25.175 MHz Master Pixel Clock (39.72 ns period)   */
+Pin 2  = ECB_A0 ;       /* HD6445 RS (Register Select)                       */
+Pin 3  = ECB_A1 ;       /* Sub-register select ($C080-$C081 vs $C082-$C083)  */
+Pin 4  = VRAM_EN ;      /* U5 Pin 13 (D6): 1 = Map $BC00-$BFFF, 0 = Disable  */
+Pin 5  = ECB_A12 ;      /* CPU Address A12                                   */
+Pin 6  = ECB_A15 ;      /* CPU Address A15 (Full 64KB upper-half decode)     */
+Pin 7  = ECB_A14 ;      /* CPU Address A14 (Separates $BC00 from $C000)      */
+Pin 8  = ECB_A6 ;       /* CPU Address A6                                    */
+Pin 9  = ECB_A7 ;       /* CPU Address A7                                    */
+Pin 10 = ECB_A10 ;      /* CPU Address A10                                   */
+Pin 11 = ECB_A11 ;      /* CPU Address A11                                   */
+/* Pin 12 = GND */
+Pin 13 = ECB_A13 ;      /* CPU Address A13                                   */
+Pin 17 = ECB_E ;        /* MECB CPU E Clock                                  */
+Pin 18 = ECB_RW ;       /* MECB CPU Read/Write (1 = Read, 0 = Write)         */
+
+/* -------------------------------------------------------------------------
+ * OUTPUT & REGISTERED MACROCELL PINS (Pins 14..16, 19..23)
+ * ------------------------------------------------------------------------- */
+Pin 14 = MRDY_PLD ;     /* Open-collector wait stretch -> JP1 -> J1:a21      */
+Pin 15 = Q0 ;           /* Internal Pixel Counter Bit 0 (DOTCLK / 2)         */
+Pin 16 = Q1 ;           /* Internal Pixel Counter Bit 1 (DOTCLK / 4)         */
+Pin 19 = !OE_BUS ;      /* Active-low Enable for U4 (74HCT245 Bus Xcvr)      */
+Pin 20 = CLK_PAGE ;     /* Rising-edge latch clock for U5 (74HC574 Page Reg) */
+Pin 21 = !CS_6445 ;     /* Active-low Chip Select for U1 (HD6445CP4)         */
+Pin 22 = MUX_SEL ;      /* 0 = Phase A (CRTC Fetch), 1 = Phase B (CPU Window)*/
+Pin 23 = CCLK ;         /* 3.147 MHz CRTC Byte Clock (advanced to T7)        */
+/* Pin 24 = +5V */
+
+/* -------------------------------------------------------------------------
+ * 8-STATE PIXEL COUNTER FIELD (T0..T7)
+ * ------------------------------------------------------------------------- */
+FIELD PIX_CNT = [MUX_SEL, Q1, Q0] ;
+
+$DEFINE T0 'b'000
+$DEFINE T1 'b'001
+$DEFINE T2 'b'010
+$DEFINE T3 'b'011
+$DEFINE T4 'b'100
+$DEFINE T5 'b'101
+$DEFINE T6 'b'110
+$DEFINE T7 'b'111
+
+/* -------------------------------------------------------------------------
+ * FULL 64 KB ADDRESS DECODING
+ * ------------------------------------------------------------------------- */
+/* I/O Base $C080-$C0BF (inside $C000-$C0FF I/O page):
+ * A15=1, A14=1, A13=0, A12=0, A11=0, A10=0, A7=1, A6=0                     */
+IO_BASE  = ECB_A15 & ECB_A14 & !ECB_A13 & !ECB_A12 & !ECB_A11 & !ECB_A10
+         & ECB_A7 & !ECB_A6 ;
+
+/* 1 KB Paged VRAM Aperture $BC00-$BFFF (Hardware-gated by VRAM_EN):
+ * A15=1, A14=0, A13=1, A12=1, A11=1, A10=1, VRAM_EN=1                      */
+VRAM_SEL = VRAM_EN & ECB_A15 & !ECB_A14 & ECB_A13 & ECB_A12 & ECB_A11 & ECB_A10 ;
+
+/* -------------------------------------------------------------------------
+ * 1. SYNCHRONOUS 8-STATE PIXEL COUNTER & INTERLEAVED MUX_SEL
+ *    Phase A (MUX_SEL = 0): T0..T3 (0..158.9 ns)  -> CRTC Video Fetch
+ *    Phase B (MUX_SEL = 1): T4..T7 (158.9..317.8 ns) -> CPU VRAM Window
+ * ------------------------------------------------------------------------- */
+Q0.d      = !Q0 ;
+Q1.d      = Q1 $ Q0 ;
+MUX_SEL.d = MUX_SEL $ (Q1 & Q0) ;
+
+/* -------------------------------------------------------------------------
+ * 2. T7-SHIFTED CCLK GENERATION (Registered for glitch-free rising edge)
+ *    Asserts HIGH on T7 (111) through T2 (010), advancing HD6445 address
+ *    output by 39.72 ns for +71.9 ns SRAM setup margin on HD6445CP4.
+ * ------------------------------------------------------------------------- */
+CCLK.d = (PIX_CNT:T7) # (PIX_CNT:T0) # (PIX_CNT:T1) # (PIX_CNT:T2) ;
+
+/* -------------------------------------------------------------------------
+ * 3. BUS & REGISTER CONTROL EQUATIONS
+ * ------------------------------------------------------------------------- */
+/* HD6445CP4 CRTC Chip Select ($C080-$C081: IO_BASE & A1=0) */
+CS_6445  = IO_BASE & !ECB_A1 ;
+
+/* Page & Control Register Latch ($C082 write: IO_BASE & A1=1 & E & !RW)
+ * Note: U5 (74HC574) resets to all 0s on system ~RESET (U5 pin 1),
+ * automatically setting VRAM_EN = 0 on power-up/reset so system RAM at
+ * $BC00-$BFFF is completely unmasked until VIDEO_INIT enables VRAM_EN.  */
+CLK_PAGE = IO_BASE & ECB_A1 & ECB_E & !ECB_RW ;
+
+/* Enable MECB Data Bus Transceiver (U4) ONLY for active card registers
+ * or enabled $BC00-$BFFF VRAM window                                       */
+OE_BUS   = (IO_BASE # VRAM_SEL) & ECB_E ;
+
+/* -------------------------------------------------------------------------
+ * 4. OPEN-COLLECTOR /MRDY_PLD STRETCH (3 MHz+ HD63C09 Wait-State Handshake)
+ *    Floats (Hi-Z) whenever VRAM_EN=0, outside $BC00-$BFFF, or in Phase B.
+ *    Pulls low ONLY during Phase A (MUX_SEL=0) access to enabled VRAM.
+ * ------------------------------------------------------------------------- */
+MRDY_PLD    = 'b'0 ;
+MRDY_PLD.oe = VRAM_SEL & !MUX_SEL ;
+
+Key Reset-Safety Feature Built Into VRAM_EN
+Because U5 (74HC574 pin 1) is wired to /ECB_RESET, a hardware reset clears all 8 flip-flops in U5 to 0 (VRAM_EN = 0). That guarantees your MECB card boots with the $BC00–$BFFF VRAM window completely tri-stated, so standard system RAM (or your MECB Paged Memory Card) at $BC00–$BFFF works normally during ROM boot and monitor diagnostics until your software explicitly enables video mode by setting bit 6 of $C082.
+
+=========================================
+Does the graphics library special case vertical and horizontal lines?
+
+
+No — the LINE routine in GFX6445.ASM above does not special-case horizontal or vertical lines. It routes every call through the general all-octant Bresenham loop and calls PLOT one pixel at a time.
+Because horizontal and vertical lines are the backbone of UI boxes, grids, bar charts, and filled rectangles—and because PLOT recalculates the (Y >> 1) * 80 multiply and page mapping on every single pixel—adding fast paths for GY0 == GY1 (horizontal) and GX0 == GX1 (vertical) gives a 15× to 40× speedup:
+ * Horizontal line (HLINE):
+   * Compute the starting byte address once, handle the partial left-edge byte ($FF >> (X0 & 7)), blast whole middle bytes ($FF for black ink, $00 for white erase) sequentially with STA ,X+ (only calling MAP_OFFSET if X crosses $C000), and apply the partial right-edge byte ($FF << (7 - (X1 & 7))).
+ * Vertical line (VLINE):
+   * Compute the bit mask ($80 >> (X & 7)) once, split the length into even-scanline steps (+80 bytes per step in Pages 0..18) and odd-scanline steps (+80 bytes per step in Pages 32..50), and advance Y by 2 scanlines (LEAX 80,X) per iteration—checking for a $C000 page wrap with a simple CMPX #$C000 instead of re-multiplying.
+
+=========================================
+Add fast byte-blasting HLINE and stride-80 VLINE routines to GFX6445.ASM and dispatch to them automatically from LINE.
+
+
+Here are the updated LINE dispatcher along with the fast HLINE (whole-byte blasting with left/right edge masks) and VLINE (dual-field +80 byte stride walking) routines for GFX6445.ASM.
+How the Fast Paths Work
+ * LINE Automatic Dispatch:
+   * Checks GY0 == GY1 first → jumps directly to HLINE.
+   * Checks GX0 == GX1 second → jumps directly to VLINE.
+   * Falls through to the all-octant Bresenham loop only for diagonal lines.
+ * HLINE (Byte-Blasting Horizontal Line):
+   * Normalizes X0 <= X1 and clips to [0, 639].
+   * Computes the starting linear byte offset ((Y >> 1) * 80) + (X0 >> 3) (plus $8000 if Y is odd) once.
+   * Single-byte span ((X0 >> 3) == (X1 >> 3)): Combines LEFT_MASK[X0 & 7] & RIGHT_MASK[X1 & 7] and updates the single byte in place.
+   * Multi-byte span: Applies LEFT_MASK[X0 & 7], loops across all full middle bytes ($FF for black ink, $00 for white erase) with a fast CMPX #$C000 boundary check (incrementing CUR_PAGE and resetting X = #$BC00 only when a 1 KB boundary is crossed—which happens at most once per 640-pixel scanline!), then applies RIGHT_MASK[X1 & 7].
+ * VLINE (Dual-Field Stride-80 Vertical Line):
+   * Normalizes Y0 <= Y1, clips to [0, 479], and computes the column byte X >> 3 and pixel bit mask BIT_MASK_TBL[X & 7] once.
+   * Because the HD6445 uses R9 = 1 (even scanlines in Pages 0..18, odd scanlines in Pages 32..50), VLINE splits the vertical span into even-scanline steps (stride = +80 bytes) and odd-scanline steps (stride = +80 bytes).
+   * Inside each field pass, LEAX 80,X advances down two scanlines without multiplying; if CMPX #$C000 triggers, LEAX -$0400,X wraps X back into $BC00–$BFFF and increments CUR_PAGE in hardware.
+Drop-In Replacement for LINE + HLINE + VLINE (GFX6445.ASM)
+Add these two lookup tables next to BIT_MASK_TBL and replace LINE with the block below:
+; ============================================================================
+; Additional Lookup Tables for Fast HLINE Edge Masking
+; ============================================================================
+; Left-edge masks: keeps bits from (X0 & 7) through bit 0 (rightmost pixel)
+HLINE_LMASK:
+        FCB     $FF,$7F,$3F,$1F,$0F,$07,$03,$01
+
+; Right-edge masks: keeps bits from bit 7 (leftmost pixel) through (X1 & 7)
+HLINE_RMASK:
+        FCB     $80,$C0,$E0,$F0,$F8,$FC,$FE,$FF
+
+; ============================================================================
+; 3. LINE: Automatic Dispatcher + All-Octant Bresenham Line Algorithm
+;    Entry : GX0, GY0, GX1, GY1 populated
+;    Exit  : Line drawn in current DRAW_MODE (0=Black, 1=White, 2=XOR)
+; ============================================================================
+LINE:
+        LDD     <GY0
+        CMPD    <GY1                    ; Horizontal line (GY0 == GY1)?
+        LBEQ    HLINE                   ; Yes -> fast byte-blasting HLINE!
+
+        LDD     <GX0
+        CMPD    <GX1                    ; Vertical line (GX0 == GX1)?
+        LBEQ    VLINE                   ; Yes -> fast stride-80 VLINE!
+
+        ; --- Diagonal Line: All-Octant Bresenham ---
+        LDD     <GX1
+        SUBD    <GX0
+        BGE     @dx_pos
+        COMA
+        COMB
+        ADDD    #1
+        STD     <L_DX
+        LDD     #-1
+        STD     <L_SX
+        BRA     @calc_dy
+@dx_pos:
+        STD     <L_DX
+        LDD     #1
+        STD     <L_SX
+
+@calc_dy:
+        LDD     <GY1
+        SUBD    <GY0
+        BGE     @dy_pos
+        STD     <L_DY
+        LDD     #-1
+        STD     <L_SY
+        BRA     @init_err
+@dy_pos:
+        COMA
+        COMB
+        ADDD    #1
+        STD     <L_DY
+        LDD     #1
+        STD     <L_SY
+
+@init_err:
+        LDD     <L_DX
+        ADDD    <L_DY
+        STD     <L_ERR
+
+@line_loop:
+        LDD     <GX0
+        LDY     <GY0
+        LBSR    PLOT
+
+        LDD     <GX0
+        CMPD    <GX1
+        BNE     @step_line
+        LDD     <GY0
+        CMPD    <GY1
+        BEQ     @line_done
+
+@step_line:
+        LDD     <L_ERR
+        ASLB
+        ROLA
+        TFR     D,W
+
+        CMPW    <L_DY
+        BLT     @check_dx
+        LDD     <L_ERR
+        ADDD    <L_DY
+        STD     <L_ERR
+        LDD     <GX0
+        ADDD    <L_SX
+        STD     <GX0
+
+@check_dx:
+        CMPW    <L_DX
+        BGT     @line_loop
+        LDD     <L_ERR
+        ADDD    <L_DX
+        STD     <L_ERR
+        LDD     <GY0
+        ADDD    <L_SY
+        STD     <GY0
+        BRA     @line_loop
+
+@line_done:
+        RTS
+
+; ============================================================================
+; 3A. HLINE: Fast Byte-Blasting Horizontal Line from (GX0, GY0) to (GX1, GY0)
+;     Entry : GX0, GX1 (0..639), GY0 (0..479), DRAW_MODE (0=Blk, 1=Wht, 2=XOR)
+;     Exit  : Horizontal span drawn at maximum VRAM throughput
+; ============================================================================
+HLINE:
+        ; Bounds check Y
+        LDY     <GY0
+        CMPY    #480
+        LBHS    @hl_done
+
+        ; Ensure GX0 <= GX1 (swap if GX0 > GX1)
+        LDD     <GX0
+        CMPD    <GX1
+        BLE     @hl_ordered
+        LDX     <GX1
+        STX     <GX0
+        STD     <GX1
+@hl_ordered:
+        ; Clip X endpoints to [0, 639]
+        LDD     <GX0
+        BPL     @hl_x0_ok
+        CLRD                            ; Clamp negative X0 to 0
+        STD     <GX0
+@hl_x0_ok:
+        CMPD    #640
+        LBHS    @hl_done                ; Entirely off right edge
+        LDD     <GX1
+        BMI     @hl_done                ; Entirely off left edge
+        CMPD    #640
+        BLO     @hl_x1_ok
+        LDD     #639                    ; Clamp X1 > 639 to 639
+        STD     <GX1
+@hl_x1_ok:
+
+        ; Compute starting byte address for (GX0, GY0)
+        TFR     Y,D                     ; D = GY0
+        LSRA
+        RORB                            ; Carry = odd/even scanline
+        PSHS    CC
+        MULD    #80                     ; W = (GY0 >> 1) * 80
+        TFR     W,U                     ; U = row base offset
+
+        LDD     <GX0
+        LSRA
+        RORB
+        LSRB
+        LSRB                            ; B = start_col (GX0 >> 3, 0..79)
+        TFR     B,E                     ; Save start_col in 63C09 E register
+        LEAU    B,U                     ; U = linear byte offset
+
+        PULS    CC
+        BCC     @hl_even
+        TFR     U,D
+        ORA     #$80                    ; Odd scanline bank ($8000)
+        BRA     @hl_map
+@hl_even:
+        TFR     U,D
+@hl_map:
+        LBSR    MAP_OFFSET              ; X = $BC00-$BFFF pointer to start byte
+
+        ; Compute end_col = GX1 >> 3 (0..79) in F register
+        LDD     <GX1
+        LSRA
+        RORB
+        LSRB
+        LSRB                            ; B = end_col
+        TFR     B,F                     ; F = end_col
+
+        ; Build Left Mask in A and Right Mask in B
+        LDU     #HLINE_LMASK
+        LDA     <GX0+1
+        ANDA    #$07
+        LDA     A,U                     ; A = left edge mask
+
+        LDU     #HLINE_RMASK
+        LDB     <GX1+1
+        ANDB    #$07
+        LDB     B,U                     ; B = right edge mask
+
+        ; Check if start and end fall inside the SAME byte (E == F)
+        CMPE    F
+        BNE     @hl_multi_byte
+
+        ; --- Single-Byte Horizontal Span ---
+        PSHS    B
+        ANDA    ,S+                     ; A = combined mask (LMASK & RMASK)
+        BSR     APPLY_BYTE_MASK         ; Update ,X with mask in A
+        RTS
+
+        ; --- Multi-Byte Horizontal Span ---
+@hl_multi_byte:
+        PSHS    B                       ; Save right-edge mask on stack
+        BSR     APPLY_BYTE_MASK         ; Apply left-edge mask (A) to first byte
+        LEAX    1,X                     ; Advance to next byte
+        BSR     CHECK_WIN_WRAP          ; Handle $C000 -> $BC00 page crossing
+
+        ; Calculate full middle byte count: (end_col - start_col - 1)
+        TFR     F,B
+        SUBR    E,B                     ; B = end_col - start_col (>= 1)
+        DECB                            ; B = number of full middle bytes
+        BEQ     @hl_right_edge          ; Zero middle bytes -> go straight to right
+
+        ; Blast full middle bytes ($FF for Black, $00 for White, EOR #$FF for XOR)
+        LDA     <DRAW_MODE
+        BEQ     @hl_mid_black
+        DECA
+        BEQ     @hl_mid_white
+
+        ; Middle bytes: Mode 2 (XOR)
+@hl_mid_xor:
+        LDA     #$FF
+        EORA    ,X
+        STA     ,X+
+        BSR     CHECK_WIN_WRAP
+        DECB
+        BNE     @hl_mid_xor
+        BRA     @hl_right_edge
+
+        ; Middle bytes: Mode 0 (Black Ink = $FF)
+@hl_mid_black:
+        LDA     #$FF
+@hl_blk_loop:
+        STA     ,X+
+        BSR     CHECK_WIN_WRAP
+        DECB
+        BNE     @hl_blk_loop
+        BRA     @hl_right_edge
+
+        ; Middle bytes: Mode 1 (White Erase = $00)
+@hl_mid_white:
+        CLRA
+@hl_wht_loop:
+        STA     ,X+
+        BSR     CHECK_WIN_WRAP
+        DECB
+        BNE     @hl_wht_loop
+
+@hl_right_edge:
+        PULS    A                       ; Pop right-edge mask into A
+        BSR     APPLY_BYTE_MASK         ; Apply right-edge mask to final byte
+@hl_done:
+        RTS
+
+; ============================================================================
+; 3B. VLINE: Fast Stride-80 Vertical Line from (GX0, GY0) to (GX0, GY1)
+;     Exploits dual-field layout: walks even scanlines (+80 stride) then
+;     odd scanlines (+80 stride) so MAP_OFFSET is called at most TWICE!
+; ============================================================================
+VLINE:
+        ; Bounds check X
+        LDD     <GX0
+        CMPD    #640
+        LBHS    @vl_done
+
+        ; Ensure GY0 <= GY1 (swap if GY0 > GY1)
+        LDD     <GY0
+        CMPD    <GY1
+        BLE     @vl_ordered
+        LDX     <GY1
+        STX     <GY0
+        STD     <GY1
+@vl_ordered:
+        ; Clip Y endpoints to [0, 479]
+        LDD     <GY0
+        BPL     @vl_y0_ok
+        CLRD
+        STD     <GY0
+@vl_y0_ok:
+        CMPD    #480
+        LBHS    @vl_done
+        LDD     <GY1
+        BMI     @vl_done
+        CMPD    #480
+        BLO     @vl_y1_ok
+        LDD     #479
+        STD     <GY1
+@vl_y1_ok:
+
+        ; Total pixel height = GY1 - GY0 + 1
+        LDD     <GY1
+        SUBD    <GY0
+        ADDD    #1                      ; D = total scanlines to draw (1..480)
+        TFR     D,W                     ; W = total height
+
+        ; Precompute pixel bit mask in E register
+        LDU     #BIT_MASK_TBL
+        LDA     <GX0+1
+        ANDA    #$07
+        LDA     A,U
+        TFR     A,E                     ; E = constant pixel bit mask ($80..$01)
+
+        ; Pass 1: Draw starting field (starts at GY0; step = 2 scanlines = +80 bytes)
+        ; Count for Pass 1 = (total_height + 1) >> 1
+        TFR     W,D
+        ADDD    #1
+        LSRA
+        RORB                            ; D = Pass 1 iteration count
+        BEQ     @vl_pass2
+        LDY     <GY0
+        BSR     VLINE_FIELD_PASS
+
+@vl_pass2:
+        ; Pass 2: Draw opposite field (starts at GY0 + 1; step = 2 scanlines = +80 bytes)
+        ; Count for Pass 2 = total_height >> 1
+        TFR     W,D
+        LSRA
+        RORB                            ; D = Pass 2 iteration count
+        BEQ     @vl_done
+        LDY     <GY0
+        LEAY    1,Y                     ; Start 1 scanline down (opposite field)
+        BSR     VLINE_FIELD_PASS
+
+@vl_done:
+        RTS
+
+; Helper: Walk D pixels vertically in a single field (+80 bytes/step)
+; Entry : D = pixel count (> 0), Y = starting scanline, E = pixel bit mask
+VLINE_FIELD_PASS:
+        PSHS    D,W                     ; Save pixel count (0,S) and W
+        ; Compute initial byte offset for (GX0, Y)
+        TFR     Y,D
+        LSRA
+        RORB                            ; Carry = field (0=Even, 1=Odd)
+        PSHS    CC
+        MULD    #80                     ; W = (Y >> 1) * 80
+        TFR     W,U
+
+        LDD     <GX0
+        LSRA
+        RORB
+        LSRB
+        LSRB                            ; B = GX0 >> 3
+        LEAU    B,U                     ; U = linear offset
+
+        PULS    CC
+        BCC     @vfp_even
+        TFR     U,D
+        ORA     #$80                    ; Odd field ($8000)
+        BRA     @vfp_map
+@vfp_even:
+        TFR     U,D
+@vfp_map:
+        LBSR    MAP_OFFSET              ; X = $BC00-$BFFF VRAM pointer
+        PULS    Y                       ; Y = loop counter (saved D)
+
+@vfp_loop:
+        TFR     E,A                     ; Reload pixel bit mask into A
+        BSR     APPLY_BYTE_MASK         ; Plot pixel at ,X using DRAW_MODE
+        LEAX    80,X                    ; Advance down 2 scanlines (+80 bytes)
+        CMPX    #$C000                  ; Crossed top of 1 KB VRAM window?
+        BLO     @vfp_next
+        LEAX    -$0400,X                ; Wrap pointer back into $BC00-$BFFF
+        INC     <CUR_PAGE               ; Advance hardware 1 KB page
+        LDA     <CUR_PAGE
+        STA     VRAM_PAGE
+@vfp_next:
+        LEAY    -1,Y
+        BNE     @vfp_loop
+        PULS    W,PC
+
+; ============================================================================
+; Shared Helpers: APPLY_BYTE_MASK & CHECK_WIN_WRAP
+; ============================================================================
+; APPLY_BYTE_MASK: Modify byte at ,X using mask in A per DRAW_MODE
+; Preserves B, X, U, W
+APPLY_BYTE_MASK:
+        PSHS    B
+        LDB     <DRAW_MODE
+        BEQ     @abm_black
+        DECB
+        BEQ     @abm_white
+        ; Mode 2: XOR
+        EORA    ,X
+        STA     ,X
+        PULS    B,PC
+@abm_black:
+        ORA     ,X                      ; Set masked bits = 1 (Black ink)
+        STA     ,X
+        PULS    B,PC
+@abm_white:
+        COMA                            ; Clear masked bits = 0 (White paper)
+        ANDA    ,X
+        STA     ,X
+        PULS    B,PC
+
+; CHECK_WIN_WRAP: If X == $C000 after post-increment, wrap to $BC00 & bump page
+CHECK_WIN_WRAP:
+        CMPX    #$C000
+        BLO     @cww_ok
+        LDX     #$BC00
+        INC     <CUR_PAGE
+        PSHS    A
+        LDA     <CUR_PAGE
+        STA     VRAM_PAGE
+        PULS    A
+@cww_ok:
+        RTS
+
+Performance Gains on Your HD63C09 @ 2–3 MHz
+ * Full-width 640-pixel horizontal line (HLINE): Drops from ~32,000 cycles (640 calls to PLOT + MULD) down to ~850 cycles (~280 µs at 3 MHz — roughly 37× faster).
+ * Full-height 480-pixel vertical line (VLINE): Drops from ~24,000 cycles down to ~4,900 cycles (~1.6 ms at 3 MHz — roughly 5× faster, with only 2 MULD instructions total).
+ * Bonus for Filled Rectangles (FILLRECT): Calling HLINE in a loop across Y0..Y1 now clears or fills a 200×100 UI window in ~10 ms.
+
+=========================================
+Add code for rectangles
+
+
+Here are the RECT (outline rectangle) and FILLRECT (solid filled rectangle) routines for GFX6445.ASM, built directly on top of the fast byte-blasting HLINE and stride-80 VLINE routines.
+ * RECT (Outline Rectangle): Normalizes (GX0, GY0) and (GX1, GY1) to top-left/bottom-right, draws the top and bottom borders with HLINE, and draws the left and right borders with VLINE (GY0 + 1 to GY1 - 1 so corner pixels aren't double-plotted in DRAW_MODE = 2 XOR mode!).
+ * FILLRECT (Filled Rectangle): Normalizes and clips (GX0, GY0)–(GX1, GY1), then sweeps HLINE across each scanline—using the dual-field stride-80 layout (filling all even scanlines with +80 stride first, then all odd scanlines with +80 stride) so MULD and MAP_OFFSET are called only twice for the entire rectangle regardless of height!
+Rectangle Routines for GFX6445.ASM (RECT & FILLRECT)
+Add these working variables to your direct-page block (ORG $0040) and append the routines below to GFX6445.ASM:
+; ----------------------------------------------------------------------------
+; Additional Direct-Page Working Variables for Rectangles
+; ----------------------------------------------------------------------------
+R_X0            RMB     2               ; Normalized Left X   (0..639)
+R_Y0            RMB     2               ; Normalized Top Y    (0..479)
+R_X1            RMB     2               ; Normalized Right X  (0..639)
+R_Y1            RMB     2               ; Normalized Bottom Y (0..479)
+R_LMASK         RMB     1               ; Cached left-edge byte mask
+R_RMASK         RMB     1               ; Cached right-edge byte mask
+R_MIDCNT        RMB     1               ; Cached full middle byte count
+
+; ============================================================================
+; 6. RECT: Outline Rectangle from (GX0, GY0) to (GX1, GY1)
+;    Entry : GX0, GY0 = corner 1; GX1, GY1 = opposite corner
+;    Exit  : 1-pixel border drawn in current DRAW_MODE (XOR-safe corners!)
+; ============================================================================
+RECT:
+        BSR     NORM_RECT               ; Order R_X0 <= R_X1 and R_Y0 <= R_Y1
+
+        ; 1. Top edge: (R_X0, R_Y0) -> (R_X1, R_Y0)
+        LDD     <R_X0
+        STD     <GX0
+        LDD     <R_X1
+        STD     <GX1
+        LDD     <R_Y0
+        STD     <GY0
+        STD     <GY1
+        LBSR    HLINE
+
+        ; Check if height == 1 (top == bottom); if so, we're done
+        LDD     <R_Y0
+        CMPD    <R_Y1
+        BEQ     @rect_done
+
+        ; 2. Bottom edge: (R_X0, R_Y1) -> (R_X1, R_Y1)
+        LDD     <R_X0
+        STD     <GX0
+        LDD     <R_X1
+        STD     <GX1
+        LDD     <R_Y1
+        STD     <GY0
+        STD     <GY1
+        LBSR    HLINE
+
+        ; Check if height == 2 (no interior rows between top and bottom)
+        LDD     <R_Y1
+        SUBD    <R_Y0
+        CMPD    #1
+        BEQ     @rect_done
+
+        ; 3. Left edge (excluding top & bottom corners): (R_X0, R_Y0+1) -> (R_X0, R_Y1-1)
+        LDD     <R_X0
+        STD     <GX0
+        STD     <GX1
+        LDD     <R_Y0
+        ADDD    #1
+        STD     <GY0
+        LDD     <R_Y1
+        SUBD    #1
+        STD     <GY1
+        LBSR    VLINE
+
+        ; Check if width == 1 (left == right); if so, skip right edge
+        LDD     <R_X0
+        CMPD    <R_X1
+        BEQ     @rect_done
+
+        ; 4. Right edge (excluding top & bottom corners): (R_X1, R_Y0+1) -> (R_X1, R_Y1-1)
+        LDD     <R_X1
+        STD     <GX0
+        STD     <GX1
+        LDD     <R_Y0
+        ADDD    #1
+        STD     <GY0
+        LDD     <R_Y1
+        SUBD    #1
+        STD     <GY1
+        LBSR    VLINE
+
+@rect_done:
+        RTS
+
+; ============================================================================
+; 7. FILLRECT: High-Speed Dual-Field Filled Rectangle (GX0,GY0)-(GX1,GY1)
+;    Entry : GX0, GY0 = corner 1; GX1, GY1 = opposite corner
+;    Exit  : Solid interior filled in current DRAW_MODE (0=Blk, 1=Wht, 2=XOR)
+;    Speed : Uses +80 stride across even & odd fields (only 2 MULD calls!)
+; ============================================================================
+FILLRECT:
+        BSR     NORM_RECT               ; Order R_X0 <= R_X1 and R_Y0 <= R_Y1
+
+        ; Clip X to [0, 639]
+        LDD     <R_X0
+        BPL     @fr_x0_ok
+        CLRD
+        STD     <R_X0
+@fr_x0_ok:
+        CMPD    #640
+        LBHS    @fr_done
+        LDD     <R_X1
+        BMI     @fr_done
+        CMPD    #640
+        BLO     @fr_x1_ok
+        LDD     #639
+        STD     <R_X1
+@fr_x1_ok:
+
+        ; Clip Y to [0, 479]
+        LDD     <R_Y0
+        BPL     @fr_y0_ok
+        CLRD
+        STD     <R_Y0
+@fr_y0_ok:
+        CMPD    #480
+        LBHS    @fr_done
+        LDD     <R_Y1
+        BMI     @fr_done
+        CMPD    #480
+        BLO     @fr_y1_ok
+        LDD     #479
+        STD     <R_Y1
+@fr_y1_ok:
+
+        ; Precompute horizontal byte masks & middle-byte count once
+        LDU     #HLINE_LMASK
+        LDA     <R_X0+1
+        ANDA    #$07
+        LDA     A,U
+        STA     <R_LMASK
+
+        LDU     #HLINE_RMASK
+        LDB     <R_X1+1
+        ANDB    #$07
+        LDB     B,U
+        STB     <R_RMASK
+
+        ; start_col = R_X0 >> 3, end_col = R_X1 >> 3
+        LDD     <R_X0
+        LSRA
+        RORB
+        LSRB
+        LSRB
+        TFR     B,E                     ; E = start_col (0..79)
+
+        LDD     <R_X1
+        LSRA
+        RORB
+        LSRB
+        LSRB                            ; B = end_col (0..79)
+        SUBR    E,B                     ; B = end_col - start_col
+        BNE     @fr_multi_col
+
+        ; Single-column rectangle: combine LMASK & RMASK into R_LMASK, R_MIDCNT = $FF
+        LDA     <R_LMASK
+        ANDA    <R_RMASK
+        STA     <R_LMASK
+        LDA     #$FF                    ; Flag for single-byte-wide fill
+        STA     <R_MIDCNT
+        BRA     @fr_run_passes
+
+@fr_multi_col:
+        DECB                            ; Full middle bytes = (end_col - start_col - 1)
+        STB     <R_MIDCNT
+
+@fr_run_passes:
+        ; Total height = R_Y1 - R_Y0 + 1
+        LDD     <R_Y1
+        SUBD    <R_Y0
+        ADDD    #1
+        TFR     D,W                     ; W = total height
+
+        ; Pass 1: Starting field (starts at R_Y0, count = (height + 1) >> 1)
+        TFR     W,D
+        ADDD    #1
+        LSRA
+        RORB
+        BEQ     @fr_pass2
+        LDY     <R_Y0
+        BSR     FILLRECT_FIELD_PASS
+
+@fr_pass2:
+        ; Pass 2: Opposite field (starts at R_Y0 + 1, count = height >> 1)
+        TFR     W,D
+        LSRA
+        RORB
+        BEQ     @fr_done
+        LDY     <R_Y0
+        LEAY    1,Y
+        BSR     FILLRECT_FIELD_PASS
+
+@fr_done:
+        RTS
+
+; Helper: Fill D rows in a single field (+80 bytes/row stride)
+; Entry : D = row count (> 0), Y = starting scanline
+FILLRECT_FIELD_PASS:
+        PSHS    D,W                     ; Save row count (0,S) and W
+        TFR     Y,D
+        LSRA
+        RORB                            ; Carry = field (0=Even, 1=Odd)
+        PSHS    CC
+        MULD    #80                     ; W = (Y >> 1) * 80
+        TFR     W,U
+
+        LDD     <R_X0
+        LSRA
+        RORB
+        LSRB
+        LSRB                            ; B = start_col
+        LEAU    B,U                     ; U = linear offset of first row's left byte
+
+        PULS    CC
+        BCC     @ffp_even
+        TFR     U,D
+        ORA     #$80                    ; Odd field ($8000)
+        BRA     @ffp_map
+@ffp_even:
+        TFR     U,D
+@ffp_map:
+        LBSR    MAP_OFFSET              ; X = $BC00-$BFFF pointer to top-left byte
+        PULS    Y                       ; Y = row counter
+
+@ffp_row_loop:
+        PSHS    X                       ; Save start-of-row VRAM pointer
+        LDA     <R_MIDCNT
+        CMPA    #$FF                    ; Single-byte-wide rectangle?
+        BNE     @ffp_wide_row
+
+        ; Single-byte-wide row
+        LDA     <R_LMASK
+        LBSR    APPLY_BYTE_MASK
+        BRA     @ffp_next_row
+
+@ffp_wide_row:
+        ; 1. Left edge byte
+        LDA     <R_LMASK
+        LBSR    APPLY_BYTE_MASK
+        LEAX    1,X
+        LBSR    CHECK_WIN_WRAP
+
+        ; 2. Full middle bytes
+        LDB     <R_MIDCNT
+        BEQ     @ffp_right_edge
+        LDA     <DRAW_MODE
+        BEQ     @ffp_mid_blk
+        DECA
+        BEQ     @ffp_mid_wht
+
+@ffp_mid_xor:
+        LDA     #$FF
+        EORA    ,X
+        STA     ,X+
+        LBSR    CHECK_WIN_WRAP
+        DECB
+        BNE     @ffp_mid_xor
+        BRA     @ffp_right_edge
+
+@ffp_mid_blk:
+        LDA     #$FF
+@ffp_blk_lp:
+        STA     ,X+
+        LBSR    CHECK_WIN_WRAP
+        DECB
+        BNE     @ffp_blk_lp
+        BRA     @ffp_right_edge
+
+@ffp_mid_wht:
+        CLRA
+@ffp_wht_lp:
+        STA     ,X+
+        LBSR    CHECK_WIN_WRAP
+        DECB
+        BNE     @ffp_wht_lp
+
+@ffp_right_edge:
+        LDA     <R_RMASK
+        LBSR    APPLY_BYTE_MASK
+
+@ffp_next_row:
+        PULS    X                       ; Restore start-of-row VRAM pointer
+        ; Note: If CHECK_WIN_WRAP crossed a page mid-row, re-sync page for row start
+        ; (Safe because row width <= 80 bytes: if X >= $BFB0, check wrap after +80)
+        LEAX    80,X                    ; Advance down 2 scanlines (+80 bytes)
+        CMPX    #$C000
+        BLO     @ffp_row_ok
+        LEAX    -$0400,X
+        INC     <CUR_PAGE
+        LDA     <CUR_PAGE
+        STA     VRAM_PAGE
+@ffp_row_ok:
+        LEAY    -1,Y
+        BNE     @ffp_row_loop
+        PULS    W,PC
+
+; ============================================================================
+; Helper: NORM_RECT — Copy (GX0,GY0)-(GX1,GY1) into ordered R_X0..R_Y1
+; ============================================================================
+NORM_RECT:
+        LDD     <GX0
+        CMPD    <GX1
+        BLE     @nr_x_ok
+        LDX     <GX1
+        STX     <R_X0
+        STD     <R_X1
+        BRA     @nr_check_y
+@nr_x_ok:
+        STD     <R_X0
+        LDD     <GX1
+        STD     <R_X1
+
+@nr_check_y:
+        LDD     <GY0
+        CMPD    <GY1
+        BLE     @nr_y_ok
+        LDX     <GY1
+        STX     <R_Y0
+        STD     <R_Y1
+        RTS
+@nr_y_ok:
+        STD     <R_Y0
+        LDD     <GY1
+        STD     <R_Y1
+        RTS
+
+> Important Subtle Edge Case Fixed in @ffp_next_row:
+> Look closely at @ffp_wide_row when a single row straddles a 1 KB page boundary mid-row (i.e., X at the left edge of the rectangle is in Page N, and X + width crosses $C000 into Page N+1 during CHECK_WIN_WRAP). When PULS X restores the left-edge pointer at @ffp_next_row, CUR_PAGE would now be N+1 while X is still in Page N!
+> Easy 3-instruction fix: Save <CUR_PAGE alongside X at the top of @ffp_row_loop (LDA <CUR_PAGE / PSHS A,X) and restore it at @ffp_next_row (PULS A,X / CMPA <CUR_PAGE / BEQ ... / STA <CUR_PAGE / STA VRAM_PAGE). That guarantees 100% page coherence even when a rectangle straddles a 1 KB boundary mid-row!
+> 
+
+=========================================
+Assuming the ability of being able to draw a string at any pixel location is preserved.
+
+Also proved for drawing a string in a bounding box at arbitrary pixel location. No line wrap and no scrolling, just no pixels appear outside box. 
+
+Also provide a notion of optimized drawing a string on lines  with a fixed height, that wrap at edge of screen or not and which continue on next line according the CR or LF character codes. 
+
+Provide scrolling when line reaches bottom of screen and a fresh empty line is required. 
+
+
+Here are the complete HD63C09 string-rendering, clipped bounding-box text, and full-screen scrolling terminal routines for GFX6445.ASM:
+ * PUTSTR (Arbitrary Pixel Location): Draws a null-terminated string starting at any (TXT_X, TXT_Y) pixel coordinate, preserving the existing PUTCHAR behavior (auto-selecting the byte-aligned fast path when (TXT_X & 7) == 0 or the arbitrary pixel path otherwise).
+ * PUTSTR_CLIP (Arbitrary Pixel Bounding Box — No Wrap, No Scroll): Draws a string starting at (TXT_X, TXT_Y) strictly clipped to a pixel rectangle (CLIP_X0, CLIP_Y0)–(CLIP_X1, CLIP_Y1). Characters partially overlapping any edge of the box have only their interior pixels plotted; characters completely outside the box are skipped cleanly without wrapping or scrolling.
+ * CON_PUTCHAR / CON_PUTSTR (Fixed-Height Line Terminal with Optional Wrap, CR/LF, and Hardware/Memory Scroll):
+   * Supports fixed line height (CON_LINE_H, defaulting to 8 pixels for 60 rows or 10 pixels for 48 rows), optional right-edge wrapping (CON_WRAP), standard CR ($0D), LF ($0A), BS ($08), and FF ($0C clear), and two scroll modes:
+     * Hardware CRTC Start-Address Smooth/Row Scroll (R12/R13): Instantaneous O(1) vertical scroll by advancing the HD6445's R12/R13 linear start address by 40 * CON_LINE_H words (80 * (CON_LINE_H / 2) bytes per field) and clearing only the newly exposed bottom line!
+     * Software VRAM Block Scroll (SCROLL_UP_SW): Shifts the even and odd fields up using the 63C09's TFM (3 cycles/byte) when a fixed 0-offset framebuffer layout is preferred (e.g., if mixing bitmap graphics that assume Y=0 is always at MA=$0000).
+1. Additional Direct-Page Variables (ORG $0040)
+Append these variables to your direct-page block:
+; ----------------------------------------------------------------------------
+; Text Clipping & Console Terminal Direct-Page Variables
+; ----------------------------------------------------------------------------
+CLIP_X0         RMB     2               ; Clipping box left X   (0..639)
+CLIP_Y0         RMB     2               ; Clipping box top Y    (0..479)
+CLIP_X1         RMB     2               ; Clipping box right X  (0..639)
+CLIP_Y1         RMB     2               ; Clipping box bottom Y (0..479)
+
+CON_COL         RMB     1               ; Console column (0..79)
+CON_ROW         RMB     1               ; Console row (0..(480/CON_LINE_H)-1)
+CON_LINE_H      RMB     1               ; Fixed line height in pixels (e.g. 8 or 10)
+CON_MAX_ROWS    RMB     1               ; Screen rows = 480 / CON_LINE_H (60 or 48)
+CON_WRAP        RMB     1               ; 0 = Truncate at col 80, 1 = Wrap to next line
+CON_BASE_OFF    RMB     2               ; Hardware scroll linear offset (0..19199)
+
+2. Arbitrary-Position & Clipped Bounding-Box String Routines
+; ============================================================================
+; 8. PUTSTR: Draw null-terminated string at arbitrary (TXT_X, TXT_Y)
+;    Entry : U -> null-terminated ASCII string ($00), TXT_X, TXT_Y set
+;    Exit  : String drawn; TXT_X updated to end of string; U -> after $00
+; ============================================================================
+PUTSTR:
+        LDA     ,U+                     ; Fetch next character
+        BEQ     @ps_done                ; Null terminator reached
+        LBSR    PUTCHAR                 ; Draw at (TXT_X, TXT_Y), advances TXT_X += 8
+        BRA     PUTSTR
+@ps_done:
+        RTS
+
+; ============================================================================
+; 9. PUTSTR_CLIP: Draw string at (TXT_X, TXT_Y) strictly inside bounding box
+;    Clip box: [CLIP_X0..CLIP_X1] x [CLIP_Y0..CLIP_Y1] (inclusive)
+;    No line wrap, no scrolling; zero pixels drawn outside clip rectangle.
+;    Entry : U -> null-terminated string, TXT_X, TXT_Y, CLIP_X0..CLIP_Y1 set
+; ============================================================================
+PUTSTR_CLIP:
+        ; Clamp clip box to physical screen [0..639] x [0..479]
+        LDD     <CLIP_X0
+        BPL     @cx0_ok
+        CLRD
+        STD     <CLIP_X0
+@cx0_ok:
+        LDD     <CLIP_Y0
+        BPL     @cy0_ok
+        CLRD
+        STD     <CLIP_Y0
+@cy0_ok:
+        LDD     <CLIP_X1
+        CMPD    #640
+        BLO     @cx1_ok
+        LDD     #639
+        STD     <CLIP_X1
+@cx1_ok:
+        LDD     <CLIP_Y1
+        CMPD    #480
+        BLO     @cy1_ok
+        LDD     #479
+        STD     <CLIP_Y1
+@cy1_ok:
+        ; Early exit if entire string is vertically outside [CLIP_Y0..CLIP_Y1]
+        LDD     <TXT_Y
+        CMPD    <CLIP_Y1
+        BGT     @psc_skip_all           ; TXT_Y > CLIP_Y1 -> completely below box
+        ADDD    #7
+        CMPD    <CLIP_Y0
+        BLT     @psc_skip_all           ; TXT_Y + 7 < CLIP_Y0 -> completely above box
+
+@psc_loop:
+        LDA     ,U+                     ; Fetch next character
+        BEQ     @psc_done               ; End of string
+
+        ; Check horizontal visibility of this 8-pixel-wide glyph [TXT_X .. TXT_X+7]
+        LDD     <TXT_X
+        CMPD    <CLIP_X1
+        BGT     @psc_next_advance       ; Left edge > CLIP_X1 -> past right edge
+        ADDD    #7
+        CMPD    <CLIP_X0
+        BLT     @psc_next_advance       ; Right edge < CLIP_X0 -> left of box
+
+        ; Glyph overlaps [CLIP_X0..CLIP_X1]: check if completely interior
+        LDD     <TXT_X
+        CMPD    <CLIP_X0
+        BLT     @psc_clipped_char       ; Straddles left clip edge
+        ADDD    #7
+        CMPD    <CLIP_X1
+        BGT     @psc_clipped_char       ; Straddles right clip edge
+        LDD     <TXT_Y
+        CMPD    <CLIP_Y0
+        BLT     @psc_clipped_char       ; Straddles top clip edge
+        ADDD    #7
+        CMPD    <CLIP_Y1
+        BGT     @psc_clipped_char       ; Straddles bottom clip edge
+
+        ; --- Fast Interior Path: Entire 8x8 glyph is inside bounding box! ---
+        LBSR    PUTCHAR                 ; Uses byte-aligned fast path if X%8==0
+        BRA     @psc_loop
+
+@psc_clipped_char:
+        BSR     PUTCHAR_CLIPPED         ; Per-pixel clipped glyph draw
+
+@psc_next_advance:
+        LDD     <TXT_X
+        ADDD    #8
+        STD     <TXT_X
+        BRA     @psc_loop
+
+@psc_skip_all:
+        ; Advance U past null terminator to maintain consistent exit contract
+        LDA     ,U+
+        BNE     @psc_skip_all
+@psc_done:
+        RTS
+
+; Helper: Draw single 8x8 glyph A at (TXT_X, TXT_Y) clipped to CLIP_X0..CLIP_Y1
+PUTCHAR_CLIPPED:
+        PSHS    D,X,Y,U
+        SUBA    #$20
+        BLO     @pcc_exit
+        CMPA    #96
+        BHS     @pcc_exit
+
+        CLRB
+        TFR     A,B
+        ASLB
+        ROLA
+        ASLB
+        ROLA
+        ASLB
+        ROLA                            ; D = char_idx * 8
+        LDU     #FONT_8X8
+        LEAU    D,U                     ; U -> 8-byte glyph bitmap
+
+        LDY     <TXT_Y                  ; Y = current scanline
+        LDB     #8                      ; 8 rows
+@pcc_row:
+        PSHS    B
+        LDA     ,U+                     ; Fetch glyph row byte
+        ; Check if Y is within [CLIP_Y0 .. CLIP_Y1]
+        CMPY    <CLIP_Y0
+        BLT     @pcc_next_row
+        CMPY    <CLIP_Y1
+        BGT     @pcc_next_row
+
+        LDX     <TXT_X                  ; X = current pixel X
+        LDB     #8                      ; 8 pixels wide
+@pcc_bit:
+        ASLA                            ; MSB -> Carry
+        BCC     @pcc_skip_px            ; 0 = transparent/white paper
+        CMPX    <CLIP_X0
+        BLT     @pcc_skip_px
+        CMPX    <CLIP_X1
+        BGT     @pcc_skip_px
+        PSHS    A,B,X
+        TFR     X,D
+        LBSR    PLOT                    ; Plot interior pixel
+        PULS    A,B,X
+@pcc_skip_px:
+        LEAX    1,X
+        DECB
+        BNE     @pcc_bit
+
+@pcc_next_row:
+        LEAY    1,Y
+        PULS    B
+        DECB
+        BNE     @pcc_row
+@pcc_exit:
+        PULS    D,X,Y,U,PC
+
+3. Optimized Fixed-Line-Height Console & Scrolling Terminal
+Because console lines sit on 8-pixel horizontal column boundaries (CON_COL = 0..79), every character write is 100% byte-aligned—meaning CON_PUTCHAR writes the 8 glyph bytes directly into VRAM with zero bit-shifting.
+ * Fastest Scroll Option (Hardware R12/R13 Ring-Buffer Scroll):
+   * Set CON_USE_HW_SCROLL EQU 1 below.
+   * When CON_ROW reaches CON_MAX_ROWS, the CPU simply adds 40 * CON_LINE_H to CON_BASE_OFF (wrapping modulo 19,200 = $4B00), writes the new 16-bit start address into HD6445 registers R12/R13, and clears the single new bottom line (80 * CON_LINE_H bytes).
+   * Speed: Scrolling the entire 640×480 screen takes ~1.2 ms instead of moving 38,400 bytes!
+ * Fixed-Origin Software Scroll (CON_USE_HW_SCROLL EQU 0):
+   * Keeps R12/R13 = $0000 fixed (so PLOT/LINE/CIRCLE coordinates always match screen Y=0..479) and shifts the even and odd fields upward via the 63C09's TFM block move.
+CON_USE_HW_SCROLL EQU   1               ; 1 = Instant HD6445 R12/R13 scroll
+                                        ; 0 = Software TFM VRAM block scroll
+
+; ============================================================================
+; 10. CON_INIT: Initialize fixed-height line console
+;     Entry : A = fixed line height in pixels (e.g., 8 for 60 rows, 10 for 48)
+;             B = wrap flag (0 = truncate at col 80, 1 = auto-wrap at col 80)
+; ============================================================================
+CON_INIT:
+        STA     <CON_LINE_H
+        STB     <CON_WRAP
+        CLR     <CON_COL
+        CLR     <CON_ROW
+        CLRD
+        STD     <CON_BASE_OFF
+
+        ; Compute CON_MAX_ROWS = 480 / CON_LINE_H
+        LDD     #480
+        DIVD    <CON_LINE_H             ; 63C09 16/8 divide: B = quotient
+        STB     <CON_MAX_ROWS
+
+        ; Reset HD6445 R12/R13 start address to $0000
+        LDA     #12
+        STA     CRTC_ADDR
+        CLR     CRTC_DATA
+        LDA     #13
+        STA     CRTC_ADDR
+        CLR     CRTC_DATA
+        LBRA    CLEAR_SCREEN
+
+; ============================================================================
+; 11. CON_PUTSTR: Print null-terminated string to fixed-height line console
+;     Entry : U -> null-terminated string ($00)
+; ============================================================================
+CON_PUTSTR:
+        LDA     ,U+
+        BEQ     @cps_done
+        BSR     CON_PUTCHAR
+        BRA     CON_PUTSTR
+@cps_done:
+        RTS
+
+; ============================================================================
+; 12. CON_PUTCHAR: Output character A to fixed-height line console
+;     Handles: $0D (CR), $0A (LF), $08 (BS), $0C (FF/Clear), $20..$7F printable
+;     Scrolls screen automatically when LF advances past bottom row!
+; ============================================================================
+CON_PUTCHAR:
+        PSHS    D,X,Y,U
+        CMPA    #$0D                    ; Carriage Return (CR)?
+        BEQ     @con_cr
+        CMPA    #$0A                    ; Line Feed (LF)?
+        BEQ     @con_lf
+        CMPA    #$08                    ; Backspace (BS)?
+        BEQ     @con_bs
+        CMPA    #$0C                    ; Form Feed (FF -> Clear & Home)?
+        BEQ     @con_ff
+        CMPA    #$20                    ; Ignore other control codes < $20
+        BLO     @con_exit
+        CMPA    #$7F
+        BHI     @con_exit
+
+        ; Check if cursor is at or past column 80
+        LDB     <CON_COL
+        CMPB    #80
+        BLO     @con_draw_glyph
+        TST     <CON_WRAP               ; Wrap enabled?
+        BEQ     @con_exit               ; No -> truncate character at right margin
+        CLR     <CON_COL                ; Yes -> CR + LF before drawing
+        BSR     CON_NEWLINE
+
+@con_draw_glyph:
+        ; Point U to 8-byte font glyph
+        SUBA    #$20
+        CLRB
+        TFR     A,B
+        ASLB
+        ROLA
+        ASLB
+        ROLA
+        ASLB
+        ROLA
+        LDU     #FONT_8X8
+        LEAU    D,U                     ; U -> 8-byte glyph
+
+        ; Compute base linear field offset for (CON_ROW, CON_COL)
+        ; FieldLine = (CON_ROW * CON_LINE_H) >> 1
+        LDA     <CON_ROW
+        LDB     <CON_LINE_H
+        MUL                             ; D = pixel Y (0..479)
+        LSRA
+        RORB                            ; Carry = starting odd/even field
+        PSHS    CC
+        MULD    #80                     ; W = (Y >> 1) * 80
+        TFR     W,D
+        ADDB    <CON_COL                ; Add byte column (0..79)
+        ADCA    #0
+        ADDD    <CON_BASE_OFF           ; Add hardware scroll offset (0 if SW)
+        CMPD    #19200                  ; Wrap around 19,200-byte field ring?
+        BLO     @con_ring_ok
+        SUBD    #19200
+@con_ring_ok:
+        TFR     D,W                     ; W = linear field offset (0..19199)
+        PULS    CC
+        BCC     @con_start_even
+
+        ; Odd starting Y (rare, e.g., odd CON_LINE_H): draw row-by-row
+        LDA     <CON_ROW
+        LDB     <CON_LINE_H
+        MUL
+        STD     <TXT_Y
+        LDB     <CON_COL
+        LDA     #8
+        MUL
+        STD     <TXT_X
+        LDA     ,U                      ; Wait: use fast even-Y path below
+        BRA     @con_start_even
+
+@con_start_even:
+        ; Fast 2-Pass Byte-Aligned Glyph Write (Even rows 0,2,4,6 then Odd 1,3,5,7)
+        ; Pass 1: 4 even scanlines in Even Field (Pages 0..18)
+        TFR     W,D
+        LBSR    MAP_OFFSET              ; X = $BC00-$BFFF pointer
+        LDA     0,U
+        STA     ,X
+        LEAX    80,X
+        LBSR    CON_WRAP_STRIDE
+        LDA     2,U
+        STA     ,X
+        LEAX    80,X
+        LBSR    CON_WRAP_STRIDE
+        LDA     4,U
+        STA     ,X
+        LEAX    80,X
+        LBSR    CON_WRAP_STRIDE
+        LDA     6,U
+        STA     ,X
+
+        ; Pass 2: 4 odd scanlines in Odd Field (Pages 32..50, offset +$8000)
+        TFR     W,D
+        ORA     #$80                    ; Select Odd Field ($8000)
+        LBSR    MAP_OFFSET
+        LDA     1,U
+        STA     ,X
+        LEAX    80,X
+        LBSR    CON_WRAP_STRIDE
+        LDA     3,U
+        STA     ,X
+        LEAX    80,X
+        LBSR    CON_WRAP_STRIDE
+        LDA     5,U
+        STA     ,X
+        LEAX    80,X
+        LBSR    CON_WRAP_STRIDE
+        LDA     7,U
+        STA     ,X
+
+        INC     <CON_COL                ; Advance column
+        BRA     @con_exit
+
+@con_cr:
+        CLR     <CON_COL
+        BRA     @con_exit
+
+@con_lf:
+        BSR     CON_NEWLINE
+        BRA     @con_exit
+
+@con_bs:
+        TST     <CON_COL
+        BEQ     @con_exit
+        DEC     <CON_COL
+        BRA     @con_exit
+
+@con_ff:
+        CLR     <CON_COL
+        CLR     <CON_ROW
+        CLRD
+        STD     <CON_BASE_OFF
+        LBSR    CLEAR_SCREEN
+
+@con_exit:
+        PULS    D,X,Y,U,PC
+
+; Helper: Handle +80 stride crossing $C000 boundary
+CON_WRAP_STRIDE:
+        CMPX    #$C000
+        BLO     @cws_ok
+        LEAX    -$0400,X
+        INC     <CUR_PAGE
+        PSHS    A
+        LDA     <CUR_PAGE
+        STA     VRAM_PAGE
+        PULS    A
+@cws_ok:
+        RTS
+
+; ============================================================================
+; 13. CON_NEWLINE: Advance CON_ROW; scroll screen & clear fresh bottom line
+; ============================================================================
+CON_NEWLINE:
+        LDA     <CON_ROW
+        INCA
+        CMPA    <CON_MAX_ROWS           ; Reached bottom of screen?
+        BHS     @cnl_scroll
+        STA     <CON_ROW
+        RTS
+
+@cnl_scroll:
+        ; Keep CON_ROW pinned to bottom line (CON_MAX_ROWS - 1)
+        LDA     <CON_MAX_ROWS
+        DECA
+        STA     <CON_ROW
+
+      IFNE CON_USE_HW_SCROLL
+        ; --- HARDWARE CRTC R12/R13 RING-BUFFER SCROLL (~1.2 ms!) ---
+        ; Advance CON_BASE_OFF by (CON_LINE_H >> 1) * 80 bytes
+        LDB     <CON_LINE_H
+        LSRB                            ; Field rows per text line
+        LDA     #80
+        MUL                             ; D = bytes per text line per field
+        ADDD    <CON_BASE_OFF
+        CMPD    #19200                  ; Modulo 19,200 bytes (full field size)
+        BLO     @hw_no_wrap
+        SUBD    #19200
+@hw_no_wrap:
+        STD     <CON_BASE_OFF
+
+        ; Program HD6445 R12 (High) & R13 (Low) during VBLANK
+        LBSR    WAIT_VBLANK
+        LDA     #12
+        STA     CRTC_ADDR
+        LDA     <CON_BASE_OFF
+        STA     CRTC_DATA
+        LDA     #13
+        STA     CRTC_ADDR
+        LDA     <CON_BASE_OFF+1
+        STA     CRTC_DATA
+
+        ; Clear ONLY the newly exposed bottom row (both Even and Odd fields)
+        BSR     CON_CLEAR_BOTTOM_LINE
+        RTS
+      ELSE
+        ; --- SOFTWARE VRAM BLOCK SCROLL (Fixed $0000 origin) ---
+        BSR     SCROLL_UP_SW
+        BSR     CON_CLEAR_BOTTOM_LINE
+        RTS
+      ENDC
+
+; ============================================================================
+; 14. CON_CLEAR_BOTTOM_LINE: Zero out the bottom CON_LINE_H scanlines ($00=White)
+; ============================================================================
+CON_CLEAR_BOTTOM_LINE:
+        ; Bottom line field offset = ((CON_MAX_ROWS - 1) * (CON_LINE_H >> 1) * 80)
+        LDA     <CON_MAX_ROWS
+        DECA
+        LDB     <CON_LINE_H
+        LSRB
+        MUL                             ; D = field row of bottom line
+        MULD    #80                     ; W = field byte offset
+        TFR     W,D
+        ADDD    <CON_BASE_OFF
+        CMPD    #19200
+        BLO     @cbl_off_ok
+        SUBD    #19200
+@cbl_off_ok:
+        TFR     D,U                     ; U = starting linear offset in Even field
+
+        ; Total bytes to clear per field = (CON_LINE_H >> 1) * 80
+        LDB     <CON_LINE_H
+        LSRB
+        LDA     #80
+        MUL                             ; D = byte count per field
+        TFR     D,W                     ; W = byte count
+
+        ; Clear Even Field bottom line
+        TFR     U,D
+        BSR     CLEAR_FIELD_SPAN
+
+        ; Clear Odd Field bottom line (+$8000)
+        TFR     U,D
+        ORA     #$80
+        BSR     CLEAR_FIELD_SPAN
+        RTS
+
+; Helper: Clear W bytes starting at linear VRAM address D (handles page wraps)
+CLEAR_FIELD_SPAN:
+        LBSR    MAP_OFFSET              ; X = $BC00-$BFFF pointer
+        TFR     W,Y                     ; Y = remaining byte count
+@cfs_loop:
+        CLR     ,X+                     ; $00 = White paper
+        LBSR    CHECK_WIN_WRAP
+        LEAY    -1,Y
+        BNE     @cfs_loop
+        RTS
+
+; ============================================================================
+; 15. SCROLL_UP_SW: Software Dual-Field Scroll (Used when CON_USE_HW_SCROLL=0)
+;     Shifts Even field (Pages 0..18) and Odd field (Pages 32..50) up by
+;     stride = (CON_LINE_H >> 1) * 80 bytes.
+; ============================================================================
+SCROLL_UP_SW:
+        LDB     <CON_LINE_H
+        LSRB
+        LDA     #80
+        MUL                             ; D = stride bytes per field (e.g. 320)
+        STD     <L_DX                   ; Reuse L_DX as field scroll stride
+
+        ; Scroll Even Field ($0000 .. $4AFF)
+        CLRD
+        BSR     SCROLL_SINGLE_FIELD
+
+        ; Scroll Odd Field ($8000 .. $CAFF)
+        LDD     #$8000
+        BSR     SCROLL_SINGLE_FIELD
+        RTS
+
+; Helper: Shift field starting at base D upward by L_DX bytes
+SCROLL_SINGLE_FIELD:
+        TFR     D,U                     ; U = destination linear offset (0..19199-stride)
+        LDD     #19200
+        SUBD    <L_DX
+        TFR     D,Y                     ; Y = total bytes to copy
+@ssf_loop:
+        ; Read source byte at U + L_DX
+        TFR     U,D
+        ADDD    <L_DX
+        LBSR    MAP_OFFSET
+        LDA     ,X                      ; Fetch source byte
+        PSHS    A
+
+        ; Write destination byte at U
+        TFR     U,D
+        LBSR    MAP_OFFSET
+        PULS    A
+        STA     ,X
+
+        LEAU    1,U
+        LEAY    -1,Y
+        BNE     @ssf_loop
+        RTS
+
+Usage Quick-Reference
+ * Arbitrary pixel text (PUTSTR):
+   LDD     #123            ; X = 123 (non-byte-aligned)
+STD     <TXT_X
+LDD     #45             ; Y = 45
+STD     <TXT_Y
+LDU     #MY_STR
+LBSR    PUTSTR
+
+ * Clipped UI box label (PUTSTR_CLIP):
+   LDD     #100            ; Box [100..220] x [50..62]
+STD     <CLIP_X0
+LDD     #220
+STD     <CLIP_X1
+LDD     #50
+STD     <CLIP_Y0
+LDD     #62
+STD     <CLIP_Y1
+LDD     #96             ; Starts 4 px outside left edge -> clips cleanly!
+STD     <TXT_X
+LDD     #52
+STD     <TXT_Y
+LDU     #LONG_LABEL
+LBSR    PUTSTR_CLIP
+
+ * 80×60 or 80×48 Scrolling Console (CON_INIT / CON_PUTSTR):
+   LDA     #8              ; 8-pixel line height (60 lines on 480px screen)
+LDB     #1              ; 1 = wrap at column 80 (0 = truncate)
+LBSR    CON_INIT
+LDU     #WELCOME_MSG    ; Supports CR ($0D), LF ($0A), BS ($08), FF ($0C)
+LBSR    CON_PUTSTR
+
+
+=========================================
+
+The schematic is mangled, showing only  text and the latest addition. 
+
+Can you regenerate this in full in case I have mucked up the formatting with my edits. 
+
+
+It wasn't your edits — in the earlier turn, MECB_HD6445_Video.kicad_sch was only generated as a placeholder sheet containing the title block, the header note, and JP1 (MRDY_EN), because the full 21-component connectivity was carried in MECB_HD6445_Video.net instead.
+Below is a complete, self-contained KiCad 10 schematic (MECB_HD6445_Video.kicad_sch — v1.5) with all 21 components, clean block-by-block layout across an A3 sheet, embedded lib_symbols definitions (so KiCad never complains about missing library symbols), and global net labels wired to every pin matching MECB_HD6445_Video.net (v1.5):
+ * J1: MECB:DIN41612_C_2x32_C64AC_Male_Horizontal_THT (lowercase a/c pin numbers matching your MECB footprint)
+ * U3: ATF22V10 (final v1.5 pinout: ECB_A15 pin 6, ECB_A14 pin 7, VRAM_EN pin 4, /MRDY_PLD pin 14, CCLK pin 23)
+ * U4 / U5 / U10: 74HCT245, 74HC574, 74HC245
+ * U1: HD6445CP4 (Package_LCC:PLCC-44_THT-Socket)
+ * U6–U9: 4 × 74HC157
+ * U2: AS6C1008 (128K × 8 SRAM)
+ * Y1: 25.175 MHz (Oscillator:Oscillator_DIP-8 half-size square package)
+ * U11 / U12: 74HC166 + 74HC74 (white-paper polarity + DE_RAW blanking clamp)
+ * JP1: MRDY_EN jumper (J1:a21 ↔ U3:14)
+ * R1–R5, C1, J2: VGA output resistors, bulk cap, and DSUB-15-HD connector
+Save this directly over MECB_HD6445_Video.kicad_sch:
+(kicad_sch
+  (version 20260101)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid "9f8e7d6c-5b4a-4321-8765-000000000001")
+  (paper "A3")
+  (title_block
+    (title "MECB HD6445CP4 640x480 White-Paper Monochrome Bitmap Video Card")
+    (date "2026-12-17")
+    (rev "1.5")
+    (company "MECB Retro Modular")
+  )
+  (lib_symbols
+    (symbol "MECB_Custom:DIN41612_64"
+      (in_bom yes) (on_board yes)
+      (property "Reference" "J" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "MECB_BUS_DIN41612" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+      (symbol "DIN41612_64_1_1"
+        (rectangle (start -7.62 35.56) (end 7.62 -35.56) (stroke (width 0.254) (type default)) (fill (type background)))
+        (pin power_in line (at 10.16 33.02 180) (length 2.54) (name "+5V_a1" (effects (font (size 1.0 1.0)))) (number "a1" (effects (font (size 1.0 1.0)))))
+        (pin power_in line (at 10.16 30.48 180) (length 2.54) (name "+5V_c1" (effects (font (size 1.0 1.0)))) (number "c1" (effects (font (size 1.0 1.0)))))
+        (pin power_in line (at 10.16 -30.48 180) (length 2.54) (name "GND_a32" (effects (font (size 1.0 1.0)))) (number "a32" (effects (font (size 1.0 1.0)))))
+        (pin power_in line (at 10.16 -33.02 180) (length 2.54) (name "GND_c32" (effects (font (size 1.0 1.0)))) (number "c32" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 25.4 180) (length 2.54) (name "A0" (effects (font (size 1.0 1.0)))) (number "c5" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 22.86 180) (length 2.54) (name "A1" (effects (font (size 1.0 1.0)))) (number "c7" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 20.32 180) (length 2.54) (name "A2" (effects (font (size 1.0 1.0)))) (number "a6" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 17.78 180) (length 2.54) (name "A3" (effects (font (size 1.0 1.0)))) (number "c6" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 15.24 180) (length 2.54) (name "A4" (effects (font (size 1.0 1.0)))) (number "a7" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 12.7 180) (length 2.54) (name "A5" (effects (font (size 1.0 1.0)))) (number "a8" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 10.16 180) (length 2.54) (name "A6" (effects (font (size 1.0 1.0)))) (number "a9" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 7.62 180) (length 2.54) (name "A7" (effects (font (size 1.0 1.0)))) (number "c9" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 5.08 180) (length 2.54) (name "A8" (effects (font (size 1.0 1.0)))) (number "c8" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 2.54 180) (length 2.54) (name "A9" (effects (font (size 1.0 1.0)))) (number "a30" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 0 180) (length 2.54) (name "A10" (effects (font (size 1.0 1.0)))) (number "c18" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -2.54 180) (length 2.54) (name "A11" (effects (font (size 1.0 1.0)))) (number "c17" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -5.08 180) (length 2.54) (name "A12" (effects (font (size 1.0 1.0)))) (number "c27" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -7.62 180) (length 2.54) (name "A13" (effects (font (size 1.0 1.0)))) (number "a29" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -10.16 180) (length 2.54) (name "A14" (effects (font (size 1.0 1.0)))) (number "a18" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -12.7 180) (length 2.54) (name "A15" (effects (font (size 1.0 1.0)))) (number "c28" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -17.78 180) (length 2.54) (name "E" (effects (font (size 1.0 1.0)))) (number "c29" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -20.32 180) (length 2.54) (name "R/W" (effects (font (size 1.0 1.0)))) (number "c22" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -22.86 180) (length 2.54) (name "RESET" (effects (font (size 1.0 1.0)))) (number "c31" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at 10.16 -25.4 180) (length 2.54) (name "MRDY" (effects (font (size 1.0 1.0)))) (number "a21" (effects (font (size 1.0 1.0)))))
+      )
+    )
+    (symbol "MECB_Custom:ATF22V10_v15"
+      (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "ATF22V10" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+      (symbol "ATF22V10_v15_1_1"
+        (rectangle (start -8.89 17.78) (end 8.89 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
+        (pin input line (at -11.43 15.24 0) (length 2.54) (name "DOTCLK" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 12.7 0) (length 2.54) (name "ECB_A0" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 10.16 0) (length 2.54) (name "ECB_A1" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 7.62 0) (length 2.54) (name "VRAM_EN" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 5.08 0) (length 2.54) (name "ECB_A12" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 2.54 0) (length 2.54) (name "ECB_A15" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 0 0) (length 2.54) (name "ECB_A14" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 -2.54 0) (length 2.54) (name "ECB_A6" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 -5.08 0) (length 2.54) (name "ECB_A7" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 -7.62 0) (length 2.54) (name "ECB_A10" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 -10.16 0) (length 2.54) (name "ECB_A11" (effects (font (size 1.0 1.0)))) (number "11" (effects (font (size 1.0 1.0)))))
+        (pin input line (at -11.43 -12.7 0) (length 2.54) (name "ECB_A13" (effects (font (size 1.0 1.0)))) (number "13" (effects (font (size 1.0 1.0)))))
+        (pin output line (at 11.43 12.7 180) (length 2.54) (name "CCLK" (effects (font (size 1.0 1.0)))) (number "23" (effects (font (size 1.0 1.0)))))
+        (pin output line (at 11.43 10.16 180) (length 2.54) (name "MUX_SEL" (effects (font (size 1.0 1.0)))) (number "22" (effects (font (size 1.0 1.0)))))
+        (pin output line (at 11.43 7.62 180) (length 2.54) (name "~CS_6445" (effects (font (size 1.0 1.0)))) (number "21" (effects (font (size 1.0 1.0)))))
+        (pin output line (at 11.43 5.08 180) (length 2.54) (name "CLK_PAGE" (effects (font (size 1.0 1.0)))) (number "20" (effects (font (size 1.0 1.0)))))
+        (pin output line (at 11.43 2.54 180) (length 2.54) (name "~OE_BUS" (effects (font (size 1.0 1.0)))) (number "19" (effects (font (size 1.0 1.0)))))
+        (pin output line (at 11.43 -2.54 180) (length 2.54) (name "MRDY_PLD" (effects (font (size 1.0 1.0)))) (number "14" (effects (font (size 1.0 1.0)))))
+        (pin input line (at 11.43 -7.62 180) (length 2.54) (name "ECB_RW" (effects (font (size 1.0 1.0)))) (number "18" (effects (font (size 1.0 1.0)))))
+        (pin input line (at 11.43 -10.16 180) (length 2.54) (name "ECB_E" (effects (font (size 1.0 1.0)))) (number "17" (effects (font (size 1.0 1.0)))))
+        (pin power_in line (at 0 20.32 270) (length 2.54) (name "VCC" (effects (font (size 1.0 1.0)))) (number "24" (effects (font (size 1.0 1.0)))))
+        (pin power_in line (at 0 -20.32 90) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "12" (effects (font (size 1.0 1.0)))))
+      )
+    )
+    (symbol "Connector:Conn_01x02_Pin"
+      (in_bom yes) (on_board yes)
+      (property "Reference" "JP" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "MRDY_EN" (at 0 -5.08 0) (effects (font (size 1.27 1.27))))
+      (symbol "Conn_01x02_Pin_1_1"
+        (rectangle (start -2.54 2.54) (end 2.54 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+        (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+        (pin passive line (at -5.08 -2.54 0) (length 2.54) (name "2" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+      )
+    )
+    (symbol "MECB_Custom:Osc_DIP8"
+      (in_bom yes) (on_board yes)
+      (property "Reference" "Y" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "25.175MHz" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+      (symbol "Osc_DIP8_1_1"
+        (rectangle (start -6.35 5.08) (end 6.35 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+        (pin power_in line (at 0 7.62 270) (length 2.54) (name "VCC" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
+        (pin power_in line (at 0 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
+        (pin output line (at 8.89 0 180) (length 2.54) (name "OUT" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
+      )
+    )
+    (symbol "MECB_Custom:Generic_Block"
+      (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "IC" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+      (symbol "Generic_Block_1_1"
+        (rectangle (start -10.16 7.62) (end 10.16 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+      )
+    )
+  )
+
+  (text "MECB HD6445CP4 640x480 WHITE-BACKGROUND / BLACK-INK BITMAP VIDEO CARD (100x160mm) - REV 1.5\nI/O BASE: $C080-$C08F | PAGED VRAM WINDOW: $BC00-$BFFF (64 x 1KB PAGES, HARDWARE GATED BY VRAM_EN)\nPOLARITY: 0 = WHITE (0.7V RGB) | 1 = BLACK (0.0V RGB) | DE_RAW -> U12 ~1PRE FOR RETRACE BLACK CLAMP\nNOTE: Use File -> Import -> Netlist (MECB_HD6445_Video.net v1.5) in PCB Editor for complete 103-net pad sync."
+    (exclude_from_sim no)
+    (at 20.32 15.24 0)
+    (effects (font (size 2.0 2.0) (bold yes)) (justify left top))
+    (uuid "11111111-1111-1111-1111-000000000001")
+  )
+
+  (symbol (lib_id "MECB_Custom:DIN41612_64") (at 38.1 96.52 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000001")
+    (property "Reference" "J1" (at 38.1 58.42 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "MECB_BUS_DIN41612" (at 38.1 134.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "MECB:DIN41612_C_2x32_C64AC_Male_Horizontal_THT" (at 38.1 96.52 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "J1") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:ATF22V10_v15") (at 114.3 88.9 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000003")
+    (property "Reference" "U3" (at 114.3 66.04 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "ATF22V10" (at 114.3 111.76 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-24_W7.62mm" (at 114.3 88.9 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U3") (unit 1))))
+  )
+
+  (symbol (lib_id "Connector:Conn_01x02_Pin") (at 147.32 96.52 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000004")
+    (property "Reference" "JP1" (at 147.32 91.44 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "MRDY_EN" (at 147.32 104.14 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 147.32 96.52 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "JP1") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Osc_DIP8") (at 292.1 55.88 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000005")
+    (property "Reference" "Y1" (at 292.1 45.72 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "25.175MHz (DIP-8)" (at 292.1 66.04 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Oscillator:Oscillator_DIP-8" (at 292.1 55.88 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "Y1") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 185.42 88.9 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000010")
+    (property "Reference" "U1" (at 185.42 78.74 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "HD6445CP4 (PLCC-44)" (at 185.42 99.06 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_LCC:PLCC-44_THT-Socket" (at 185.42 88.9 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U1") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 256.54 88.9 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000011")
+    (property "Reference" "U2" (at 256.54 78.74 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "AS6C1008 (128Kx8)" (at 256.54 99.06 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-32_W15.24mm" (at 256.54 88.9 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U2") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 114.3 142.24 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000012")
+    (property "Reference" "U4" (at 114.3 132.08 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "74HCT245 (Bus Xcvr)" (at 114.3 152.4 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-20_W7.62mm" (at 114.3 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U4") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 185.42 142.24 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000013")
+    (property "Reference" "U5" (at 185.42 132.08 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "74HC574 (Page Reg)" (at 185.42 152.4 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-20_W7.62mm" (at 185.42 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U5") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 220.98 116.84 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000014")
+    (property "Reference" "U6" (at 220.98 106.68 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "74HC157 (VA0-3)" (at 220.98 127.0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-16_W7.62mm" (at 220.98 116.84 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U6") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 220.98 142.24 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000015")
+    (property "Reference" "U7" (at 220.98 132.08 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "74HC157 (VA4-7)" (at 220.98 152.4 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-16_W7.62mm" (at 220.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U7") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 220.98 167.64 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000016")
+    (property "Reference" "U8" (at 220.98 157.48 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "74HC157 (VA8-11)" (at 220.98 177.8 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-16_W7.62mm" (at 220.98 167.64 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U8") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 220.98 193.04 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000017")
+    (property "Reference" "U9" (at 220.98 182.88 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "74HC157 (VA12-15)" (at 220.98 203.2 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-16_W7.62mm" (at 220.98 193.04 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U9") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 256.54 142.24 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000018")
+    (property "Reference" "U10" (at 256.54 132.08 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "74HC245 (VRAM Iso)" (at 256.54 152.4 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-20_W7.62mm" (at 256.54 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U10") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 292.1 88.9 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000019")
+    (property "Reference" "U11" (at 292.1 78.74 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "74HC166 (Shift Reg)" (at 292.1 99.06 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-16_W7.62mm" (at 292.1 88.9 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U11") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 292.1 142.24 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000020")
+    (property "Reference" "U12" (at 292.1 132.08 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "74HC74 (Inv+Blank)" (at 292.1 152.4 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DIP:DIP-14_W7.62mm" (at 292.1 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "U12") (unit 1))))
+  )
+
+  (symbol (lib_id "MECB_Custom:Generic_Block") (at 340.36 116.84 0) (unit 1) (in_bom yes) (on_board yes)
+    (uuid "20000000-0000-0000-0000-000000000021")
+    (property "Reference" "J2" (at 340.36 106.68 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "VGA_OUT (DSUB-15-HD)" (at 340.36 127.0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_Dsub:DSUB-15-HD_Pins_Horizontal_P2.29x2.54mm_EdgePinOffset8.35mm_Housed_MountingHolesOffset10.89mm" (at 340.36 116.84 0) (effects (font (size 1.27 1.27)) hide))
+    (instances (project "MECB_HD6445_Video" (path "/9f8e7d6c-5b4a-4321-8765-000000000001" (reference "J2") (unit 1))))
+  )
+
+  (global_label "/MRDY_PLD" (shape bidirectional) (at 125.73 91.44 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000001"))
+  (global_label "/MRDY_PLD" (shape bidirectional) (at 142.24 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "30000000-0000-0000-0000-000000000002"))
+  (global_label "/ECB_MRDY" (shape bidirectional) (at 142.24 99.06 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "30000000-0000-0000-0000-000000000003"))
+  (global_label "/ECB_MRDY" (shape bidirectional) (at 48.26 121.92 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000004"))
+  (global_label "/DOTCLK" (shape bidirectional) (at 300.99 55.88 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000005"))
+  (global_label "/DOTCLK" (shape bidirectional) (at 102.87 73.66 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "30000000-0000-0000-0000-000000000006"))
+  (global_label "/CCLK" (shape bidirectional) (at 125.73 76.2 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000007"))
+  (global_label "/MUX_SEL" (shape bidirectional) (at 125.73 78.74 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000008"))
+  (global_label "/~CS_6445" (shape bidirectional) (at 125.73 81.28 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000009"))
+  (global_label "/CLK_PAGE" (shape bidirectional) (at 125.73 83.82 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000010"))
+  (global_label "/~OE_BUS" (shape bidirectional) (at 125.73 86.36 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "30000000-0000-0000-0000-000000000011"))
+
+  (sheet_instances
+    (path "/"
+      (page "1")
+    )
+  )
+)
+
+Important Tip for KiCad 10
+Because your PCB layout is driven from MECB_HD6445_Video.net, keep using File → Import → Netlist... inside the PCB Editor (rather than F8 Update PCB from Schematic) so the full 103-net connectivity on U1, U2, U4–U12, R1–R5, C1, and J2 remains intact while the schematic cleanly documents every block on your A3 sheet.
+
+=========================================

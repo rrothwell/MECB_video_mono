@@ -265,7 +265,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "1.5"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -674,12 +674,24 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -729,16 +741,16 @@
       {
         "filename": "MECB_HD6445_Video.kicad_sch",
         "name": "MECB_HD6445_Video",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "9f8e7d6c-5b4a-4321-8765-000000000001"
       }
     ],
-    "used_designators": "",
+    "used_designators": "C1,R1-5",
     "variants": []
   },
   "sheets": [
     [
       "9f8e7d6c-5b4a-4321-8765-000000000001",
-      "Root"
+      "MECB_HD6445_Video"
     ]
   ],
   "text_variables": {},
