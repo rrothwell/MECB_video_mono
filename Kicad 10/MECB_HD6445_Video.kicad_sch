@@ -6681,6 +6681,375 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "MECB HD6445CP4 640x480 WHITE-BACKGROUND / BLACK-INK BITMAP VIDEO CARD (100x160mm) - REV 1.5\nI/O BASE: $C080-$C08F | PAGED VRAM WINDOW: $BC00-$BFFF (64 x 1KB PAGES, HARDWARE GATED BY VRAM_EN)\nPOLARITY: 0 = WHITE (0.7V RGB) | 1 = BLACK (0.0V RGB) | DE_RAW -> U12 ~1PRE FOR RETRACE BLACK CLAMP\nNOTE: Use File -> Import -> Netlist (MECB_HD6445_Video.net v1.5) in PCB Editor for complete 103-net pad sync."
 		(exclude_from_sim no)
@@ -6695,10 +7064,52 @@
 		(uuid "11111111-1111-1111-1111-000000000001")
 	)
 	(junction
+		(at 242.57 274.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f2d2506-5024-46af-b998-7a3373f8c834")
+	)
+	(junction
+		(at 242.57 144.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6c328487-301e-4f84-adfc-36e01987330e")
+	)
+	(junction
+		(at 242.57 209.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "79cb6698-b8c2-4879-8900-7a86a36798ab")
+	)
+	(junction
+		(at 340.36 35.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "840a1a7e-2470-4f4e-a884-bf8f72a2e62b")
+	)
+	(junction
 		(at 200.66 135.89)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a7acb77c-02eb-4dab-9822-ddf5b4307687")
+	)
+	(junction
+		(at 340.36 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c0a09891-d10e-4a9c-8baa-8fa128618a4d")
+	)
+	(junction
+		(at 242.57 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c5a3094e-a49e-4e48-8ef1-8187dd518ea6")
+	)
+	(junction
+		(at 151.13 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dfa48d49-fc68-4330-bcf4-75ba6f49a14c")
 	)
 	(junction
 		(at 214.63 135.89)
@@ -6851,6 +7262,15 @@
 		(uuid "227476f6-679c-44d1-91af-7b0012c4b3b0")
 	)
 	(bus_entry
+		(at 270.51 58.42)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26117e17-129b-4916-9fad-b24fd5a47346")
+	)
+	(bus_entry
 		(at 214.63 186.69)
 		(size 2.54 -2.54)
 		(stroke
@@ -6959,6 +7379,15 @@
 		(uuid "416254cd-ddd0-41d2-b04d-88c5677557d6")
 	)
 	(bus_entry
+		(at 270.51 43.18)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46c1f01b-6600-40c6-b0f2-3152ef746f99")
+	)
+	(bus_entry
 		(at 218.44 109.22)
 		(size 2.54 -2.54)
 		(stroke
@@ -7031,6 +7460,15 @@
 		(uuid "52b124aa-e149-4831-a134-e17f3c76defc")
 	)
 	(bus_entry
+		(at 270.51 66.04)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56bd6647-9f56-4597-bbe0-70727c799af2")
+	)
+	(bus_entry
 		(at 198.12 76.2)
 		(size 2.54 2.54)
 		(stroke
@@ -7076,6 +7514,15 @@
 		(uuid "5f98e26d-d06f-450f-b9e2-32ff80c7b14e")
 	)
 	(bus_entry
+		(at 270.51 73.66)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6074e9d6-2728-4620-ac90-269908dc8d6e")
+	)
+	(bus_entry
 		(at 218.44 196.85)
 		(size 2.54 -2.54)
 		(stroke
@@ -7119,6 +7566,15 @@
 			(type default)
 		)
 		(uuid "67c52529-d4a2-46b0-b2de-36ebd4e55f23")
+	)
+	(bus_entry
+		(at 270.51 48.26)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "685b63ce-649a-4a87-96e9-8e9175f4865d")
 	)
 	(bus_entry
 		(at 138.43 81.28)
@@ -7193,6 +7649,15 @@
 		(uuid "81e0e053-af43-4b37-b1a2-a221e29708f9")
 	)
 	(bus_entry
+		(at 270.51 50.8)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "821fbe43-b576-48be-90ad-bacb3659d49a")
+	)
+	(bus_entry
 		(at 218.44 44.45)
 		(size 2.54 -2.54)
 		(stroke
@@ -7202,6 +7667,15 @@
 		(uuid "84fbffdb-53c7-4935-bdaa-5db4ff8face6")
 	)
 	(bus_entry
+		(at 270.51 35.56)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86a860f1-bcba-48eb-9e3c-0655032da3c2")
+	)
+	(bus_entry
 		(at 214.63 236.22)
 		(size 2.54 -2.54)
 		(stroke
@@ -7209,6 +7683,15 @@
 			(type default)
 		)
 		(uuid "871eb7fb-c0d5-4804-b6d5-3e550c45284e")
+	)
+	(bus_entry
+		(at 270.51 60.96)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c9587c7-3226-4e9c-9335-bd8bd993285c")
 	)
 	(bus_entry
 		(at 214.63 41.91)
@@ -7236,6 +7719,15 @@
 			(type default)
 		)
 		(uuid "95ef7c52-e34f-44e0-affc-7b3c8e047885")
+	)
+	(bus_entry
+		(at 270.51 38.1)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95f0b18f-8b89-4c76-855c-3964d60106be")
 	)
 	(bus_entry
 		(at 198.12 73.66)
@@ -7292,6 +7784,24 @@
 		(uuid "9e79b9f6-27b2-4517-95f5-103d14c97b59")
 	)
 	(bus_entry
+		(at 270.51 55.88)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f119f71-232a-4535-81bc-79447dbdf34f")
+	)
+	(bus_entry
+		(at 270.51 68.58)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f808b38-a6c9-44ec-bd18-270c7a871c2c")
+	)
+	(bus_entry
 		(at 138.43 58.42)
 		(size 2.54 -2.54)
 		(stroke
@@ -7308,6 +7818,24 @@
 			(type default)
 		)
 		(uuid "a4f9bd19-8ea8-4d5d-9639-8af3836b5688")
+	)
+	(bus_entry
+		(at 270.51 45.72)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a72d3437-a9e9-40ed-8387-ce67fbe8eb1c")
+	)
+	(bus_entry
+		(at 270.51 40.64)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a88c6bc6-33da-48a8-888d-29879ba9391d")
 	)
 	(bus_entry
 		(at 214.63 114.3)
@@ -7481,6 +8009,15 @@
 		(uuid "d7404038-3dd9-4bf3-a14c-7b44899467d5")
 	)
 	(bus_entry
+		(at 270.51 53.34)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d84edfbf-4c01-432f-8a9f-fa6ded73f541")
+	)
+	(bus_entry
 		(at 168.91 177.8)
 		(size 2.54 2.54)
 		(stroke
@@ -7506,6 +8043,15 @@
 			(type default)
 		)
 		(uuid "e5700ed0-9ddc-4353-97a8-51497f6944f5")
+	)
+	(bus_entry
+		(at 270.51 71.12)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e65b2290-33f7-4919-9d53-8e936a6f1665")
 	)
 	(bus_entry
 		(at 46.99 78.74)
@@ -7562,6 +8108,15 @@
 		(uuid "f860c59e-3b35-4af8-9235-c0c1a46fa7d0")
 	)
 	(bus_entry
+		(at 270.51 63.5)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8842cdc-2627-4627-be62-2ded07ff5e03")
+	)
+	(bus_entry
 		(at 198.12 81.28)
 		(size 2.54 2.54)
 		(stroke
@@ -7611,6 +8166,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 48.26) (xy 279.4 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02fe212a-966e-4374-ad91-411fe9bfe5cc")
+	)
+	(wire
+		(pts
 			(xy 220.98 57.15) (xy 229.87 57.15)
 		)
 		(stroke
@@ -7621,6 +8186,26 @@
 	)
 	(wire
 		(pts
+			(xy 242.57 144.78) (xy 229.87 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03f3abb5-9af7-4b26-a109-19981e82b0ed")
+	)
+	(wire
+		(pts
+			(xy 229.87 201.93) (xy 229.87 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "052632c5-7097-4720-8e48-ce894f3cc5f6")
+	)
+	(wire
+		(pts
 			(xy 217.17 46.99) (xy 229.87 46.99)
 		)
 		(stroke
@@ -7628,6 +8213,16 @@
 			(type default)
 		)
 		(uuid "05a2db9f-3b45-44ea-bc1c-fe4addbcd1d1")
+	)
+	(wire
+		(pts
+			(xy 273.05 63.5) (xy 279.4 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "064c3d49-7afc-4feb-aeb6-cda2c0f97145")
 	)
 	(wire
 		(pts
@@ -7691,6 +8286,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 68.58) (xy 279.4 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0df4ffb5-5d5c-4cd3-a5c2-f1b19ea698a1")
+	)
+	(wire
+		(pts
 			(xy 35.56 73.66) (xy 46.99 73.66)
 		)
 		(stroke
@@ -7708,6 +8313,16 @@
 			(type default)
 		)
 		(uuid "13613719-923e-4cda-98c8-e506726286a9")
+	)
+	(wire
+		(pts
+			(xy 273.05 73.66) (xy 279.4 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16327c1e-105f-465b-8976-bda414849432")
 	)
 	(wire
 		(pts
@@ -7761,6 +8376,26 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 144.78) (xy 374.65 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cee4ea3-12d4-4d7b-b917-2535e6aeeed5")
+	)
+	(wire
+		(pts
+			(xy 147.32 93.98) (xy 147.32 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d82d17a-f472-48eb-a657-a4271fcfc836")
+	)
+	(wire
+		(pts
 			(xy 255.27 241.3) (xy 260.35 241.3)
 		)
 		(stroke
@@ -7781,6 +8416,16 @@
 	)
 	(wire
 		(pts
+			(xy 342.9 147.32) (xy 334.01 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f68a866-eda3-4d2f-b20a-4faadcd826be")
+	)
+	(wire
+		(pts
 			(xy 220.98 41.91) (xy 229.87 41.91)
 		)
 		(stroke
@@ -7798,6 +8443,26 @@
 			(type default)
 		)
 		(uuid "2124c744-d141-416d-8568-65d86897d493")
+	)
+	(wire
+		(pts
+			(xy 273.05 55.88) (xy 279.4 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2573d838-9fcd-4586-bff4-c2a017458716")
+	)
+	(wire
+		(pts
+			(xy 242.57 274.32) (xy 229.87 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25d83d91-e749-436b-b1a3-63919249bbe9")
 	)
 	(wire
 		(pts
@@ -7831,6 +8496,26 @@
 	)
 	(wire
 		(pts
+			(xy 327.66 102.87) (xy 325.12 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bdab45f-5d29-4105-8440-d920ccbc74d4")
+	)
+	(wire
+		(pts
+			(xy 334.01 144.78) (xy 334.01 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c533126-c43c-40e1-b0cc-cb81248f18dd")
+	)
+	(wire
+		(pts
 			(xy 217.17 184.15) (xy 229.87 184.15)
 		)
 		(stroke
@@ -7838,6 +8523,16 @@
 			(type default)
 		)
 		(uuid "31cfe539-1564-4cfa-8053-515424177816")
+	)
+	(wire
+		(pts
+			(xy 151.13 93.98) (xy 147.32 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3233ac20-09b5-486d-9dea-70fdf8c683dc")
 	)
 	(wire
 		(pts
@@ -7868,6 +8563,26 @@
 			(type default)
 		)
 		(uuid "3999ae14-88dc-4d15-a021-5b0a4c23abe7")
+	)
+	(wire
+		(pts
+			(xy 365.76 154.94) (xy 374.65 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a4a01f5-a207-4864-b7a0-befbe995f09b")
+	)
+	(wire
+		(pts
+			(xy 46.99 63.5) (xy 46.99 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a4b2a27-4650-4ae6-9f4f-3eb8b61f11fb")
 	)
 	(wire
 		(pts
@@ -7938,6 +8653,16 @@
 			(type default)
 		)
 		(uuid "409bcb90-0fb3-454c-9303-1cc76aef2724")
+	)
+	(wire
+		(pts
+			(xy 35.56 66.04) (xy 35.56 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4237365b-aa32-47e5-87dd-473457def8aa")
 	)
 	(wire
 		(pts
@@ -8021,6 +8746,26 @@
 	)
 	(wire
 		(pts
+			(xy 358.14 218.44) (xy 358.14 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49d8cfb4-80f0-4e17-abd8-031e43051b44")
+	)
+	(wire
+		(pts
+			(xy 273.05 40.64) (xy 279.4 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c14a97e-6635-44ca-bdd2-1cda5e998159")
+	)
+	(wire
+		(pts
 			(xy 157.48 175.26) (xy 168.91 175.26)
 		)
 		(stroke
@@ -8028,6 +8773,16 @@
 			(type default)
 		)
 		(uuid "4dbc02f2-3abf-4852-8109-7b62ec031530")
+	)
+	(wire
+		(pts
+			(xy 273.05 38.1) (xy 279.4 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5108f623-0b1e-4a10-a717-47aa978cb972")
 	)
 	(wire
 		(pts
@@ -8101,6 +8856,26 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 102.87) (xy 151.13 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e01ed04-feed-4b5e-935f-ef234e9997b4")
+	)
+	(bus
+		(pts
+			(xy 270.51 71.12) (xy 270.51 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e34c3fe-a9f8-48bb-9eab-2c051e350735")
+	)
+	(wire
+		(pts
 			(xy 220.98 259.08) (xy 229.87 259.08)
 		)
 		(stroke
@@ -8108,6 +8883,16 @@
 			(type default)
 		)
 		(uuid "5ff917a4-5e93-4fba-a33d-e2f04fafb14b")
+	)
+	(wire
+		(pts
+			(xy 273.05 66.04) (xy 279.4 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6002ec1c-3afb-4ff2-878e-9e4c38019ffa")
 	)
 	(bus
 		(pts
@@ -8128,16 +8913,6 @@
 			(type default)
 		)
 		(uuid "62b48c6e-8484-48ee-a2ef-9a19213c9cb0")
-	)
-	(bus
-		(pts
-			(xy 270.51 34.29) (xy 270.51 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62efb64c-db51-46cd-a69a-827f2e4a0857")
 	)
 	(wire
 		(pts
@@ -8171,6 +8946,16 @@
 	)
 	(wire
 		(pts
+			(xy 354.33 213.36) (xy 365.76 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68e7e12f-4791-49d7-9b4b-aeada48ea576")
+	)
+	(wire
+		(pts
 			(xy 181.61 63.5) (xy 198.12 63.5)
 		)
 		(stroke
@@ -8189,6 +8974,16 @@
 		)
 		(uuid "6baa8189-ff9a-4e73-bb9e-e9c14850cc39")
 	)
+	(wire
+		(pts
+			(xy 229.87 137.16) (xy 229.87 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6bde19f4-9aac-489f-a515-63e01add8723")
+	)
 	(bus
 		(pts
 			(xy 138.43 135.89) (xy 200.66 135.89)
@@ -8198,6 +8993,26 @@
 			(type default)
 		)
 		(uuid "6cbb839c-59d8-45b9-961b-3ae8346033db")
+	)
+	(wire
+		(pts
+			(xy 273.05 50.8) (xy 279.4 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d91a185-ad92-4de1-9ff7-a4145f4f2ff1")
+	)
+	(wire
+		(pts
+			(xy 332.74 43.18) (xy 332.74 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e0ec05a-5bfb-47ce-85f0-3f1ec3b9e831")
 	)
 	(wire
 		(pts
@@ -8211,6 +9026,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 46.99) (xy 151.13 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74a406ef-bff8-40e6-9292-b5c6ef635e9f")
+	)
+	(wire
+		(pts
 			(xy 181.61 57.15) (xy 198.12 57.15)
 		)
 		(stroke
@@ -8218,6 +9043,16 @@
 			(type default)
 		)
 		(uuid "74b3fa37-1e45-42b1-bc53-356d18c9f89a")
+	)
+	(wire
+		(pts
+			(xy 229.87 72.39) (xy 229.87 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74eb5e5d-86fd-4c72-8a81-abceb9b8e5fe")
 	)
 	(wire
 		(pts
@@ -8248,6 +9083,16 @@
 			(type default)
 		)
 		(uuid "791bbd2a-011d-4086-9d49-0cf2bf3e158e")
+	)
+	(wire
+		(pts
+			(xy 229.87 266.7) (xy 229.87 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7983554b-04bd-4a7b-b0ca-fd42e40c591b")
 	)
 	(wire
 		(pts
@@ -8361,6 +9206,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 45.72) (xy 279.4 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81c16d0c-5d66-4ad6-b65c-ddcfde216c16")
+	)
+	(wire
+		(pts
 			(xy 255.27 233.68) (xy 260.35 233.68)
 		)
 		(stroke
@@ -8378,6 +9233,16 @@
 			(type default)
 		)
 		(uuid "82078b10-ab75-4360-bf95-ffa7b7ac173f")
+	)
+	(wire
+		(pts
+			(xy 374.65 134.62) (xy 365.76 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83cff75f-4a5d-47fa-971e-1e596ab3eb51")
 	)
 	(wire
 		(pts
@@ -8421,6 +9286,16 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 134.62) (xy 365.76 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d224790-1e95-4881-91a6-38c63fae6022")
+	)
+	(wire
+		(pts
 			(xy 35.56 134.62) (xy 46.99 134.62)
 		)
 		(stroke
@@ -8438,6 +9313,16 @@
 			(type default)
 		)
 		(uuid "900689f9-3e36-4163-b46c-0651204a81ac")
+	)
+	(bus
+		(pts
+			(xy 270.51 34.29) (xy 270.51 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90155437-573a-4389-afd1-99566402d4c5")
 	)
 	(wire
 		(pts
@@ -8458,6 +9343,26 @@
 			(type default)
 		)
 		(uuid "90f474da-32fe-48e7-a96c-384db72a0eb1")
+	)
+	(wire
+		(pts
+			(xy 35.56 66.04) (xy 46.99 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91cae937-42b6-4413-8795-33ed9bd85440")
+	)
+	(wire
+		(pts
+			(xy 242.57 80.01) (xy 229.87 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98439706-0c07-4c29-a32d-de1860664911")
 	)
 	(bus
 		(pts
@@ -8501,6 +9406,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 60.96) (xy 279.4 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c42faf0-5aaa-477f-8ed7-efdd5c3fa472")
+	)
+	(wire
+		(pts
 			(xy 220.98 121.92) (xy 229.87 121.92)
 		)
 		(stroke
@@ -8508,6 +9423,16 @@
 			(type default)
 		)
 		(uuid "a00b4f69-243f-49ee-a076-1917d0ca689e")
+	)
+	(wire
+		(pts
+			(xy 151.13 100.33) (xy 151.13 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1093b96-6199-433b-9e08-aac382e1216e")
 	)
 	(wire
 		(pts
@@ -8528,6 +9453,16 @@
 			(type default)
 		)
 		(uuid "a3f0b655-c6f3-4998-9fb1-66307fde74cf")
+	)
+	(wire
+		(pts
+			(xy 325.12 115.57) (xy 340.36 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4db476c-b21d-44d9-a3cf-2e512cdca8e1")
 	)
 	(wire
 		(pts
@@ -8588,6 +9523,16 @@
 			(type default)
 		)
 		(uuid "ab06657b-417d-410a-8ee8-d94c38ca62df")
+	)
+	(wire
+		(pts
+			(xy 365.76 157.48) (xy 374.65 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b09bd3dd-defd-4b34-aa09-4e15db39e551")
 	)
 	(bus
 		(pts
@@ -8651,6 +9596,16 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 228.6) (xy 354.33 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8c1e7a3-8320-4b6b-a533-843d0ff23189")
+	)
+	(wire
+		(pts
 			(xy 140.97 53.34) (xy 151.13 53.34)
 		)
 		(stroke
@@ -8658,6 +9613,36 @@
 			(type default)
 		)
 		(uuid "b8c83391-7ffc-45ad-9938-963fbbd20ca8")
+	)
+	(wire
+		(pts
+			(xy 142.24 38.1) (xy 151.13 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8e66302-a4c6-4edc-972f-d95de13db1cb")
+	)
+	(wire
+		(pts
+			(xy 332.74 35.56) (xy 340.36 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd085335-3970-4f1b-a7c5-4abe1b1411f2")
+	)
+	(wire
+		(pts
+			(xy 242.57 209.55) (xy 229.87 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c09743e8-7023-4db4-9b64-c023bf16ee63")
 	)
 	(wire
 		(pts
@@ -8729,6 +9714,16 @@
 		)
 		(uuid "c934fa08-9345-4ac6-9ee7-39774f0a3c91")
 	)
+	(wire
+		(pts
+			(xy 151.13 38.1) (xy 151.13 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9dbfd33-8efd-4b6f-91c8-7350e86dc394")
+	)
 	(bus
 		(pts
 			(xy 195.58 35.56) (xy 218.44 35.56)
@@ -8738,6 +9733,16 @@
 			(type default)
 		)
 		(uuid "ca6b4073-254e-4281-ba8c-0231fa00610e")
+	)
+	(wire
+		(pts
+			(xy 325.12 102.87) (xy 325.12 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd4745e7-fa21-4a1d-b3e0-892904b365dd")
 	)
 	(bus
 		(pts
@@ -8771,6 +9776,16 @@
 	)
 	(wire
 		(pts
+			(xy 273.05 71.12) (xy 279.4 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d26d1604-ac60-407a-99fe-7f26550fb9c8")
+	)
+	(wire
+		(pts
 			(xy 255.27 176.53) (xy 260.35 176.53)
 		)
 		(stroke
@@ -8778,6 +9793,16 @@
 			(type default)
 		)
 		(uuid "d4607f27-807c-4287-8a3a-dd73c28faabf")
+	)
+	(wire
+		(pts
+			(xy 354.33 213.36) (xy 354.33 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5a05564-bd7c-4d11-9281-63bd16a89709")
 	)
 	(bus
 		(pts
@@ -8791,13 +9816,33 @@
 	)
 	(wire
 		(pts
-			(xy 340.36 50.8) (xy 340.36 64.77)
+			(xy 35.56 226.06) (xy 46.99 226.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "da174b39-4fd3-4b56-9d48-972fd06f3006")
+		(uuid "dc49ea64-a3a5-4507-9b6d-c9b56fb8af1d")
+	)
+	(wire
+		(pts
+			(xy 273.05 58.42) (xy 279.4 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e011666d-f68e-4d14-ada7-6d356d6733a5")
+	)
+	(wire
+		(pts
+			(xy 365.76 139.7) (xy 374.65 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e053e970-e381-4865-ba69-281546d5a967")
 	)
 	(wire
 		(pts
@@ -8811,6 +9856,16 @@
 	)
 	(wire
 		(pts
+			(xy 398.78 119.38) (xy 398.78 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e099128b-9863-44aa-95b0-ed09bf6b5baa")
+	)
+	(wire
+		(pts
 			(xy 255.27 191.77) (xy 260.35 191.77)
 		)
 		(stroke
@@ -8818,6 +9873,26 @@
 			(type default)
 		)
 		(uuid "e27a4654-e0d8-494d-9634-f690d163211a")
+	)
+	(wire
+		(pts
+			(xy 279.4 43.18) (xy 273.05 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4e1a4f7-0949-4edb-89fc-edb3e564996b")
+	)
+	(wire
+		(pts
+			(xy 273.05 76.2) (xy 279.4 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e756eea3-5664-4b6e-ba17-1e3abf690254")
 	)
 	(wire
 		(pts
@@ -8848,6 +9923,16 @@
 			(type default)
 		)
 		(uuid "ee465bc9-06b7-404e-947d-c11cf625790a")
+	)
+	(wire
+		(pts
+			(xy 273.05 53.34) (xy 279.4 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f23d7829-8016-44cd-babd-0928fe1173ee")
 	)
 	(wire
 		(pts
@@ -8910,7 +9995,7 @@
 		(uuid "00618d08-a407-4f39-96c7-3a2a4d502f72")
 	)
 	(label "MA6"
-		(at 151.13 77.47 180)
+		(at 149.86 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8928,16 +10013,6 @@
 			(justify left bottom)
 		)
 		(uuid "047c4302-d4e7-4c56-9ff2-fb0749a4c587")
-	)
-	(label "GND"
-		(at 327.66 102.87 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "04ad9dcd-ace2-4f31-91b2-6cdad0db57b0")
 	)
 	(label "MA6"
 		(at 229.87 119.38 180)
@@ -8958,16 +10033,6 @@
 			(justify right bottom)
 		)
 		(uuid "064e52e7-f5f3-458d-be76-bae528220ce5")
-	)
-	(label "+5V"
-		(at 340.36 50.8 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "06b30414-2bba-470f-ae17-308659d10e33")
 	)
 	(label "VA15"
 		(at 255.27 256.54 0)
@@ -8990,7 +10055,7 @@
 		(uuid "06fb30a5-e96c-47b1-8b8d-62b1ae5d33ba")
 	)
 	(label "RA0"
-		(at 181.61 48.26 0)
+		(at 182.88 46.99 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9029,16 +10094,6 @@
 		)
 		(uuid "0da33418-9b53-4c52-b5cd-fafa454df708")
 	)
-	(label "GND"
-		(at 292.1 83.82 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0e8f1b8b-6217-4359-b808-a387279f0ac7")
-	)
 	(label "VA13"
 		(at 255.27 241.3 0)
 		(effects
@@ -9070,7 +10125,7 @@
 		(uuid "0fd8f636-f605-42d7-8876-ed7979cc9655")
 	)
 	(label "MA4"
-		(at 151.13 69.85 180)
+		(at 149.86 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9079,15 +10134,15 @@
 		)
 		(uuid "10bd4155-de01-4e83-b3ce-9177a8928a80")
 	)
-	(label "+5V"
-		(at 242.57 226.06 90)
+	(label "VA15"
+		(at 279.4 76.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "1123b343-dcff-4a05-a863-32b3f129c1dd")
+		(uuid "110f60e6-862c-424d-8b9e-7693bdbd5ff1")
 	)
 	(label "ECB_A7"
 		(at 88.9 87.63 180)
@@ -9119,16 +10174,6 @@
 		)
 		(uuid "12bbf2d7-affc-45df-9280-a6ccbc774f00")
 	)
-	(label "GND"
-		(at 237.49 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1574a7a2-3896-48f8-9e3d-a9b82739788b")
-	)
 	(label "ECB_A4"
 		(at 88.9 80.01 180)
 		(effects
@@ -9150,7 +10195,7 @@
 		(uuid "1717c756-7c3f-48fd-b957-012256f3db44")
 	)
 	(label "BD2"
-		(at 181.61 74.93 0)
+		(at 182.88 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9330,7 +10375,7 @@
 		(uuid "2b03b35b-02b5-4f40-bdf1-8fcbd93aefd1")
 	)
 	(label "BD4"
-		(at 181.61 86.36 0)
+		(at 182.88 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9390,7 +10435,7 @@
 		(uuid "336582e0-472a-421d-9389-cb2dee52c8f8")
 	)
 	(label "BD7"
-		(at 181.61 97.79 0)
+		(at 182.88 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9400,7 +10445,7 @@
 		(uuid "3701266c-0de1-40b5-8e81-a3157d235f27")
 	)
 	(label "~CS_6445"
-		(at 181.61 101.6 0)
+		(at 182.88 85.09 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9408,16 +10453,6 @@
 			(justify left bottom)
 		)
 		(uuid "38522126-10e4-4866-a20c-35e00884e923")
-	)
-	(label "GND"
-		(at 66.04 54.61 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "38ceabb4-29e7-45a4-a5b2-c44f64341132")
 	)
 	(label "VA2"
 		(at 255.27 54.61 0)
@@ -9450,7 +10485,7 @@
 		(uuid "3c12ec36-92e6-4903-b374-deeacad79b4d")
 	)
 	(label "MA1"
-		(at 151.13 58.42 180)
+		(at 149.86 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9539,16 +10574,6 @@
 		)
 		(uuid "46536454-86fd-4a2b-b786-b2738c4b894f")
 	)
-	(label "GND"
-		(at 144.78 208.28 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "468b112d-4bd5-45a9-8537-b3cdef203a72")
-	)
 	(label "ECB_RW"
 		(at 111.76 90.17 0)
 		(effects
@@ -9570,7 +10595,7 @@
 		(uuid "4ae5aa26-5413-4f23-aa99-c44b30a245b4")
 	)
 	(label "VGA_B"
-		(at 394.97 101.6 270)
+		(at 394.97 88.9 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9620,7 +10645,7 @@
 		(uuid "52ddf22b-dbae-49c9-981f-be993e68a199")
 	)
 	(label "VGA_HS_OUT"
-		(at 379.73 111.76 270)
+		(at 389.89 119.38 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9629,18 +10654,8 @@
 		)
 		(uuid "53713d48-5c96-4620-a841-15d55c89b186")
 	)
-	(label "GND"
-		(at 340.36 115.57 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "545e3b33-135d-43eb-b8d3-c54ce1473145")
-	)
 	(label "MA2"
-		(at 151.13 62.23 180)
+		(at 149.86 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9659,18 +10674,8 @@
 		)
 		(uuid "5687a5f6-5346-486c-bc09-798751feea2e")
 	)
-	(label "+5V"
-		(at 66.04 46.99 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "56c2e690-b264-4800-879f-0c60912f425c")
-	)
 	(label "VGA_G"
-		(at 387.35 101.6 270)
+		(at 387.35 88.9 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9690,7 +10695,7 @@
 		(uuid "599a2ad7-48e9-4ce0-8985-afb1c2ea0071")
 	)
 	(label "ECB_RW"
-		(at 181.61 113.03 0)
+		(at 184.15 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9779,16 +10784,6 @@
 		)
 		(uuid "63100016-12bf-4d09-bce5-de5443fc59d7")
 	)
-	(label "+5V"
-		(at 292.1 33.02 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "646a40dc-3058-41bf-ae26-bb78d2256aa3")
-	)
 	(label "ECB_A5"
 		(at 229.87 114.3 180)
 		(effects
@@ -9800,7 +10795,7 @@
 		(uuid "65c1a547-5953-4f52-a87e-a05d28ba81d2")
 	)
 	(label "PIX_SHIFT"
-		(at 335.28 160.02 180)
+		(at 326.39 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9840,16 +10835,6 @@
 		(uuid "69e39fbb-35ad-462d-8f2a-f7a576063207")
 	)
 	(label "GND"
-		(at 340.36 50.8 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6a996cb6-298d-4d6f-8fef-7eb4323b0858")
-	)
-	(label "GND"
 		(at 374.65 144.78 180)
 		(effects
 			(font
@@ -9860,7 +10845,7 @@
 		(uuid "6cffe6d1-c535-4c63-9cad-09a4ef5a4669")
 	)
 	(label "ECB_E"
-		(at 181.61 109.22 0)
+		(at 184.15 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9870,7 +10855,7 @@
 		(uuid "6d156029-544e-4965-aa31-d47d50b36a6e")
 	)
 	(label "DOTCLK"
-		(at 335.28 162.56 180)
+		(at 326.39 137.16 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9889,7 +10874,7 @@
 		)
 		(uuid "6d547503-845c-4805-9638-ea944cea030f")
 	)
-	(label "VA15"
+	(label "VA14"
 		(at 279.4 73.66 180)
 		(effects
 			(font
@@ -9898,16 +10883,6 @@
 			(justify right bottom)
 		)
 		(uuid "6d58efc7-2777-4cad-9850-2a7bf1de919a")
-	)
-	(label "GND"
-		(at 242.57 274.32 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6f1ddcc2-dd1f-4ee8-9805-ba9f1dc7d0c8")
 	)
 	(label "P3"
 		(at 229.87 243.84 180)
@@ -9940,7 +10915,7 @@
 		(uuid "7251410f-82e6-4be3-b24a-e41679544819")
 	)
 	(label "MA8"
-		(at 151.13 88.9 180)
+		(at 149.86 76.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9948,16 +10923,6 @@
 			(justify right bottom)
 		)
 		(uuid "72e8008d-b289-4662-a37e-5ea966ebedb5")
-	)
-	(label "+5V"
-		(at 144.78 167.64 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "73eceb2e-3c1d-4c19-aaf1-b1ca509671cc")
 	)
 	(label "RA0"
 		(at 222.885 256.54 180)
@@ -9990,7 +10955,7 @@
 		(uuid "76a3bc16-2bd9-44e5-ba17-38d6fa994d1c")
 	)
 	(label "MA14"
-		(at 181.61 63.5 0)
+		(at 185.42 59.69 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9998,16 +10963,6 @@
 			(justify left bottom)
 		)
 		(uuid "771cc7ce-d0f1-4b43-a813-e40db43552d8")
-	)
-	(label "GND"
-		(at 151.13 111.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "771f551f-b656-4dc8-9bf0-e6f8782c4a7d")
 	)
 	(label "ECB_A6"
 		(at 88.9 85.09 180)
@@ -10020,7 +10975,7 @@
 		(uuid "77767180-7f3c-4740-a908-7ab827f8c505")
 	)
 	(label "CCLK"
-		(at 181.61 116.84 0)
+		(at 184.15 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10039,16 +10994,6 @@
 		)
 		(uuid "7a8a9a39-b0fd-41cf-8fc2-b857413e37fc")
 	)
-	(label "+5V"
-		(at 340.36 35.56 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7d346173-ef07-41ec-adfd-bf797df934d1")
-	)
 	(label "VD6"
 		(at 304.8 53.34 0)
 		(effects
@@ -10060,7 +11005,7 @@
 		(uuid "7dcafa7e-fb6e-4080-9666-952d5accbec5")
 	)
 	(label "BD6"
-		(at 181.61 93.98 0)
+		(at 182.88 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10149,36 +11094,6 @@
 		)
 		(uuid "826a7a19-04bd-4c98-982d-9b5cb253cc80")
 	)
-	(label "GND"
-		(at 242.57 144.78 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "83d0828a-f905-4a92-a52d-a8bc991f297c")
-	)
-	(label "+5V"
-		(at 292.1 151.13 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "84369441-cff4-4329-9d7a-f40094852127")
-	)
-	(label "GND"
-		(at 100.33 102.87 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "846c2ae0-aeae-49df-96c5-d5b585b2043d")
-	)
 	(label "PIX_SHIFT"
 		(at 355.6 90.17 0)
 		(effects
@@ -10260,7 +11175,7 @@
 		(uuid "8ff480ed-a838-465c-883f-1a1bc80584c4")
 	)
 	(label "BD3"
-		(at 181.61 82.55 0)
+		(at 182.88 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10268,16 +11183,6 @@
 			(justify left bottom)
 		)
 		(uuid "910bc15a-940b-4f6c-a383-4802c426e1b6")
-	)
-	(label "+5V"
-		(at 242.57 161.29 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "916e98c4-16d1-4e04-9d11-367a87a3860a")
 	)
 	(label "GND"
 		(at 374.65 154.94 180)
@@ -10299,18 +11204,8 @@
 		)
 		(uuid "927a980b-db6c-479f-9335-edf182768074")
 	)
-	(label "GND"
-		(at 292.1 191.77 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "92a63417-faaf-4b9a-a5ce-e2b6257d1391")
-	)
 	(label "BD0"
-		(at 181.61 67.31 0)
+		(at 182.88 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10400,7 +11295,7 @@
 		(uuid "9895e893-cdca-4cae-a239-084cc0f768a6")
 	)
 	(label "MA5"
-		(at 151.13 73.66 180)
+		(at 149.86 66.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10410,7 +11305,7 @@
 		(uuid "98c49b59-b6ca-46c8-ae61-fd6607e40842")
 	)
 	(label "PIX_INV_BLANKED"
-		(at 394.97 93.98 90)
+		(at 394.97 81.28 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10440,7 +11335,7 @@
 		(uuid "9af83a6d-7007-4394-b643-598a6c492e46")
 	)
 	(label "PIX_INV_BLANKED"
-		(at 387.35 93.98 90)
+		(at 387.35 81.28 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10469,8 +11364,18 @@
 		)
 		(uuid "9bfb9238-a17c-45bf-b52c-3eff00363374")
 	)
+	(label "RA4"
+		(at 182.88 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9ce14d3e-d20b-42a3-8f46-d2816a9aceeb")
+	)
 	(label "VGA_R"
-		(at 379.73 101.6 270)
+		(at 379.73 90.17 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10480,7 +11385,7 @@
 		(uuid "9d78e496-3612-4b74-b835-3c4cc08f7790")
 	)
 	(label "MA11"
-		(at 151.13 100.33 180)
+		(at 151.13 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10510,7 +11415,7 @@
 		(uuid "a14baed3-817f-48a9-a90c-a9efa0f21fc0")
 	)
 	(label "MA7"
-		(at 151.13 85.09 180)
+		(at 149.86 73.66 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10549,15 +11454,15 @@
 		)
 		(uuid "a5eb872c-c96b-4a26-869b-a25b5b3a47f0")
 	)
-	(label "+5V"
-		(at 100.33 167.64 90)
+	(label "RA1"
+		(at 182.88 49.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a81aab85-cbc3-404c-9cd3-7d29b570e03b")
+		(uuid "a692262a-0284-439c-9585-eb41384055c9")
 	)
 	(label "ECB_A10"
 		(at 88.9 90.17 180)
@@ -10570,7 +11475,7 @@
 		(uuid "a8baba95-dc11-44ec-8e77-a5c43321ef90")
 	)
 	(label "PIX_INV_BLANKED"
-		(at 350.52 165.1 0)
+		(at 341.63 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10590,7 +11495,7 @@
 		(uuid "aae83286-1a86-4df4-9a4e-8617a200cc3a")
 	)
 	(label "ECB_A0"
-		(at 181.61 105.41 0)
+		(at 184.15 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10608,16 +11513,6 @@
 			(justify right bottom)
 		)
 		(uuid "ab9c28c5-e326-4909-8de1-f13372ec3093")
-	)
-	(label "+5V"
-		(at 151.13 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "acf38c8c-0383-4cdd-9a94-24c50987b79e")
 	)
 	(label "ECB_D3"
 		(at 87.63 182.88 180)
@@ -10650,7 +11545,7 @@
 		(uuid "ae042c78-90be-4cc6-bcc1-57d4ba74cfe9")
 	)
 	(label "PIX_INV_BLANKED"
-		(at 379.73 93.98 90)
+		(at 379.73 81.28 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10669,16 +11564,6 @@
 		)
 		(uuid "afd7a11f-0ff7-4585-9f5d-5a4c15c74eb9")
 	)
-	(label "+5V"
-		(at 242.57 96.52 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b0316bb9-230c-4316-a6f8-8244389a9241")
-	)
 	(label "P1"
 		(at 229.87 194.31 180)
 		(effects
@@ -10690,7 +11575,7 @@
 		(uuid "b0737504-ba9f-4ac0-959f-3502222914c7")
 	)
 	(label "VGA_HS"
-		(at 379.73 104.14 90)
+		(at 388.62 111.76 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10720,7 +11605,7 @@
 		(uuid "b36c9e49-f101-4881-a0a1-c132e7048bd0")
 	)
 	(label "DE_RAW"
-		(at 342.9 154.94 90)
+		(at 334.01 129.54 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10738,16 +11623,6 @@
 			(justify right bottom)
 		)
 		(uuid "b5b58d9d-12da-46e3-9c3d-5a030818a576")
-	)
-	(label "+5V"
-		(at 100.33 62.23 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b5fac433-0a24-4171-941c-b55bd73114ef")
 	)
 	(label "VA4"
 		(at 279.4 48.26 180)
@@ -10798,16 +11673,6 @@
 			(justify left bottom)
 		)
 		(uuid "bdbac0fa-4378-406f-ad4e-fe3c9e855084")
-	)
-	(label "GND"
-		(at 242.57 209.55 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bf586140-6271-460d-8f71-4aaec0dd4b21")
 	)
 	(label "VD5"
 		(at 304.8 171.45 0)
@@ -10899,16 +11764,6 @@
 		)
 		(uuid "c83be63c-6c4a-40e4-a640-ff8add2f35a8")
 	)
-	(label "+5V"
-		(at 238.76 31.75 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c83cf8c4-310e-48aa-8405-46ef68b56a54")
-	)
 	(label "ECB_A0"
 		(at 88.9 69.85 180)
 		(effects
@@ -10980,7 +11835,7 @@
 		(uuid "d09289d2-e6ad-4036-a979-3f01a5ebdabe")
 	)
 	(label "VGA_HS"
-		(at 181.61 44.45 0)
+		(at 182.88 43.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10990,7 +11845,7 @@
 		(uuid "d1731b9e-44d1-43d5-9b13-ec06fc5b7f35")
 	)
 	(label "BD5"
-		(at 181.61 90.17 0)
+		(at 182.88 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11000,7 +11855,7 @@
 		(uuid "d1d4a30a-30c7-4f82-ba58-758521dc4a66")
 	)
 	(label "MA9"
-		(at 151.13 92.71 180)
+		(at 149.86 78.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11010,7 +11865,7 @@
 		(uuid "d2b6da01-a856-415d-8484-6435662420d4")
 	)
 	(label "BD1"
-		(at 181.61 71.12 0)
+		(at 182.88 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11040,7 +11895,7 @@
 		(uuid "d5ff2b88-038b-4a94-a018-8bb8315540e2")
 	)
 	(label "MA13"
-		(at 151.13 107.95 180)
+		(at 151.13 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11090,7 +11945,7 @@
 		(uuid "daaa3395-b6b2-4707-86fb-4a4c0e05d235")
 	)
 	(label "MA10"
-		(at 151.13 96.52 180)
+		(at 151.13 81.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11100,7 +11955,7 @@
 		(uuid "dab5f5ad-9b46-409e-bda2-70d5f450c699")
 	)
 	(label "DE_RAW"
-		(at 151.13 115.57 180)
+		(at 151.13 96.52 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11160,7 +12015,7 @@
 		(uuid "df6e5f69-33ae-4375-9b8e-54a90316d5cc")
 	)
 	(label "VGA_VS"
-		(at 387.35 104.14 90)
+		(at 398.78 116.84 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11179,6 +12034,16 @@
 		)
 		(uuid "e1e57e8c-16ab-4d24-8a6a-548f30297189")
 	)
+	(label "RA2"
+		(at 182.88 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e31c7fc9-b69f-4aaa-89b0-5431e9f234fc")
+	)
 	(label "ECB_D4"
 		(at 44.45 86.36 180)
 		(effects
@@ -11190,7 +12055,7 @@
 		(uuid "e32acdc0-5da8-49e6-9167-0ac4bbb677da")
 	)
 	(label "MA12"
-		(at 151.13 104.14 180)
+		(at 151.13 86.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11210,7 +12075,7 @@
 		(uuid "e482b932-50d7-4556-a030-1cdd47641c7f")
 	)
 	(label "VGA_VS_OUT"
-		(at 387.35 111.76 270)
+		(at 398.78 127 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11260,7 +12125,7 @@
 		(uuid "e8808efc-070b-425a-9bea-a53038c7c217")
 	)
 	(label "MA3"
-		(at 151.13 66.04 180)
+		(at 149.86 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11270,7 +12135,7 @@
 		(uuid "e90e9c08-3b2b-403d-b269-c1b842110d86")
 	)
 	(label "VGA_VS"
-		(at 181.61 40.64 0)
+		(at 182.88 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11278,16 +12143,6 @@
 			(justify left bottom)
 		)
 		(uuid "e94eb283-0e81-4ad2-bbfc-efefd512839d")
-	)
-	(label "GND"
-		(at 100.33 208.28 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e9d59929-9817-4dcb-88fc-6eb7338a1d81")
 	)
 	(label "VA5"
 		(at 279.4 50.8 180)
@@ -11389,15 +12244,15 @@
 		)
 		(uuid "f35608eb-c956-49c0-9ce0-7a141043686f")
 	)
-	(label "+5V"
-		(at 342.9 170.18 270)
+	(label "RA3"
+		(at 182.88 54.61 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "f8c773bc-a82a-4278-8cf2-e16de252208c")
+		(uuid "f7c5f4d0-497c-4e67-93a4-13ed4e485825")
 	)
 	(label "VD6"
 		(at 327.66 90.17 180)
@@ -11692,6 +12547,592 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 242.57 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "05931ba4-fde6-4705-b0ba-b51824e5eeb9")
+		(property "Reference" "#PWR04"
+			(at 242.57 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 242.57 220.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 242.57 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f22db49b-3f09-4a90-a610-87513b0387b1")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 38.1 226.06 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "068209bf-e3a6-43b5-b98c-c2e7b17b9daf")
+		(property "Reference" "#FLG02"
+			(at 38.1 227.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 38.1 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 38.1 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9513445a-54f6-4e7d-a336-98539c092471")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 46.99 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "06aaa56f-15ce-4621-88b2-7f20882fa7a1")
+		(property "Reference" "#PWR033"
+			(at 46.99 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 46.99 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 46.99 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 46.99 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 46.99 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6838f8c6-6742-4c5c-8c07-1abbf14531ac")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 242.57 209.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0dbc3342-d852-418c-981c-0bac6953055d")
+		(property "Reference" "#PWR018"
+			(at 242.57 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 242.57 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 209.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 209.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 242.57 209.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6ace088f-500d-41e3-bc08-4af7210304d0")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "14e6ea23-bd92-427d-bf74-83deb728b124")
+		(property "Reference" "#PWR035"
+			(at 147.32 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 147.32 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 147.32 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "568dee5b-b9dc-4f7e-bd97-5985e274cd92")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "74xx:74HC74")
+		(at 365.76 220.98 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1661e46e-cb7e-4d6e-a123-396b19938be6")
+		(property "Reference" "U12"
+			(at 367.9033 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC74"
+			(at 367.9033 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 365.76 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT74.pdf"
+			(at 365.76 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual D Flip-flop, Set & Reset"
+			(at 365.76 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "9"
+			(uuid "a84243dd-7bcb-4079-b3dc-e8848a77621a")
+		)
+		(pin "5"
+			(uuid "98bc5bf0-9b09-4631-9f5c-e456b22c72f4")
+		)
+		(pin "8"
+			(uuid "a9f5797e-e798-4184-b35d-4456a89d7b5c")
+		)
+		(pin "6"
+			(uuid "f71ea6fd-66f0-4928-8944-adbd162ea56b")
+		)
+		(pin "3"
+			(uuid "d72913f0-d364-4783-b53b-d3cea85b5456")
+		)
+		(pin "10"
+			(uuid "0df7230b-bb05-46ca-88cc-f315c109c00d")
+		)
+		(pin "11"
+			(uuid "086f8f04-c722-4c1d-8cc1-4608963f5887")
+		)
+		(pin "12"
+			(uuid "018afcc1-10b0-4fa0-9362-69d660a6952b")
+		)
+		(pin "13"
+			(uuid "ec3fda9b-c21b-4835-a4a9-d0a435ce672d")
+		)
+		(pin "14"
+			(uuid "262deceb-c99a-49ce-bc1a-a6ce38248a92")
+		)
+		(pin "7"
+			(uuid "a2219efb-b0d2-4eb2-8229-b54196b70210")
+		)
+		(pin "2"
+			(uuid "dc7de68e-d379-4dd1-88b0-904059912ba3")
+		)
+		(pin "1"
+			(uuid "b641c97e-41b8-4c83-bcf8-8344dc5b350d")
+		)
+		(pin "4"
+			(uuid "628b5c8e-c50c-4306-b2a0-5da764c5779b")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "U12")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 242.57 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1ae3062e-bf46-47f4-96f6-41ccbf1fc688")
+		(property "Reference" "#PWR02"
+			(at 242.57 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 242.57 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 242.57 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6133d518-bd9d-4c9e-9c89-c37ad20b7609")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "MECB_symbols:MECB_64AC")
 		(at 27.94 147.32 0)
 		(mirror y)
@@ -11714,7 +13155,7 @@
 			)
 		)
 		(property "Value" "MECB_BUS_DIN41612"
-			(at 28.448 232.918 0)
+			(at 27.94 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11969,7 +13410,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000003")
 		(property "Reference" "U3"
-			(at 100.33 59.69 0)
+			(at 87.884 102.616 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11979,7 +13420,7 @@
 			)
 		)
 		(property "Value" "ATF22V10"
-			(at 100.33 105.41 0)
+			(at 90.932 105.156 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12211,7 +13652,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000005")
 		(property "Reference" "Y1"
-			(at 340.36 33.02 0)
+			(at 326.898 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12221,7 +13662,7 @@
 			)
 		)
 		(property "Value" "25.175MHz"
-			(at 340.36 53.34 0)
+			(at 330.962 53.086 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12296,7 +13737,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000010")
 		(property "Reference" "U1"
-			(at 166.37 66.04 0)
+			(at 166.624 109.728 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12306,7 +13747,7 @@
 			)
 		)
 		(property "Value" "HD6445CP4"
-			(at 166.37 86.36 0)
+			(at 166.37 112.268 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12681,7 +14122,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000012")
 		(property "Reference" "U4"
-			(at 100.33 177.8 0)
+			(at 88.392 206.502 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12691,7 +14132,7 @@
 			)
 		)
 		(property "Value" "74HCT245"
-			(at 100.33 198.12 0)
+			(at 91.44 208.788 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12825,7 +14266,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000013")
 		(property "Reference" "U5"
-			(at 144.78 177.8 0)
+			(at 133.858 206.502 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12835,7 +14276,7 @@
 			)
 		)
 		(property "Value" "74HC574"
-			(at 144.78 198.12 0)
+			(at 136.906 209.042 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13497,7 +14938,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000018")
 		(property "Reference" "U10"
-			(at 292.1 161.29 0)
+			(at 297.688 189.992 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13507,7 +14948,7 @@
 			)
 		)
 		(property "Value" "74HC245"
-			(at 292.1 181.61 0)
+			(at 299.72 192.278 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13641,7 +15082,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000019")
 		(property "Reference" "U11"
-			(at 340.36 80.01 0)
+			(at 352.044 81.026 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13651,7 +15092,7 @@
 			)
 		)
 		(property "Value" "74HC166"
-			(at 340.36 100.33 0)
+			(at 353.822 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13763,7 +15204,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74HC74")
-		(at 342.9 162.56 0)
+		(at 334.01 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13773,7 +15214,7 @@
 		(dnp no)
 		(uuid "20000000-0000-0000-0000-000000000020")
 		(property "Reference" "U12"
-			(at 342.9 152.4 0)
+			(at 325.12 144.526 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13783,7 +15224,7 @@
 			)
 		)
 		(property "Value" "74HC74"
-			(at 342.9 172.72 0)
+			(at 326.39 147.066 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13793,7 +15234,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 342.9 162.56 0)
+			(at 334.01 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13804,7 +15245,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 342.9 162.56 0)
+			(at 334.01 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13815,7 +15256,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 342.9 162.56 0)
+			(at 334.01 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13826,7 +15267,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/DIP/legacy"
-			(at 342.9 162.56 0)
+			(at 334.01 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14017,8 +15458,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 379.73 107.95 0)
+		(lib_id "power:GND")
+		(at 66.04 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14027,31 +15468,30 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "32910716-b0bf-44af-a07b-dd892ca01503")
-		(property "Reference" "R4"
-			(at 382.27 106.6799 0)
+		(uuid "21c53440-884b-4add-bbef-d55d5abd80c4")
+		(property "Reference" "#PWR032"
+			(at 66.04 60.96 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "68"
-			(at 382.27 109.2199 0)
+		(property "Value" "GND"
+			(at 66.04 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 377.952 107.95 90)
+		(property "Footprint" ""
+			(at 66.04 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14062,7 +15502,474 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 379.73 107.95 0)
+			(at 66.04 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 66.04 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e9e63366-a3ac-4a52-9150-9e414923e207")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 242.57 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "249d8f19-7940-4b6c-bb89-55611166aebb")
+		(property "Reference" "#PWR020"
+			(at 242.57 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 242.57 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 242.57 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cbf16d3d-a8c6-4757-8e54-4a4dfcdbd07a")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 38.1 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2700175c-2d51-4e77-a673-c84a9553d5be")
+		(property "Reference" "#FLG01"
+			(at 38.1 64.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 38.1 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 38.1 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a812e32d-030f-4aa0-b342-c030a65e8f9d")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 386.08 233.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2a0b743a-531e-4e6e-b3c5-f1ef09fbdd53")
+		(property "Reference" "#PWR012"
+			(at 386.08 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 386.08 238.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 386.08 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 386.08 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 386.08 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b815fdda-11a6-42ed-9088-8dda192b5c45")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 144.78 167.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2e3e24da-12e9-4952-9e00-323a0f8381c7")
+		(property "Reference" "#PWR026"
+			(at 144.78 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 144.78 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 144.78 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "029fd262-3053-4255-b0f0-c0b8b770a22a")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "30b1814a-9dd9-4d81-87ba-03f05122364a")
+		(property "Reference" "#PWR017"
+			(at 292.1 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 287.782 193.802 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 292.1 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "be3679dd-4507-4645-9fa2-f547a5ac6a08")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 389.89 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "32910716-b0bf-44af-a07b-dd892ca01503")
+		(property "Reference" "R4"
+			(at 392.43 114.808 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "68"
+			(at 392.43 116.8399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 388.112 115.57 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 389.89 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14073,7 +15980,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 379.73 107.95 0)
+			(at 389.89 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14084,7 +15991,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 379.73 107.95 0)
+			(at 389.89 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14203,8 +16110,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 394.97 97.79 0)
+		(lib_id "power:+5V")
+		(at 386.08 213.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14213,31 +16120,30 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "4b8d311e-3263-44d4-ab6d-e9aa3629dfa1")
-		(property "Reference" "R3"
-			(at 397.51 96.5199 0)
+		(uuid "3b9224d2-d00e-4114-929b-e9cd3f543997")
+		(property "Reference" "#PWR09"
+			(at 386.08 217.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "330"
-			(at 397.51 99.0599 0)
+		(property "Value" "+5V"
+			(at 386.08 208.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 393.192 97.79 90)
+		(property "Footprint" ""
+			(at 386.08 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14248,7 +16154,86 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 394.97 97.79 0)
+			(at 386.08 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 386.08 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3936d580-a5d0-4299-8699-fde4938d2a3d")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 394.97 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4b8d311e-3263-44d4-ab6d-e9aa3629dfa1")
+		(property "Reference" "R3"
+			(at 397.51 83.8199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "330"
+			(at 397.51 86.3599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 393.192 85.09 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 394.97 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14259,7 +16244,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 394.97 97.79 0)
+			(at 394.97 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14270,7 +16255,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 394.97 97.79 0)
+			(at 394.97 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14296,8 +16281,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 387.35 107.95 0)
+		(lib_id "power:+5V")
+		(at 138.43 46.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14306,31 +16291,30 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b6602117-5c05-4918-b383-0df58507d39d")
-		(property "Reference" "R5"
-			(at 389.89 106.6799 0)
+		(uuid "520eb287-f048-4f6e-9d60-6c2a9d0bb6e8")
+		(property "Reference" "#PWR034"
+			(at 138.43 50.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "68"
-			(at 389.89 109.2199 0)
+		(property "Value" "+5V"
+			(at 138.43 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 385.572 107.95 90)
+		(property "Footprint" ""
+			(at 138.43 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14341,7 +16325,1020 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 387.35 107.95 0)
+			(at 138.43 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 138.43 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7e0c03a0-a7d8-444d-8249-6b03407088a5")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 100.33 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "58c16f34-14e6-400c-b661-043db4f20811")
+		(property "Reference" "#PWR023"
+			(at 100.33 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 100.33 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100.33 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 100.33 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bf30438d-da52-4505-a595-b7b0fed2b1cb")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 144.78 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5dc2f3c4-2d43-45ee-a6eb-27549d1c73b8")
+		(property "Reference" "#PWR029"
+			(at 144.78 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 144.78 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 144.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0eba5b91-f51d-492e-ade3-ddfa94bac722")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 342.9 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6933628e-4c37-4155-9559-dd909c7f5c11")
+		(property "Reference" "#PWR013"
+			(at 342.9 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 342.9 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 342.9 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 342.9 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 342.9 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1362ca2-329e-4e3c-97b6-43072e879e38")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 365.76 160.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6a39c3d0-6f37-4562-8126-8a6598a24452")
+		(property "Reference" "#PWR036"
+			(at 365.76 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 361.442 162.052 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 365.76 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 365.76 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f5b6ee44-8ae4-4551-a97d-4bcb72914827")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7a40e95a-d277-4a16-89b9-56f8a6977295")
+		(property "Reference" "#PWR016"
+			(at 292.1 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 292.1 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 292.1 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6c57e4fb-b2c1-4481-b866-d62fc23f58dd")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 242.57 274.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7c686c07-1c89-4438-9e6f-6c6c40e3bdb5")
+		(property "Reference" "#PWR019"
+			(at 242.57 280.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 242.57 279.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 242.57 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5a9942b4-5494-4b26-9ce4-89fd82f4fe1b")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 358.14 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "86cc0f7b-66ee-404d-8f28-199d143795d0")
+		(property "Reference" "#PWR011"
+			(at 358.14 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 358.14 236.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 358.14 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 358.14 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 358.14 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "19dc24c2-67c0-4052-84d3-755e4fc29f7e")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 354.33 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9351c4a7-6437-41ac-a73c-4cfe8ac5f3ab")
+		(property "Reference" "#PWR010"
+			(at 354.33 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 354.33 208.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 354.33 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 354.33 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 354.33 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cfcc4abd-1c6f-4e25-9026-6ecbc18cd30a")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 242.57 161.29 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9cf43152-c375-4d01-9b39-2ef8be183c16")
+		(property "Reference" "#PWR03"
+			(at 242.57 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 242.57 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 242.57 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "127578a1-49e8-4013-8bdb-79eb5fecc61e")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 340.36 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a025a8da-b8bd-4c23-a6d2-080a33237866")
+		(property "Reference" "#PWR014"
+			(at 340.36 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 336.042 117.602 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 340.36 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 340.36 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2c4d243f-8e83-470a-9c44-0fb1464ba237")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a193a5e8-673e-4c28-84cf-ddfa106eea5f")
+		(property "Reference" "#PWR025"
+			(at 144.78 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 144.78 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 144.78 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa4c4577-9e11-46d1-b3d4-19d67f97fa3e")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 242.57 31.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a9e0d6bf-63f1-4907-b583-6a4976585c85")
+		(property "Reference" "#PWR01"
+			(at 242.57 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 242.57 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 242.57 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "537ccccc-482e-42dc-91cd-43c91404ed85")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 398.78 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b6602117-5c05-4918-b383-0df58507d39d")
+		(property "Reference" "R5"
+			(at 401.32 121.9199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "68"
+			(at 401.32 124.4599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 397.002 123.19 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 398.78 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14352,7 +17349,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 387.35 107.95 0)
+			(at 398.78 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14363,7 +17360,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 387.35 107.95 0)
+			(at 398.78 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14389,8 +17386,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 379.73 97.79 0)
+		(lib_id "power:+5V")
+		(at 292.1 151.13 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14398,32 +17395,30 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ccdfd076-3a66-4d98-a66a-9212696487fc")
-		(property "Reference" "R1"
-			(at 382.27 96.5199 0)
+		(uuid "b83a5dcd-a763-4f91-a247-9fca813234d1")
+		(property "Reference" "#PWR05"
+			(at 292.1 154.94 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "330"
-			(at 382.27 99.0599 0)
+		(property "Value" "+5V"
+			(at 288.036 149.098 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 377.952 97.79 90)
+		(property "Footprint" ""
+			(at 292.1 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14434,7 +17429,360 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 379.73 97.79 0)
+			(at 292.1 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 292.1 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b21866a-9f27-4e18-92bb-168ef47750ee")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 142.24 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bdea78d3-3cce-42f9-88cd-b582f453f847")
+		(property "Reference" "#PWR022"
+			(at 142.24 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.24 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 142.24 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "034a644f-2b01-493a-9984-5fcc848b5648")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "74xx:74HC74")
+		(at 386.08 223.52 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c515b7ca-2e2e-4ecf-9093-18aca6c7ba4a")
+		(property "Reference" "U12"
+			(at 392.43 222.2499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC74"
+			(at 392.43 224.7899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 386.08 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT74.pdf"
+			(at 386.08 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual D Flip-flop, Set & Reset"
+			(at 386.08 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "9"
+			(uuid "a84243dd-7bcb-4079-b3dc-e8848a77621a")
+		)
+		(pin "5"
+			(uuid "98bc5bf0-9b09-4631-9f5c-e456b22c72f4")
+		)
+		(pin "8"
+			(uuid "a9f5797e-e798-4184-b35d-4456a89d7b5c")
+		)
+		(pin "6"
+			(uuid "f71ea6fd-66f0-4928-8944-adbd162ea56b")
+		)
+		(pin "3"
+			(uuid "d72913f0-d364-4783-b53b-d3cea85b5456")
+		)
+		(pin "10"
+			(uuid "0df7230b-bb05-46ca-88cc-f315c109c00d")
+		)
+		(pin "11"
+			(uuid "086f8f04-c722-4c1d-8cc1-4608963f5887")
+		)
+		(pin "12"
+			(uuid "018afcc1-10b0-4fa0-9362-69d660a6952b")
+		)
+		(pin "13"
+			(uuid "ec3fda9b-c21b-4835-a4a9-d0a435ce672d")
+		)
+		(pin "14"
+			(uuid "262deceb-c99a-49ce-bc1a-a6ce38248a92")
+		)
+		(pin "7"
+			(uuid "a2219efb-b0d2-4eb2-8229-b54196b70210")
+		)
+		(pin "2"
+			(uuid "dc7de68e-d379-4dd1-88b0-904059912ba3")
+		)
+		(pin "1"
+			(uuid "b641c97e-41b8-4c83-bcf8-8344dc5b350d")
+		)
+		(pin "4"
+			(uuid "628b5c8e-c50c-4306-b2a0-5da764c5779b")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "U12")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 100.33 167.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c5ba3970-d976-42b4-b5a0-79aefc50f87c")
+		(property "Reference" "#PWR027"
+			(at 100.33 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 100.33 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100.33 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 100.33 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0ad10e5c-28f2-47d4-b38a-178f5347e6dc")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 379.73 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ccdfd076-3a66-4d98-a66a-9212696487fc")
+		(property "Reference" "R1"
+			(at 382.27 83.8199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "330"
+			(at 382.27 86.3599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 377.952 85.09 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 379.73 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14445,7 +17793,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 379.73 97.79 0)
+			(at 379.73 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14456,7 +17804,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 379.73 97.79 0)
+			(at 379.73 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14482,8 +17830,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 387.35 97.79 0)
+		(lib_id "power:+5V")
+		(at 340.36 35.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14492,31 +17840,30 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e896ac6e-f4e2-4894-b275-506466f6af2e")
-		(property "Reference" "R2"
-			(at 389.89 96.5199 0)
+		(uuid "cf7dbb7e-86db-42a6-8201-fff53bf01de3")
+		(property "Reference" "#PWR07"
+			(at 340.36 39.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "330"
-			(at 389.89 99.0599 0)
+		(property "Value" "+5V"
+			(at 340.36 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 385.572 97.79 90)
+		(property "Footprint" ""
+			(at 340.36 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14527,7 +17874,398 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 387.35 97.79 0)
+			(at 340.36 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 340.36 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "41617e10-c9dc-4c64-9b0f-a457ab644558")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 242.57 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e650475d-7391-41e4-a215-edb483d90e74")
+		(property "Reference" "#PWR021"
+			(at 242.57 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 242.57 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 242.57 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c22d572e-c470-4224-9d28-b312042e7196")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 100.33 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e6564b5e-b1ab-4905-b7a9-4ee026d70fcf")
+		(property "Reference" "#PWR024"
+			(at 100.33 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 100.33 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100.33 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 100.33 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6ca2a60-efca-4a86-a6f6-ad2043ef8e61")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 100.33 62.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e661acbd-97d8-4ce0-a109-6a9d09fefd34")
+		(property "Reference" "#PWR030"
+			(at 100.33 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 100.33 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100.33 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 100.33 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5d09265e-869b-46cb-a1a8-4259b086af7a")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 66.04 46.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e7af2c57-e5b3-45a0-857c-d39f37190778")
+		(property "Reference" "#PWR031"
+			(at 66.04 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 66.04 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 66.04 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7b8365b0-99fb-4c35-b942-8af41a407350")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 387.35 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e896ac6e-f4e2-4894-b275-506466f6af2e")
+		(property "Reference" "R2"
+			(at 389.89 83.8199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "330"
+			(at 389.89 86.3599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 385.572 85.09 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 387.35 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14538,7 +18276,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 387.35 97.79 0)
+			(at 387.35 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14549,7 +18287,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 387.35 97.79 0)
+			(at 387.35 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14574,117 +18312,321 @@
 			)
 		)
 	)
-	(group ""
-		(uuid "2072d692-873e-4ee2-8c11-855805076868")
-		(members "04ad9dcd-ace2-4f31-91b2-6cdad0db57b0" "06b30414-2bba-470f-ae17-308659d10e33"
-			"0949105b-8994-49db-9cd7-9b68c839f29b" "1717c756-7c3f-48fd-b957-012256f3db44"
-			"20000000-0000-0000-0000-000000000005" "20000000-0000-0000-0000-000000000019"
-			"27cf9af3-e342-4419-9ce3-da34312ff5ae" "30000000-0000-0000-0000-000000000005"
-			"3a54554e-e6a0-4e93-867f-a32253b9ce6a" "3c12ec36-92e6-4903-b374-deeacad79b4d"
-			"545e3b33-135d-43eb-b8d3-c54ce1473145" "68f3c7ec-7de8-49fd-9bff-47645a58650e"
-			"6a996cb6-298d-4d6f-8fef-7eb4323b0858" "7d346173-ef07-41ec-adfd-bf797df934d1"
-			"a09c0987-df32-4958-be08-60515de654df" "aae83286-1a86-4df4-9a4e-8617a200cc3a"
-			"b36c9e49-f101-4881-a0a1-c132e7048bd0" "da174b39-4fd3-4b56-9d48-972fd06f3006"
-			"f92357ef-9614-4ca0-b565-9bf0b945c63d" "f9ab6b4b-2248-4857-ad69-722794cedf85"
-			"fcd71605-248e-491c-bcfe-742575b1527c"
+	(symbol
+		(lib_id "power:+5V")
+		(at 292.1 33.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f315355a-7232-4b1e-94db-3171fd65154a")
+		(property "Reference" "#PWR06"
+			(at 292.1 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 292.1 27.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 292.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "25b423b0-ba16-49ed-a094-347d180bcea5")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
 		)
 	)
-	(group ""
-		(uuid "38576d0d-7d1a-4a4f-a94f-dd65f258df29")
-		(members "12bbf2d7-affc-45df-9280-a6ccbc774f00" "1deefa4e-c6dc-423f-b870-e20d5d95c41b"
-			"20000000-0000-0000-0000-000000000018" "256ddc06-6fc4-4bdb-9d61-55129ef310b5"
-			"29620957-712a-48b5-9973-4cdac254b9dd" "4164eb40-01ac-405b-a206-d0b96d0d2b64"
-			"81623c13-3bb1-4b12-81c4-0252a828bf4b" "84369441-cff4-4329-9d7a-f40094852127"
-			"8f180134-ea81-4991-bca8-cd783da5333f" "92a63417-faaf-4b9a-a5ce-e2b6257d1391"
-			"940f4fa2-1502-4c9f-9c3f-5ed1e18a15e2" "9469f926-5c40-4e37-92d7-0dad594a2cbd"
-			"949bb8b4-6d51-437c-b870-e122bcc2e307" "9af83a6d-7007-4394-b643-598a6c492e46"
-			"bcbf2b41-9460-4ac9-bf73-e136a5507574" "bff54722-a8fb-4e24-a37b-b79d194a77ea"
-			"c237bbbe-b5fe-4005-bb28-dfac22887cf1" "d8657dd3-0b7a-424b-9c62-a17ef18f5575"
-			"daaa3395-b6b2-4707-86fb-4a4c0e05d235"
+	(symbol
+		(lib_id "power:+5V")
+		(at 340.36 64.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f919aac1-5237-44a1-95fb-7fc8053082c7")
+		(property "Reference" "#PWR08"
+			(at 340.36 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 336.804 63.246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 340.36 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 340.36 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e9c7a71a-1f4c-407a-ae4e-a916095bcc49")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
 		)
 	)
-	(group ""
-		(uuid "3d55c0ce-5ebd-4cdf-8c42-d3c4b98b3db7")
-		(members "047c4302-d4e7-4c56-9ff2-fb0749a4c587" "054421bf-43d2-4039-8db7-3f8e648c9467"
-			"064e52e7-f5f3-458d-be76-bae528220ce5" "0eea30e6-c473-4d31-bcb4-848a65a0ddf2"
-			"19457f66-6ba7-4aa9-b861-fefccaf2e0b5" "20000000-0000-0000-0000-000000000015"
-			"65c1a547-5953-4f52-a87e-a05d28ba81d2" "82198a50-65bf-41e6-a247-88bb0babf62f"
-			"83d0828a-f905-4a92-a52d-a8bc991f297c" "9525e0e0-1b9c-4307-8a1f-98db9a01deb3"
-			"a14baed3-817f-48a9-a90c-a9efa0f21fc0" "a59e0f69-f4b4-40f6-b0f3-44f8f98b8d92"
-			"afd7a11f-0ff7-4585-9f5d-5a4c15c74eb9" "b0316bb9-230c-4316-a6f8-8244389a9241"
-			"b5b58d9d-12da-46e3-9c3d-5a030818a576" "d699c92f-a57d-4646-bc86-64d403ae7b38"
-			"e1e57e8c-16ab-4d24-8a6a-548f30297189"
+	(symbol
+		(lib_id "power:+5V")
+		(at 46.99 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f99e2108-9144-49e3-a4f5-9838a325325f")
+		(property "Reference" "#PWR028"
+			(at 46.99 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 46.99 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 46.99 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 46.99 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 46.99 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d9bcc205-9c36-4909-8f67-53c5d3711022")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
 		)
 	)
-	(group ""
-		(uuid "3d885587-063b-4783-9698-384fae963716")
-		(members "06e770ab-28c6-49e5-868d-6cb0a851d1ff" "06fb30a5-e96c-47b1-8b8d-62b1ae5d33ba"
-			"0ec1e02a-ea0a-439a-9a26-12df656faccb" "1123b343-dcff-4a05-a863-32b3f129c1dd"
-			"12b061f1-658a-4fcb-9cef-44226d0e437d" "1bdf9268-422d-4eab-b453-9ac7765603ef"
-			"20000000-0000-0000-0000-000000000017" "21a4bf87-e71d-4413-ace0-0b6fb0fceed6"
-			"22e4dd10-1bc8-4f33-9b29-427b07939388" "6f1ddcc2-dd1f-4ee8-9805-ba9f1dc7d0c8"
-			"6f90f019-3bd5-44c7-875c-344315bdc01d" "746d10a1-5aa9-4fb5-b1a0-a51c19618342"
-			"9895e893-cdca-4cae-a239-084cc0f768a6" "df0b780c-d863-42ec-9fd2-643cb5d4892c"
-			"e482b932-50d7-4556-a030-1cdd47641c7f" "ecf4a3d9-291b-40a6-8cb1-8b75624ba14b"
-			"fae0d5a2-017f-4ea1-99d3-65ec02b8d67d"
+	(symbol
+		(lib_id "power:GND")
+		(at 340.36 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "faab7252-5af0-4d7f-b3fd-7a5eb59d3273")
+		(property "Reference" "#PWR015"
+			(at 340.36 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-	)
-	(group ""
-		(uuid "685f2115-0b80-409a-9dc1-c54841680fca")
-		(members "20000000-0000-0000-0000-000000000020" "683bf25a-1ff4-41c7-b8cd-18f896c8368b"
-			"6d50f14b-dd4a-4881-b832-5fc8de45ee25" "a8e5196a-f741-4322-91d9-6126b1b43fcf"
-			"b4543756-7a83-4ebc-b313-2c3d314ba505" "f8c773bc-a82a-4278-8cf2-e16de252208c"
+		(property "Value" "GND"
+			(at 340.36 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-	)
-	(group ""
-		(uuid "6bc3b082-d9ef-4bfe-8203-6568a6fd3656")
-		(members "11f2b14a-d17f-4321-b47e-c642403d2c0c" "1701ce08-e3f2-49ac-af5c-cf4280d61d01"
-			"1d79000b-c0d1-450b-933f-7b5afe7cbfbc" "20000000-0000-0000-0000-000000000003"
-			"26b7fe9e-610c-459b-a849-86bcd2c0fb96" "30000000-0000-0000-0000-000000000001"
-			"30000000-0000-0000-0000-000000000006" "30000000-0000-0000-0000-000000000007"
-			"30000000-0000-0000-0000-000000000008" "30000000-0000-0000-0000-000000000009"
-			"30000000-0000-0000-0000-000000000010" "30000000-0000-0000-0000-000000000011"
-			"438423b4-0bc3-4e62-8f36-66e57d1c715b" "47265e9f-5ee9-4ba2-98a0-bac92bc212a6"
-			"6203f9cc-8c21-4a72-8b9d-586184ed6b37" "63100016-12bf-4d09-bce5-de5443fc59d7"
-			"77767180-7f3c-4740-a908-7ab827f8c505" "7ed18663-895f-409a-8997-5a80de475725"
-			"846c2ae0-aeae-49df-96c5-d5b585b2043d" "a8baba95-dc11-44ec-8e77-a5c43321ef90"
-			"b5fac433-0a24-4171-941c-b55bd73114ef" "c8f52c93-4a06-434d-85ad-0b8b9179a08f"
-			"d45f56c9-8ddc-4451-b011-ddd618a37858" "e8808efc-070b-425a-9bea-a53038c7c217"
-			"eda1e932-5053-4b7e-bf27-0156d025da6e"
+		(property "Footprint" ""
+			(at 340.36 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-	)
-	(group ""
-		(uuid "a578eb12-460f-43bf-a476-d57d1f743bd0")
-		(members "00618d08-a407-4f39-96c7-3a2a4d502f72" "0da33418-9b53-4c52-b5cd-fafa454df708"
-			"20000000-0000-0000-0000-000000000013" "2c13fe87-6099-4a9d-8305-dcc8bcb2f78f"
-			"2ca1350c-0efa-4dd7-8274-fe34bcd46ed6" "468b112d-4bd5-45a9-8537-b3cdef203a72"
-			"4b1e8999-85a1-4efd-b60c-382a640b1665" "52755d1f-4beb-48a7-ad25-1e2f0f8a391b"
-			"52ddf22b-dbae-49c9-981f-be993e68a199" "6080fcd0-62e7-4b97-a2bd-0ad780c0a5c5"
-			"73eceb2e-3c1d-4c19-aaf1-b1ca509671cc" "8909ed6e-62da-4e94-a76a-20485f53f4ba"
-			"93fadcba-a94b-423f-8260-76468b85992e" "9bd5b86d-306f-4889-89a4-9864b7581d13"
-			"9bfb9238-a17c-45bf-b52c-3eff00363374" "a5eb872c-c96b-4a26-869b-a25b5b3a47f0"
-			"add4850a-3917-47c0-b77b-8172b7b5b4f9" "b8238f5b-dfd1-46e7-bb5b-fc6c2102beb2"
-			"cff8aab7-e0bb-47cc-8468-e5d07f9f15a5" "df6e5f69-33ae-4375-9b8e-54a90316d5cc"
-			"ff610eb1-a937-468c-a4d1-372f23455f6c"
+		(property "Datasheet" ""
+			(at 340.36 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 340.36 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d553551a-faf4-476d-a2ee-ee1341c2794b")
+		)
+		(instances
+			(project "MECB_HD6445_Video"
+				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
+					(reference "#PWR015")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(group ""
 		(uuid "cbf32c27-06d5-4866-92ef-2c766f8c404e")
 		(members "20000000-0000-0000-0000-000000000004" "30000000-0000-0000-0000-000000000002"
 			"30000000-0000-0000-0000-000000000003"
-		)
-	)
-	(group ""
-		(uuid "ed0dd6e2-fa82-45a0-bd5f-b3d58c925dec")
-		(members "1574a7a2-3896-48f8-9e3d-a9b82739788b" "20000000-0000-0000-0000-000000000014"
-			"3940920c-fc95-4317-965f-be88dd78b25b" "3a558ee8-d9aa-4d92-aab9-1e49b9a2b844"
-			"427e45fd-68f3-471b-90f9-117600e55ef8" "46536454-86fd-4a2b-b786-b2738c4b894f"
-			"4ae5aa26-5413-4f23-aa99-c44b30a245b4" "8a5a1f54-a732-4dc5-aed1-158fd6853b6d"
-			"8b7a1021-ea3e-44f1-9a8d-d99a24c2c4c3" "927a980b-db6c-479f-9335-edf182768074"
-			"9845f182-6040-4e74-938e-023e8713a28e" "ae042c78-90be-4cc6-bcc1-57d4ba74cfe9"
-			"c410236d-8019-44f5-91b3-6c668f018bab" "c83be63c-6c4a-40e4-a640-ff8add2f35a8"
-			"c83cf8c4-310e-48aa-8405-46ef68b56a54" "dcb10283-c8e5-45c7-bce5-03a7274c67ca"
-			"e5da48fd-589f-4bf7-a078-3d8f2756e694"
 		)
 	)
 	(sheet_instances
