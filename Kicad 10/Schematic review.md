@@ -1,6 +1,6 @@
-=========================================
+```text
 Give me the exact pin-by-pin wiring for the 74HC00 generating ~OE_U10, ~WE_SRAM, and ~OE_SRAM.
------------------------------------------
+```
 Adding a single 74HC00 (Quad 2-Input NAND Gate, DIP-14) cleanly generates ~OE_U10, ~WE_SRAM, and ~OE_SRAM with zero extra PLD pins required. Because all 4 gates sit in one DIP-14 package, we have the exact gates needed to qualify the CPU VRAM cycle, invert /ECB_RW, generate the active-low SRAM write pulse, and disable the SRAM output during writes.
 Logic Summary
 Let CPU_VRAM_CYC = VRAM_SEL & MUX_SEL & ECB_E (true during Phase B when the CPU reads or writes the enabled $BC00–$BFFF window).
@@ -48,9 +48,9 @@ If you swap U13 from 74HC00 to 74HC02 (Quad 2-Input NOR, DIP-14), every single p
 > (Note on ~OE_U10 polarity: Check with a logic probe or oscilloscope at U2 pin 29 (~WE) — it should remain solidly HIGH (+5V) during all video display fetches and CPU reads, pulsing LOW only when the HD63C09 writes to $BC00–$BFFF.)
 > 
 
-=========================================
+```text
 Show the pin changes to swap U5 from 74HC574 to 74HC273 so VRAM_EN resets to 0 on power-up.
------------------------------------------
+```
 Swapping U5 from a 74HC574 (octal D flip-flop with tri-state output enable) to a 74HC273 (octal D flip-flop with active-low Master Reset) gives you guaranteed power-on reset of VRAM_EN = 0 ($BC00–$BFFF disabled and tri-stated at boot) in the exact same DIP-20 footprint.
 Because the 74HC273 interleaves its D and Q pins differently from the 74HC574, you must rewire pins 2–9 and 12–19 (pins 1, 10, 11, and 20 stay in the same physical spots, with pin 1 changing function from ~OE to ~MR!).
 Complete Pin-by-Pin Mapping: 74HC574 → 74HC273 (U5, DIP-20)
@@ -105,9 +105,9 @@ On power-up or whenever you press the MECB reset button:
  * Measure U5 pin 16 (/VRAM_EN) with a logic probe or multimeter — it should drop cleanly to 0 V (LOW), confirming that $BC00–$BFFF is unmapped and system RAM is accessible.
  * After running VIDEO_INIT (which writes %01000000 to $C082), U5 pin 16 should latch +5 V (HIGH) until the next write to $C082 or hardware reset.
 
-=========================================
+```text
 How should I derive ~VRAM_SEL_E from U3 ~OE_BUS and ECB_A14 so I/O accesses never trigger ~WE_SRAM?
------------------------------------------
+```
 You can derive ~VRAM_SEL_E directly using one 2-input OR gate (74HC32)—no extra inverter needed—because both inputs are already in the exact right polarity:
  * U3 pin 19 (~OE_BUS): LOW (0) only during an active card access ((IO_BASE # VRAM_SEL) & ECB_E).
  * ECB_A14 (J1 pin a18):
@@ -133,9 +133,9 @@ Verification Check
  * Power up the board (or trigger a loop writing to $C080 and $C082 in your 63C09 monitor).
  * Probe U13 pin 2 (~VRAM_SEL_E) and U2 pin 29 (~WE_SRAM): both must stay solidly HIGH (+5 V) during every I/O write, and pulse LOW (0 V) only when the CPU writes to $BC00–$BFFF with VRAM_EN = 1.
 
-=========================================
+```text
 Show the pin changes to swap U5 from 74HC574 to 74HC273 so VRAM_EN resets to 0 on power-up.
------------------------------------------
+```
 Swapping U5 from a 74HC574 to a 74HC273 keeps the exact same DIP-20 footprint while replacing the tri-state Output Enable (~OE) on pin 1 with an active-low Master Reset (~MR). Wiring pin 1 to /ECB_RESET guarantees VRAM_EN = 0 on power-up and reset, leaving $BC00–$BFFF unmapped until firmware enables it.
 Only pins 10 (GND), 11 (CLK/CP), and 20 (+5V) stay on the same nets; all data (D0–D7) and output (Q0–Q7) pins are interleaved on the 74HC273 and must be shifted.
 Pin-by-Pin Mapping (74HC574 → 74HC273, DIP-20)
@@ -189,9 +189,9 @@ Verification After Rewiring
  * Power-up / Reset: Probe U5 pin 16 (/VRAM_EN) while holding or after releasing the MECB reset button — it should read LOW (0 V), confirming $BC00–$BFFF is unmapped.
  * Firmware Enable: Run VIDEO_INIT (writes %01000000 to $C082) and re-probe U5 pin 16 — it should latch HIGH (+5 V) until reset or overwritten.
 
-=========================================
+```text
 Regenerate the full schematic including the U5 74HC273 swap and U13 74HC02 glue logic.
------------------------------------------
+```
 Here is the complete, self-contained KiCad 10 schematic (MECB_HD6445_Video.kicad_sch — v1.6) incorporating:
  * U5 swapped to 74HC273 (interleaved pinout, pin 1 ~MR wired to /ECB_RESET, pin 16 Q6 driving /VRAM_EN).
  * U13 (74HC02 Quad 2-Input NOR) added with all 4 gates defined to generate /CPU_VRAM_CYC, /~OE_U10, /~OE_SRAM, and /~WE_SRAM.
@@ -539,9 +539,9 @@ Verification in KiCad 10
  * Open MECB_HD6445_Video.kicad_sch in the Schematic Editor and verify that U5 (74HC273) and U13 (74HC02) render cleanly with all pin numbers and global net labels intact.
  * When syncing to your PCB layout, continue using File → Import → Netlist... inside the PCB Editor with the updated MECB_HD6445_Video.net so all existing footprints and power tracks remain preserved.
 
-=========================================
+```text
 Verify whether /ECB_RESET polarity matches U5 pin 1 (~MR) and U1 (HD6445CP4) pin 4.
------------------------------------------
+```
 Yes, /ECB_RESET polarity matches both U5 (74HC273 pin 1, ~MR) and U1 (HD6445CP4 pin 4, ~RES). All three are active-low.
 | Signal / Pin | Active State | Normal Run State | Match? |
 |---|---|---|---|
