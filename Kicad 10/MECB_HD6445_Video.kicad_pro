@@ -558,7 +558,6 @@
         "bus_width": 12,
         "clearance": 0.25,
         "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.3,
@@ -578,7 +577,16 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -744,7 +752,7 @@
         "uuid": "9f8e7d6c-5b4a-4321-8765-000000000001"
       }
     ],
-    "used_designators": "#FLG1-2,#PWR1-63,C1-16,R1-6,U13-15",
+    "used_designators": "#FLG1-2,#PWR1-63,C1-16,R1-6,U1,U3,U5,U13-15",
     "variants": []
   },
   "sheets": [

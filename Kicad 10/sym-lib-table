@@ -2,4 +2,5 @@
 	(version 7)
 	(lib (name "holger_retro") (type "KiCad") (uri "/Users/richardrothwell/git/MECB_video_mono/Kicad 10") (options "") (descr "HD6445 etc"))
 	(lib (name "MECB_symbols") (type "KiCad") (uri "/Users/richardrothwell/git/MECB_video_mono/Kicad 10") (options "") (descr ""))
+	(lib (name "MECB_custom") (type "KiCad") (uri "${KIPRJMOD}/MECB_custom.kicad_sym") (options "") (descr ""))
 )
