@@ -1512,7 +1512,7 @@ ECB_E (3MHz)_________________________|-----------------------|_______________
 ECB_E (2MHz)_________________________|-----------------------------------|___
             (Worst-case: E rises at 290ns, high until 540ns -> 250ns pulse)
 CPU Addr/D  =====================< Valid ($BC00-$BFFF) >=====================
-~WE_SRAM    --------------------------------------------------------|___|----
+~WE_SRAM    ```---------------|___|----
             (Asserted ONLY when MUX_SEL=1 AND ECB_E=1 AND ~RW=0 AND T5..T6)
 
 Look closely at the 3 MHz worst case above (ECB_E rises at 290 ns and falls at 456 ns):
@@ -1530,7 +1530,7 @@ If you plan to run your HD63C09 CPU card at 3.0 MHz or 3.58 MHz (which the 63C09
 3.0 MHz CPU Read/Write Collision with MRDY Stretch:
 Tick        |--T0---|--T2---|--T4---|--T6---|--T0---|--T2---|--T4---|--T6---|
 Phase       |<-- Phase A -->|<-- Phase B -->|<-- Phase A -->|<-- Phase B -->|
-ECB_E       ________|-----------------------------------------------|_______
+ECB_E       ________|```------|_______
             (Stretched automatically when VRAM_SEL=1 and MUX_SEL=0)
 ~ECB_MRDY   ________|-----------------------|_______________________________
             (Pulled Low during Phase A; released at T4 rising edge)
@@ -2870,7 +2870,8 @@ Next Step in KiCad 10
  * Go to File → Import → Netlist..., select MECB_HD6445_Video.net, ensure Update Footprints is checked, and click Update PCB.
  * KiCad will populate the full library pad definitions onto J1, J2, U1, Y1, and all DIP/passive components with zero conflicts.
 
-=========================================
+-----------------------------------------
+```text
 FYI
 
 The PCB preliminary layout is completed. 
@@ -2891,7 +2892,8 @@ Before you lock in the final copper routing and run DRC (Design Rules Checker), 
    * J2 (DSUB-15-HD): Confirm the DE-15 shell overhangs the right edge (X = 160 mm) so a standard VGA cable hood clears the PCB edge without hitting the front-panel lip.
  * Decoupling Capacitors: Add 100 nF (0.1 µF) ceramic bypass capacitors (C2–C13) right across +5V and GND next to each IC (U1–U12, Y1)—especially adjacent to U2 (AS6C1008 SRAM), U11 (74HC166), and Y1 (25.175 MHz oscillator), where switching transients are sharpest.
 
-=========================================
+-----------------------------------------
+```text
 Write the complete WinCUPL PLD source file for U3 (ATF22V10) matching our v1.5 design with T7 CCLK phase shift and /MRDY_PLD on pin 14.
 
 
@@ -2913,9 +2915,9 @@ Assembly HD6445CP4 640x480 Bitmap Video Card ;
 Location U3 ;
 Device   g22v10 ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * INPUTS (Pins 1..11, 13, 18)
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 Pin 1  = DOTCLK ;       /* 25.175 MHz Master Pixel Clock (39.72 ns period)   */
 Pin 2  = ECB_A0 ;       /* HD6445 RS (Register Select)                       */
 Pin 3  = ECB_A1 ;       /* Sub-register select ($C080-$C081 vs $C082-$C083)  */
@@ -2934,9 +2936,9 @@ Pin 18 = ECB_RW ;       /* CPU Read/Write (1 = Read, 0 = Write)              */
 /* Note: Connect ECB_A15 to Pin 17 or fold via CPU clock/E; below uses:      */
 Pin 17 = ECB_E ;        /* CPU E Clock (input-capable I/O pin)               */
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * OUTPUTS & REGISTERED STATE MACROCELLS (Pins 14..16, 19..23)
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 Pin 14 = MRDY_PLD ;     /* Open-collector wait stretch to JP1 -> J1:a21      */
 Pin 15 = Q0 ;           /* Internal Pixel Counter Bit 0 (DOTCLK / 2)         */
 Pin 16 = Q1 ;           /* Internal Pixel Counter Bit 1 (DOTCLK / 4)         */
@@ -2946,9 +2948,9 @@ Pin 21 = !CS_6445 ;     /* Active-low Chip Select for U1 (HD6445CP4)         */
 Pin 22 = MUX_SEL ;      /* 0 = Phase A (CRTC Fetch), 1 = Phase B (CPU Window)*/
 Pin 23 = CCLK ;         /* 3.147 MHz CRTC Byte Clock (advanced to T7)        */
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * INTERNAL INTERMEDIATE NODES
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 /* Note: Tie ECB_A15 into Pin 4/11 decode if full 64KB A15 qualification is
  * needed, or wire ECB_A15 to Pin 6 (replacing A4) for exact $C080-$C09F /
  * $BC00-$BFFF decode. Here Pin 6 = ECB_A15 for exact 64KB qualification:    */
@@ -2973,23 +2975,23 @@ IO_BASE  = ECB_A14 & !ECB_A13 & !ECB_A12 & !ECB_A11 & !ECB_A10
 /* 1 KB Paged VRAM Aperture $BC00-$BFFF: A14=0, A13=1, A12=1, A11=1, A10=1 */
 VRAM_SEL = !ECB_A14 & ECB_A13 & ECB_A12 & ECB_A11 & ECB_A10 ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 1. SYNCHRONOUS 8-STATE PIXEL COUNTER & INTERLEAVED MUX_SEL
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 Q0.d      = !Q0 ;
 Q1.d      = Q1 $ Q0 ;
 MUX_SEL.d = MUX_SEL $ (Q1 & Q0) ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 2. T7-SHIFTED CCLK GENERATION (Registered for glitch-free clock edge)
  *    CCLK goes HIGH at T7 (state 111) and stays HIGH through T0..T2 (000..010),
  *    giving HD6445 +56.9 ns extra address setup before T4 shift-register load.
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 CCLK.d = (PIX_CNT:T7) # (PIX_CNT:T0) # (PIX_CNT:T1) # (PIX_CNT:T2) ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 3. BUS & REGISTER DECODE LOGIC
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 /* HD6445 CRTC Select: $C080-$C081 (IO_BASE & A1=0) */
 CS_6445  = IO_BASE & !ECB_A1 ;
 
@@ -2999,11 +3001,11 @@ CLK_PAGE = IO_BASE & ECB_A1 & ECB_E & !ECB_RW ;
 /* Enable MECB Data Bus Transceiver (U4) on any valid card access */
 OE_BUS   = (IO_BASE # VRAM_SEL) & ECB_E ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 4. OPEN-COLLECTOR /MRDY_PLD STRETCH FOR 3 MHz+ HD63C09 OPERATION
  *    Pulls MRDY low ONLY when CPU accesses $BC00-$BFFF during Phase A
  *    (MUX_SEL = 0), stretching E until Phase B (MUX_SEL = 1) begins at T4.
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 MRDY_PLD    = 'b'0 ;
 MRDY_PLD.oe = VRAM_SEL & !MUX_SEL ;
 
@@ -3013,7 +3015,8 @@ Because the ATF22V10 only has registered macrocells on pins 14–23 (and ECB_A15
  * Shift ECB_A14 (J1 pin a18) → U3 pin 4: Frees U3 pin 15 and pin 16 to serve as the registered pixel counter outputs Q0 and Q1 alongside MUX_SEL (U3 pin 22).
 (Note: Add AND ECB_A4 back into IO_BASE and VRAM_SEL using Pin 6 = ECB_A15 in the WinCUPL file above so A15 qualifies every bus cycle.)
 
-=========================================
+-----------------------------------------
+```text
 Provide the exact HD6445CP4 initialization register table for 640x480 @ 60 Hz and the 63C09 startup routine.
 
 
@@ -3065,12 +3068,12 @@ For the vertical raster (31.469 kHz line rate), we use 2 scanlines per character
 (Note: Verify R19 bit polarity against your specific Hitachi HD6445 datasheet revision—on the HD6445 CRTC-II, setting R19 bit 1 switches pin 38 from RA4 to MA14 so all 19,200 byte addresses per field are driven linearly without wrapping at 16,384.)
 3. HD63C09 Startup & Screen-Clear Assembly Routine
 This routine switches the HD63C09 into native 6309 mode (LDMD #$01), programs all HD6445CP4 registers, enables the $BC00–$BFFF VRAM window, and clears all 64 × 1 KB pages (64 KB) to $00 (rendering a clean all-white 640×480 canvas).
-; ============================================================================
+; ```text===================================
 ; MECB HD6445CP4 640x480 Monochrome Bitmap Startup & White-Screen Clear
 ; Target CPU : Hitachi HD63C09 (Native Mode)
 ; I/O Base   : $C080-$C083
 ; VRAM Window: $BC00-$BFFF (64 pages x 1024 bytes = 64 KB per bank)
-; ============================================================================
+; ```text===================================
 
 CRTC_ADDR       EQU     $C080           ; W: Register Index | R: Status Reg
 CRTC_DATA       EQU     $C081           ; R/W: Selected CRTC Register Data
@@ -3086,12 +3089,12 @@ VRAM_WIN_SIZE   EQU     $0400           ; 1024 bytes
 VRAM_ENABLE_BIT EQU     %01000000       ; Bit 6 = 1 enables $BC00-$BFFF window
 VRAM_BANK1_BIT  EQU     %10000000       ; Bit 7 = 1 selects upper 64KB bank
 
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 ; VIDEO_INIT: Initialize HD63C09 native mode, program HD6445CP4, clear screen
 ; Entry : None
 ; Exit  : Display active, white background ($00), VRAM window mapped to Page 0
 ; Uses  : All registers
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 VIDEO_INIT:
         LDMD    #$01                    ; Enable HD63C09 native mode (faster!)
 
@@ -3114,11 +3117,11 @@ VIDEO_INIT:
         STA     VRAM_PAGE
         RTS
 
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 ; CLEAR_SCREEN: Fast 63C09 block-fill of all 64 pages (64 KB) to $00 (White)
 ; Uses HD63C09 TFM (Transfer Memory) instruction: 3 cycles per byte!
 ; Total clear time @ 2 MHz = ~98 ms; @ 3 MHz = ~65 ms
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 CLEAR_SCREEN:
         CLRB                            ; B = current page counter (0..63)
 @page_loop:
@@ -3137,20 +3140,20 @@ CLEAR_SCREEN:
         BLO     @page_loop
         RTS
 
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 ; WAIT_VBLANK: Synchronize drawing to Vertical Blanking Interval (tear-free)
 ; Reads HD6445 Status Register ($C080, RS=0): Bit 5 = VBLANK (1 during retrace)
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 WAIT_VBLANK:
         LDA     CRTC_ADDR               ; Read HD6445 status register
         BITA    #%00100000              ; Test Bit 5 (VBLANK)
         BEQ     WAIT_VBLANK             ; Loop until VBLANK begins
         RTS
 
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 ; HD6445CP4 Register Initialization Table (640x480 @ 59.94 Hz)
 ; Format: [Register Index, Value]
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 HD6445_INIT_TBL:
         FCB     0,  $63                 ; R0 : Horiz Total = 100 chars - 1
         FCB     1,  $50                 ; R1 : Horiz Displayed = 80 bytes (640px)
@@ -3178,7 +3181,8 @@ Notice how clean the 74HC574 (U5) latch becomes in the assembly routine above:
  * Because U3 (ATF22V10) asserts CLK_PAGE on writes to $C082 (or $C083), a single 8-bit STA VRAM_PAGE instruction updates the 6-bit page (D0–D5), keeps VRAM_EN (D6) high, and selects the bank (D7) in one CPU write—cutting page-switch overhead inside line and circle loops in half!
  * Make sure U3's VRAM_SEL equation also gates on VRAM_EN (or keep D6 = 1 whenever $BC00–$BFFF is accessed, and clear D6 = 0 when handing $BC00–$BFFF back to system RAM).
 
-=========================================
+-----------------------------------------
+```text
 Write the HD63C09 assembly routines for plot pixel, Bresenham line, midpoint circle, and 8x8 text through the $BC00-$BFFF paged window.
 
 
@@ -3189,21 +3193,21 @@ This HD63C09 native-mode assembly graphics library implements PLOT, LINE (Bresen
    * Odd scanlines (Y bit 0 = 1) map to $8000 + 0..19,199 (Pages 32..50).
  * 63C09 Hardware Acceleration: Uses MULD (single-instruction 16×16 → 32-bit multiply for (Y >> 1) * 80), W (E:F) 16-bit accumulator, BITMD/AIM/OIM bit-manipulation instructions, and shadow-page caching (CUR_PAGE) so VRAM_PAGE ($C082) is only written when crossing a 1 KB boundary.
 Complete HD63C09 Paged Graphics Library (GFX6445.ASM)
-; ============================================================================
+; ```text===================================
 ; MECB HD6445CP4 640x480 Monochrome Graphics Library (White Paper / Black Ink)
 ; Target CPU : Hitachi HD63C09 (Native Mode: LDMD #$01 active)
 ; Assembler  : LWASM / AS09 compatible
 ; Hardware   : 1 KB Paged VRAM at $BC00-$BFFF, Page Reg at $C082
-; ============================================================================
+; ```text===================================
 
 CRTC_ADDR       EQU     $C080           ; R: Status (Bit 5 = VBLANK)
 VRAM_PAGE       EQU     $C082           ; W: [7]=Bank, [6]=VRAM_EN, [5:0]=Page
 VRAM_WIN        EQU     $BC00           ; 1 KB Window ($BC00-$BFFF)
 VRAM_EN_MASK    EQU     %01000000       ; Bit 6 = 1 keeps $BC00 window active
 
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 ; Zero-Page / Direct-Page Graphics Variables (set DP to your ZP base)
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
                 ORG     $0040
 CUR_PAGE        RMB     1               ; Cached hardware page + VRAM_EN_MASK
 DRAW_MODE       RMB     1               ; 0=Set(Black), 1=Clr(White), 2=XOR
@@ -3231,12 +3235,12 @@ TXT_Y           RMB     2               ; Text cursor Y (0..472)
 
                 ORG     $1000
 
-; ============================================================================
+; ```text===================================
 ; 1. MAP_OFFSET: Map 16-bit linear VRAM address D into $BC00-$BFFF
 ;    Entry : D = 16-bit linear offset ($0000-$FFFF)
 ;    Exit  : X = $BC00-$BFFF window address, VRAM_PAGE updated if changed
 ;    Uses  : A, X (B preserved)
-; ============================================================================
+; ```text===================================
 MAP_OFFSET:
         PSHS    A                       ; Save high byte of offset
         LSRA                            ; Bits 15..10 -> Bits 5..0 (Page 0..63)
@@ -3253,12 +3257,12 @@ MAP_OFFSET:
         TFR     D,X                     ; X = ready-to-use CPU address
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 2. PLOT: Draw a single pixel at (D = X [0..639], Y = Y [0..479])
 ;    Respects DRAW_MODE: 0 = Black ink (OR), 1 = White erase (AND~), 2 = XOR
 ;    Entry : D = X (0..639), Y = Y (0..479)
 ;    Exit  : Pixel updated; D, X, Y preserved
-; ============================================================================
+; ```text===================================
 PLOT:
         PSHS    D,X,Y,U                 ; Preserve caller registers
         ; Bounds check (unsigned): X < 640 and Y < 480
@@ -3325,11 +3329,11 @@ PLOT:
 @plot_exit:
         PULS    D,X,Y,U,PC
 
-; ============================================================================
+; ```text===================================
 ; 3. LINE: Bresenham's All-Octant Line Algorithm from (GX0,GY0) to (GX1,GY1)
 ;    Entry : GX0, GY0, GX1, GY1 populated
 ;    Exit  : Line drawn in current DRAW_MODE
-; ============================================================================
+; ```text===================================
 LINE:
         ; dx = abs(GX1 - GX0), sx = (GX0 < GX1) ? 1 : -1
         LDD     <GX1
@@ -3414,11 +3418,11 @@ LINE:
 @line_done:
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 4. CIRCLE: Midpoint (Bresenham) 8-Way Symmetric Circle
 ;    Entry : C_XC = center X, C_YC = center Y, D = Radius (> 0)
 ;    Exit  : Circle drawn in current DRAW_MODE
-; ============================================================================
+; ```text===================================
 CIRCLE:
         CLR     <C_X                    ; x = 0
         CLR     <C_X+1
@@ -3538,12 +3542,12 @@ PLOT_OCTANTS:
         SUBD    <C_Y
         LBRA    PLOT
 
-; ============================================================================
+; ```text===================================
 ; 5. PUTCHAR: Fast 8x8 Monospace Text Renderer (Byte-Aligned & Arbitrary X)
 ;    Entry : A = ASCII character ($20..$7F), TXT_X (0..632), TXT_Y (0..472)
 ;    Exit  : Character drawn in black ink on white background; TXT_X += 8
 ;    Optimization: Fast path when (TXT_X & 7) == 0 writes full glyph bytes!
-; ============================================================================
+; ```text===================================
 PUTCHAR:
         PSHS    D,X,Y,U
         SUBA    #$20                    ; Zero-base ASCII ($20 -> 0)
@@ -3641,9 +3645,9 @@ PUTCHAR:
 @char_done:
         PULS    D,X,Y,U,PC
 
-; ============================================================================
+; ```text===================================
 ; Lookup Tables & Sample 8x8 Font Header
-; ============================================================================
+; ```text===================================
 BIT_MASK_TBL:
         FCB     $80,$40,$20,$10,$08,$04,$02,$01
 
@@ -3661,18 +3665,19 @@ Two Quick Assembly Notes Before Assembling
  * Even Faster PUTCHAR on Byte-Aligned Columns (X = 0, 8, 16, ..., 632):
    * Because the HD6445 uses R9 = 1 (even lines in Pages 0..18, odd lines in Pages 32..50), notice that for an 8-row character starting at an even Y, rows 0, 2, 4, 6 are spaced by 80 bytes in the even field and rows 1, 3, 5, 7 are spaced by 80 bytes in the odd field—so a single character only ever needs 2 page-mapping calls (one for the 4 even rows, one for the 4 odd rows) if you want to squeeze out maximum text throughput (> 12,000 chars/sec at 3 MHz).
 
-=========================================
+-----------------------------------------
+```text
 Generate the complete 96-character ASCII $20-$7F 8x8 bitmap font table in 6809/6309 FCB format for FONT_8X8.
 
 
 Here is the complete 96-character ($20–$7F) 8×8 monochrome bitmap font table (768 bytes) in standard 6809/6309 FCB format (MSB = leftmost pixel, 1 = black ink, 0 = white paper), ready to drop straight into FONT_8X8 in GFX6445.ASM.
-; ============================================================================
+; ```text===================================
 ; 8x8 Monochrome Bitmap Font Table — ASCII $20 (Space) through $7F (DEL/Block)
 ; Format : 8 bytes per character, top-to-bottom scanlines
 ;          Bit 7 (MSB) = Leftmost pixel, Bit 0 (LSB) = Rightmost pixel
 ;          1 = Black foreground ink, 0 = White background
 ; Size   : 96 characters x 8 bytes = 768 bytes ($0300)
-; ============================================================================
+; ```text===================================
 
 FONT_8X8:
         FCB     $00,$00,$00,$00,$00,$00,$00,$00 ; $20 ' ' (Space)
@@ -3778,7 +3783,8 @@ FONT_8X8:
         FCB     $7E,$7E,$7E,$7E,$7E,$7E,$7E,$00 ; $7F Cursor / Block
 
 
-=========================================
+-----------------------------------------
+```text
 Provide the final v1.5 U3 ATF22V10 WinCUPL file with ECB_A15 on pin 6 and hardware VRAM_EN gating.
 
 
@@ -3823,9 +3829,9 @@ Assembly HD6445CP4 640x480 White-Paper Bitmap Video Card ;
 Location U3 ;
 Device   g22v10 ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * INPUT PINS (Pins 1..11, 13, 17, 18)
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 Pin 1  = DOTCLK ;       /* 25.175 MHz Master Pixel Clock (39.72 ns period)   */
 Pin 2  = ECB_A0 ;       /* HD6445 RS (Register Select)                       */
 Pin 3  = ECB_A1 ;       /* Sub-register select ($C080-$C081 vs $C082-$C083)  */
@@ -3842,9 +3848,9 @@ Pin 13 = ECB_A13 ;      /* CPU Address A13                                   */
 Pin 17 = ECB_E ;        /* MECB CPU E Clock                                  */
 Pin 18 = ECB_RW ;       /* MECB CPU Read/Write (1 = Read, 0 = Write)         */
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * OUTPUT & REGISTERED MACROCELL PINS (Pins 14..16, 19..23)
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 Pin 14 = MRDY_PLD ;     /* Open-collector wait stretch -> JP1 -> J1:a21      */
 Pin 15 = Q0 ;           /* Internal Pixel Counter Bit 0 (DOTCLK / 2)         */
 Pin 16 = Q1 ;           /* Internal Pixel Counter Bit 1 (DOTCLK / 4)         */
@@ -3855,9 +3861,9 @@ Pin 22 = MUX_SEL ;      /* 0 = Phase A (CRTC Fetch), 1 = Phase B (CPU Window)*/
 Pin 23 = CCLK ;         /* 3.147 MHz CRTC Byte Clock (advanced to T7)        */
 /* Pin 24 = +5V */
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 8-STATE PIXEL COUNTER FIELD (T0..T7)
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 FIELD PIX_CNT = [MUX_SEL, Q1, Q0] ;
 
 $DEFINE T0 'b'000
@@ -3869,9 +3875,9 @@ $DEFINE T5 'b'101
 $DEFINE T6 'b'110
 $DEFINE T7 'b'111
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * FULL 64 KB ADDRESS DECODING
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 /* I/O Base $C080-$C0BF (inside $C000-$C0FF I/O page):
  * A15=1, A14=1, A13=0, A12=0, A11=0, A10=0, A7=1, A6=0                     */
 IO_BASE  = ECB_A15 & ECB_A14 & !ECB_A13 & !ECB_A12 & !ECB_A11 & !ECB_A10
@@ -3881,25 +3887,25 @@ IO_BASE  = ECB_A15 & ECB_A14 & !ECB_A13 & !ECB_A12 & !ECB_A11 & !ECB_A10
  * A15=1, A14=0, A13=1, A12=1, A11=1, A10=1, VRAM_EN=1                      */
 VRAM_SEL = VRAM_EN & ECB_A15 & !ECB_A14 & ECB_A13 & ECB_A12 & ECB_A11 & ECB_A10 ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 1. SYNCHRONOUS 8-STATE PIXEL COUNTER & INTERLEAVED MUX_SEL
  *    Phase A (MUX_SEL = 0): T0..T3 (0..158.9 ns)  -> CRTC Video Fetch
  *    Phase B (MUX_SEL = 1): T4..T7 (158.9..317.8 ns) -> CPU VRAM Window
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 Q0.d      = !Q0 ;
 Q1.d      = Q1 $ Q0 ;
 MUX_SEL.d = MUX_SEL $ (Q1 & Q0) ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 2. T7-SHIFTED CCLK GENERATION (Registered for glitch-free rising edge)
  *    Asserts HIGH on T7 (111) through T2 (010), advancing HD6445 address
  *    output by 39.72 ns for +71.9 ns SRAM setup margin on HD6445CP4.
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 CCLK.d = (PIX_CNT:T7) # (PIX_CNT:T0) # (PIX_CNT:T1) # (PIX_CNT:T2) ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 3. BUS & REGISTER CONTROL EQUATIONS
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 /* HD6445CP4 CRTC Chip Select ($C080-$C081: IO_BASE & A1=0) */
 CS_6445  = IO_BASE & !ECB_A1 ;
 
@@ -3913,18 +3919,19 @@ CLK_PAGE = IO_BASE & ECB_A1 & ECB_E & !ECB_RW ;
  * or enabled $BC00-$BFFF VRAM window                                       */
 OE_BUS   = (IO_BASE # VRAM_SEL) & ECB_E ;
 
-/* -------------------------------------------------------------------------
+/* ```--------------------------------
  * 4. OPEN-COLLECTOR /MRDY_PLD STRETCH (3 MHz+ HD63C09 Wait-State Handshake)
  *    Floats (Hi-Z) whenever VRAM_EN=0, outside $BC00-$BFFF, or in Phase B.
  *    Pulls low ONLY during Phase A (MUX_SEL=0) access to enabled VRAM.
- * ------------------------------------------------------------------------- */
+ * ```-------------------------------- */
 MRDY_PLD    = 'b'0 ;
 MRDY_PLD.oe = VRAM_SEL & !MUX_SEL ;
 
 Key Reset-Safety Feature Built Into VRAM_EN
 Because U5 (74HC574 pin 1) is wired to /ECB_RESET, a hardware reset clears all 8 flip-flops in U5 to 0 (VRAM_EN = 0). That guarantees your MECB card boots with the $BC00–$BFFF VRAM window completely tri-stated, so standard system RAM (or your MECB Paged Memory Card) at $BC00–$BFFF works normally during ROM boot and monitor diagnostics until your software explicitly enables video mode by setting bit 6 of $C082.
 
-=========================================
+-----------------------------------------
+```text
 Does the graphics library special case vertical and horizontal lines?
 
 
@@ -3935,7 +3942,8 @@ Because horizontal and vertical lines are the backbone of UI boxes, grids, bar c
  * Vertical line (VLINE):
    * Compute the bit mask ($80 >> (X & 7)) once, split the length into even-scanline steps (+80 bytes per step in Pages 0..18) and odd-scanline steps (+80 bytes per step in Pages 32..50), and advance Y by 2 scanlines (LEAX 80,X) per iteration—checking for a $C000 page wrap with a simple CMPX #$C000 instead of re-multiplying.
 
-=========================================
+-----------------------------------------
+```text
 Add fast byte-blasting HLINE and stride-80 VLINE routines to GFX6445.ASM and dispatch to them automatically from LINE.
 
 
@@ -3956,9 +3964,9 @@ How the Fast Paths Work
    * Inside each field pass, LEAX 80,X advances down two scanlines without multiplying; if CMPX #$C000 triggers, LEAX -$0400,X wraps X back into $BC00–$BFFF and increments CUR_PAGE in hardware.
 Drop-In Replacement for LINE + HLINE + VLINE (GFX6445.ASM)
 Add these two lookup tables next to BIT_MASK_TBL and replace LINE with the block below:
-; ============================================================================
+; ```text===================================
 ; Additional Lookup Tables for Fast HLINE Edge Masking
-; ============================================================================
+; ```text===================================
 ; Left-edge masks: keeps bits from (X0 & 7) through bit 0 (rightmost pixel)
 HLINE_LMASK:
         FCB     $FF,$7F,$3F,$1F,$0F,$07,$03,$01
@@ -3967,11 +3975,11 @@ HLINE_LMASK:
 HLINE_RMASK:
         FCB     $80,$C0,$E0,$F0,$F8,$FC,$FE,$FF
 
-; ============================================================================
+; ```text===================================
 ; 3. LINE: Automatic Dispatcher + All-Octant Bresenham Line Algorithm
 ;    Entry : GX0, GY0, GX1, GY1 populated
 ;    Exit  : Line drawn in current DRAW_MODE (0=Black, 1=White, 2=XOR)
-; ============================================================================
+; ```text===================================
 LINE:
         LDD     <GY0
         CMPD    <GY1                    ; Horizontal line (GY0 == GY1)?
@@ -4059,11 +4067,11 @@ LINE:
 @line_done:
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 3A. HLINE: Fast Byte-Blasting Horizontal Line from (GX0, GY0) to (GX1, GY0)
 ;     Entry : GX0, GX1 (0..639), GY0 (0..479), DRAW_MODE (0=Blk, 1=Wht, 2=XOR)
 ;     Exit  : Horizontal span drawn at maximum VRAM throughput
-; ============================================================================
+; ```text===================================
 HLINE:
         ; Bounds check Y
         LDY     <GY0
@@ -4203,11 +4211,11 @@ HLINE:
 @hl_done:
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 3B. VLINE: Fast Stride-80 Vertical Line from (GX0, GY0) to (GX0, GY1)
 ;     Exploits dual-field layout: walks even scanlines (+80 stride) then
 ;     odd scanlines (+80 stride) so MAP_OFFSET is called at most TWICE!
-; ============================================================================
+; ```text===================================
 VLINE:
         ; Bounds check X
         LDD     <GX0
@@ -4320,9 +4328,9 @@ VLINE_FIELD_PASS:
         BNE     @vfp_loop
         PULS    W,PC
 
-; ============================================================================
+; ```text===================================
 ; Shared Helpers: APPLY_BYTE_MASK & CHECK_WIN_WRAP
-; ============================================================================
+; ```text===================================
 ; APPLY_BYTE_MASK: Modify byte at ,X using mask in A per DRAW_MODE
 ; Preserves B, X, U, W
 APPLY_BYTE_MASK:
@@ -4363,7 +4371,8 @@ Performance Gains on Your HD63C09 @ 2–3 MHz
  * Full-height 480-pixel vertical line (VLINE): Drops from ~24,000 cycles down to ~4,900 cycles (~1.6 ms at 3 MHz — roughly 5× faster, with only 2 MULD instructions total).
  * Bonus for Filled Rectangles (FILLRECT): Calling HLINE in a loop across Y0..Y1 now clears or fills a 200×100 UI window in ~10 ms.
 
-=========================================
+-----------------------------------------
+```text
 Add code for rectangles
 
 
@@ -4372,9 +4381,9 @@ Here are the RECT (outline rectangle) and FILLRECT (solid filled rectangle) rout
  * FILLRECT (Filled Rectangle): Normalizes and clips (GX0, GY0)–(GX1, GY1), then sweeps HLINE across each scanline—using the dual-field stride-80 layout (filling all even scanlines with +80 stride first, then all odd scanlines with +80 stride) so MULD and MAP_OFFSET are called only twice for the entire rectangle regardless of height!
 Rectangle Routines for GFX6445.ASM (RECT & FILLRECT)
 Add these working variables to your direct-page block (ORG $0040) and append the routines below to GFX6445.ASM:
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 ; Additional Direct-Page Working Variables for Rectangles
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 R_X0            RMB     2               ; Normalized Left X   (0..639)
 R_Y0            RMB     2               ; Normalized Top Y    (0..479)
 R_X1            RMB     2               ; Normalized Right X  (0..639)
@@ -4383,11 +4392,11 @@ R_LMASK         RMB     1               ; Cached left-edge byte mask
 R_RMASK         RMB     1               ; Cached right-edge byte mask
 R_MIDCNT        RMB     1               ; Cached full middle byte count
 
-; ============================================================================
+; ```text===================================
 ; 6. RECT: Outline Rectangle from (GX0, GY0) to (GX1, GY1)
 ;    Entry : GX0, GY0 = corner 1; GX1, GY1 = opposite corner
 ;    Exit  : 1-pixel border drawn in current DRAW_MODE (XOR-safe corners!)
-; ============================================================================
+; ```text===================================
 RECT:
         BSR     NORM_RECT               ; Order R_X0 <= R_X1 and R_Y0 <= R_Y1
 
@@ -4454,12 +4463,12 @@ RECT:
 @rect_done:
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 7. FILLRECT: High-Speed Dual-Field Filled Rectangle (GX0,GY0)-(GX1,GY1)
 ;    Entry : GX0, GY0 = corner 1; GX1, GY1 = opposite corner
 ;    Exit  : Solid interior filled in current DRAW_MODE (0=Blk, 1=Wht, 2=XOR)
 ;    Speed : Uses +80 stride across even & odd fields (only 2 MULD calls!)
-; ============================================================================
+; ```text===================================
 FILLRECT:
         BSR     NORM_RECT               ; Order R_X0 <= R_X1 and R_Y0 <= R_Y1
 
@@ -4666,9 +4675,9 @@ FILLRECT_FIELD_PASS:
         BNE     @ffp_row_loop
         PULS    W,PC
 
-; ============================================================================
+; ```text===================================
 ; Helper: NORM_RECT — Copy (GX0,GY0)-(GX1,GY1) into ordered R_X0..R_Y1
-; ============================================================================
+; ```text===================================
 NORM_RECT:
         LDD     <GX0
         CMPD    <GX1
@@ -4701,7 +4710,8 @@ NORM_RECT:
 > Easy 3-instruction fix: Save <CUR_PAGE alongside X at the top of @ffp_row_loop (LDA <CUR_PAGE / PSHS A,X) and restore it at @ffp_next_row (PULS A,X / CMPA <CUR_PAGE / BEQ ... / STA <CUR_PAGE / STA VRAM_PAGE). That guarantees 100% page coherence even when a rectangle straddles a 1 KB boundary mid-row!
 > 
 
-=========================================
+-----------------------------------------
+```text
 Assuming the ability of being able to draw a string at any pixel location is preserved.
 
 Also proved for drawing a string in a bounding box at arbitrary pixel location. No line wrap and no scrolling, just no pixels appear outside box. 
@@ -4720,9 +4730,9 @@ Here are the complete HD63C09 string-rendering, clipped bounding-box text, and f
      * Software VRAM Block Scroll (SCROLL_UP_SW): Shifts the even and odd fields up using the 63C09's TFM (3 cycles/byte) when a fixed 0-offset framebuffer layout is preferred (e.g., if mixing bitmap graphics that assume Y=0 is always at MA=$0000).
 1. Additional Direct-Page Variables (ORG $0040)
 Append these variables to your direct-page block:
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 ; Text Clipping & Console Terminal Direct-Page Variables
-; ----------------------------------------------------------------------------
+; ```-----------------------------------
 CLIP_X0         RMB     2               ; Clipping box left X   (0..639)
 CLIP_Y0         RMB     2               ; Clipping box top Y    (0..479)
 CLIP_X1         RMB     2               ; Clipping box right X  (0..639)
@@ -4736,11 +4746,11 @@ CON_WRAP        RMB     1               ; 0 = Truncate at col 80, 1 = Wrap to ne
 CON_BASE_OFF    RMB     2               ; Hardware scroll linear offset (0..19199)
 
 2. Arbitrary-Position & Clipped Bounding-Box String Routines
-; ============================================================================
+; ```text===================================
 ; 8. PUTSTR: Draw null-terminated string at arbitrary (TXT_X, TXT_Y)
 ;    Entry : U -> null-terminated ASCII string ($00), TXT_X, TXT_Y set
 ;    Exit  : String drawn; TXT_X updated to end of string; U -> after $00
-; ============================================================================
+; ```text===================================
 PUTSTR:
         LDA     ,U+                     ; Fetch next character
         BEQ     @ps_done                ; Null terminator reached
@@ -4749,12 +4759,12 @@ PUTSTR:
 @ps_done:
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 9. PUTSTR_CLIP: Draw string at (TXT_X, TXT_Y) strictly inside bounding box
 ;    Clip box: [CLIP_X0..CLIP_X1] x [CLIP_Y0..CLIP_Y1] (inclusive)
 ;    No line wrap, no scrolling; zero pixels drawn outside clip rectangle.
 ;    Entry : U -> null-terminated string, TXT_X, TXT_Y, CLIP_X0..CLIP_Y1 set
-; ============================================================================
+; ```text===================================
 PUTSTR_CLIP:
         ; Clamp clip box to physical screen [0..639] x [0..479]
         LDD     <CLIP_X0
@@ -4900,11 +4910,11 @@ Because console lines sit on 8-pixel horizontal column boundaries (CON_COL = 0..
 CON_USE_HW_SCROLL EQU   1               ; 1 = Instant HD6445 R12/R13 scroll
                                         ; 0 = Software TFM VRAM block scroll
 
-; ============================================================================
+; ```text===================================
 ; 10. CON_INIT: Initialize fixed-height line console
 ;     Entry : A = fixed line height in pixels (e.g., 8 for 60 rows, 10 for 48)
 ;             B = wrap flag (0 = truncate at col 80, 1 = auto-wrap at col 80)
-; ============================================================================
+; ```text===================================
 CON_INIT:
         STA     <CON_LINE_H
         STB     <CON_WRAP
@@ -4927,10 +4937,10 @@ CON_INIT:
         CLR     CRTC_DATA
         LBRA    CLEAR_SCREEN
 
-; ============================================================================
+; ```text===================================
 ; 11. CON_PUTSTR: Print null-terminated string to fixed-height line console
 ;     Entry : U -> null-terminated string ($00)
-; ============================================================================
+; ```text===================================
 CON_PUTSTR:
         LDA     ,U+
         BEQ     @cps_done
@@ -4939,11 +4949,11 @@ CON_PUTSTR:
 @cps_done:
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 12. CON_PUTCHAR: Output character A to fixed-height line console
 ;     Handles: $0D (CR), $0A (LF), $08 (BS), $0C (FF/Clear), $20..$7F printable
 ;     Scrolls screen automatically when LF advances past bottom row!
-; ============================================================================
+; ```text===================================
 CON_PUTCHAR:
         PSHS    D,X,Y,U
         CMPA    #$0D                    ; Carriage Return (CR)?
@@ -5094,9 +5104,9 @@ CON_WRAP_STRIDE:
 @cws_ok:
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 13. CON_NEWLINE: Advance CON_ROW; scroll screen & clear fresh bottom line
-; ============================================================================
+; ```text===================================
 CON_NEWLINE:
         LDA     <CON_ROW
         INCA
@@ -5146,9 +5156,9 @@ CON_NEWLINE:
         RTS
       ENDC
 
-; ============================================================================
+; ```text===================================
 ; 14. CON_CLEAR_BOTTOM_LINE: Zero out the bottom CON_LINE_H scanlines ($00=White)
-; ============================================================================
+; ```text===================================
 CON_CLEAR_BOTTOM_LINE:
         ; Bottom line field offset = ((CON_MAX_ROWS - 1) * (CON_LINE_H >> 1) * 80)
         LDA     <CON_MAX_ROWS
@@ -5193,11 +5203,11 @@ CLEAR_FIELD_SPAN:
         BNE     @cfs_loop
         RTS
 
-; ============================================================================
+; ```text===================================
 ; 15. SCROLL_UP_SW: Software Dual-Field Scroll (Used when CON_USE_HW_SCROLL=0)
 ;     Shifts Even field (Pages 0..18) and Odd field (Pages 32..50) up by
 ;     stride = (CON_LINE_H >> 1) * 80 bytes.
-; ============================================================================
+; ```text===================================
 SCROLL_UP_SW:
         LDB     <CON_LINE_H
         LSRB
@@ -5272,7 +5282,8 @@ LDU     #WELCOME_MSG    ; Supports CR ($0D), LF ($0A), BS ($08), FF ($0C)
 LBSR    CON_PUTSTR
 
 
-=========================================
+-----------------------------------------
+```text
 
 The schematic is mangled, showing only  text and the latest addition. 
 
@@ -5555,9 +5566,10 @@ Save this directly over MECB_HD6445_Video.kicad_sch:
 Important Tip for KiCad 10
 Because your PCB layout is driven from MECB_HD6445_Video.net, keep using File → Import → Netlist... inside the PCB Editor (rather than F8 Update PCB from Schematic) so the full 103-net connectivity on U1, U2, U4–U12, R1–R5, C1, and J2 remains intact while the schematic cleanly documents every block on your A3 sheet.
 
-=========================================
-Does the circuit need transistor buffered for the video signal
 -----------------------------------------
+```text
+Does the circuit need transistor buffered for the video signal
+```
 No, you don't strictly need transistor buffers — driving the VGA RGB lines through R1–R3 (330 Ω) straight from a 74HC74 output works reliably on almost every VGA monitor. However, adding them is a small upgrade if you want full 75 Ω impedance matching and extra ESD/cable protection.
 Why the 74HC74 + 330 Ω Resistor Works as-is
  * Voltage level: A VGA RGB input has an internal 75 Ω termination to ground and expects 0.0 V (black) to 0.7 V (white). With a 5 V CMOS output (74HC74) driving three 330 Ω resistors in parallel into three 75 Ω monitor inputs, each line sees:
@@ -5573,11 +5585,12 @@ Recommended Tweaks (Pick One)
  * Sync lines (HSYNC/VSYNC): R4 and R5 (68 Ω) are already fine directly from the HD6445CP4 — VGA sync inputs are high-impedance TTL (≥ 2 kΩ), so they draw almost no current.
 Since your board is already laid out for a white background (meaning U12 pin 6 spends most of its life driving HIGH), swapping R1–R3 to 470 Ω is the quickest, cleanest improvement with zero PCB changes — or if you're already adding decoupling caps and doing a final routing pass, dropping in a single 2N3904 buffer makes it bulletproof.
 
-=========================================
+-----------------------------------------
+```text
 Thanks. I’m a drawing the schematic and have noted some unattached inputs and outputs. For example the 74HC245 feeding the RAM chip with data has no attached output enabled or direction lines.
 
 On the face of it these need too be tied to ground or 5V at a minimum. Or the outputs  need to be high impedance at the right time. Or the direction lines could provide the ability of the CPU to read the video RAM. 
------------------------------------------
+```
 You caught a real bug in the earlier netlist — U10 (74HC245 isolating the local SRAM data bus VD0–VD7 from the buffered CPU bus BD0–BD7) cannot be left floating or tied permanently enabled. It must be controlled dynamically so the CPU can both read and write VRAM without fighting the CRTC's video fetch cycle.
 Here are the exact control connections missing from the netlist/schematic for U10 and the other unattached control pins you should tie off before finishing the schematic.
 1. U10 (74HC245 — Local VRAM Data Isolator)
@@ -5622,11 +5635,12 @@ Since U3 (ATF22V10) is already full on all 24 pins, adding a single 74HC00 (Quad
  * Gate B: NAND(CPU_VRAM_CYC, ~ECB_RW) → ~WE_SRAM (U2 pin 29).
  * Gate C: Invert ~WE_SRAM → ~OE_SRAM (U2 pin 24).
 
-=========================================
+-----------------------------------------
+```text
 The application notes for the HD6445 etc mention that the multiplexers can be dispensed with by exploiting the tristate-able bus of the IC. 
 
 What are the prods and cons of the two approaches?
------------------------------------------
+```
 You can indeed drop the 4 × 74HC157 address multiplexers (U6–U9) by using the HD6445’s tri-state MA/RA bus control (controlled via the R19 / Mode Control register or TSC—Tri-State Control—if fitted on your variant, or external 74HC244 buffers on the CPU side).
 In fact, on a 100 mm × 160 mm Eurocard with a 128 KB SRAM, it is a very real trade-off between board area/chip count and timing margin/simplicity.
 Comparison: 74HC157 Multiplexers vs. Tri-Stating the HD6445 Bus
@@ -5648,14 +5662,16 @@ The Bottom Line for Your Build
    When you only let the CPU take over the VRAM bus during Vertical/Horizontal Blanking (VBLANK / HBLANK) or a rare DMA burst — where transitions happen every 16 ms instead of every 158 ns, so tri-state turn-off time doesn't matter.
 Since you already have the 100 mm × 160 mm board space and U6–U9 placed in a straight column between U1 and U2, sticking with the 4 × 74HC157 multiplexers will give you a much easier bring-up, cleaner waveforms on a scope, and zero risk of bus contention.
 
-=========================================
-Ok. 
 -----------------------------------------
+```text
+Ok. 
+```
 Sounds good—sticking with the 4 × 74HC157 multiplexers keeps the design solid and much easier to bring up.
 
-=========================================
-Give me the exact pin-by-pin wiring for the 74HC00 generating ~OE_U10, ~WE_SRAM, and ~OE_SRAM.
 -----------------------------------------
+```text
+Give me the exact pin-by-pin wiring for the 74HC00 generating ~OE_U10, ~WE_SRAM, and ~OE_SRAM.
+```
 Adding a single 74HC00 (Quad 2-Input NAND Gate, DIP-14) cleanly generates ~OE_U10, ~WE_SRAM, and ~OE_SRAM with zero extra PLD pins required. Because all 4 gates sit in one DIP-14 package, we have the exact gates needed to qualify the CPU VRAM cycle, invert /ECB_RW, generate the active-low SRAM write pulse, and disable the SRAM output during writes.
 Logic Summary
 Let CPU_VRAM_CYC = VRAM_SEL & MUX_SEL & ECB_E (true during Phase B when the CPU reads or writes the enabled $BC00–$BFFF window).
@@ -5703,9 +5719,10 @@ If you swap U13 from 74HC00 to 74HC02 (Quad 2-Input NOR, DIP-14), every single p
 > (Note on ~OE_U10 polarity: Check with a logic probe or oscilloscope at U2 pin 29 (~WE) — it should remain solidly HIGH (+5V) during all video display fetches and CPU reads, pulsing LOW only when the HD63C09 writes to $BC00–$BFFF.)
 > 
 
-=========================================
-Show the pin changes to swap U5 from 74HC574 to 74HC273 so VRAM_EN resets to 0 on power-up.
 -----------------------------------------
+```text
+Show the pin changes to swap U5 from 74HC574 to 74HC273 so VRAM_EN resets to 0 on power-up.
+```
 Swapping U5 from a 74HC574 (octal D flip-flop with tri-state output enable) to a 74HC273 (octal D flip-flop with active-low Master Reset) gives you guaranteed power-on reset of VRAM_EN = 0 ($BC00–$BFFF disabled and tri-stated at boot) in the exact same DIP-20 footprint.
 Because the 74HC273 interleaves its D and Q pins differently from the 74HC574, you must rewire pins 2–9 and 12–19 (pins 1, 10, 11, and 20 stay in the same physical spots, with pin 1 changing function from ~OE to ~MR!).
 Complete Pin-by-Pin Mapping: 74HC574 → 74HC273 (U5, DIP-20)
@@ -5760,9 +5777,10 @@ On power-up or whenever you press the MECB reset button:
  * Measure U5 pin 16 (/VRAM_EN) with a logic probe or multimeter — it should drop cleanly to 0 V (LOW), confirming that $BC00–$BFFF is unmapped and system RAM is accessible.
  * After running VIDEO_INIT (which writes %01000000 to $C082), U5 pin 16 should latch +5 V (HIGH) until the next write to $C082 or hardware reset.
 
-=========================================
-How should I derive ~VRAM_SEL_E from U3 ~OE_BUS and ECB_A14 so I/O accesses never trigger ~WE_SRAM?
 -----------------------------------------
+```text
+How should I derive ~VRAM_SEL_E from U3 ~OE_BUS and ECB_A14 so I/O accesses never trigger ~WE_SRAM?
+```
 You can derive ~VRAM_SEL_E directly using one 2-input OR gate (74HC32)—no extra inverter needed—because both inputs are already in the exact right polarity:
  * U3 pin 19 (~OE_BUS): LOW (0) only during an active card access ((IO_BASE # VRAM_SEL) & ECB_E).
  * ECB_A14 (J1 pin a18):
@@ -5788,9 +5806,10 @@ Verification Check
  * Power up the board (or trigger a loop writing to $C080 and $C082 in your 63C09 monitor).
  * Probe U13 pin 2 (~VRAM_SEL_E) and U2 pin 29 (~WE_SRAM): both must stay solidly HIGH (+5 V) during every I/O write, and pulse LOW (0 V) only when the CPU writes to $BC00–$BFFF with VRAM_EN = 1.
 
-=========================================
-Show the pin changes to swap U5 from 74HC574 to 74HC273 so VRAM_EN resets to 0 on power-up.
 -----------------------------------------
+```text
+Show the pin changes to swap U5 from 74HC574 to 74HC273 so VRAM_EN resets to 0 on power-up.
+```
 Swapping U5 from a 74HC574 to a 74HC273 keeps the exact same DIP-20 footprint while replacing the tri-state Output Enable (~OE) on pin 1 with an active-low Master Reset (~MR). Wiring pin 1 to /ECB_RESET guarantees VRAM_EN = 0 on power-up and reset, leaving $BC00–$BFFF unmapped until firmware enables it.
 Only pins 10 (GND), 11 (CLK/CP), and 20 (+5V) stay on the same nets; all data (D0–D7) and output (Q0–Q7) pins are interleaved on the 74HC273 and must be shifted.
 Pin-by-Pin Mapping (74HC574 → 74HC273, DIP-20)
@@ -5844,9 +5863,10 @@ Verification After Rewiring
  * Power-up / Reset: Probe U5 pin 16 (/VRAM_EN) while holding or after releasing the MECB reset button — it should read LOW (0 V), confirming $BC00–$BFFF is unmapped.
  * Firmware Enable: Run VIDEO_INIT (writes %01000000 to $C082) and re-probe U5 pin 16 — it should latch HIGH (+5 V) until reset or overwritten.
 
-=========================================
-Regenerate the full schematic including the U5 74HC273 swap and U13 74HC02 glue logic.
 -----------------------------------------
+```text
+Regenerate the full schematic including the U5 74HC273 swap and U13 74HC02 glue logic.
+```
 Here is the complete, self-contained KiCad 10 schematic (MECB_HD6445_Video.kicad_sch — v1.6) incorporating:
  * U5 swapped to 74HC273 (interleaved pinout, pin 1 ~MR wired to /ECB_RESET, pin 16 Q6 driving /VRAM_EN).
  * U13 (74HC02 Quad 2-Input NOR) added with all 4 gates defined to generate /CPU_VRAM_CYC, /~OE_U10, /~OE_SRAM, and /~WE_SRAM.
@@ -6194,9 +6214,10 @@ Verification in KiCad 10
  * Open MECB_HD6445_Video.kicad_sch in the Schematic Editor and verify that U5 (74HC273) and U13 (74HC02) render cleanly with all pin numbers and global net labels intact.
  * When syncing to your PCB layout, continue using File → Import → Netlist... inside the PCB Editor with the updated MECB_HD6445_Video.net so all existing footprints and power tracks remain preserved.
 
-=========================================
-Verify whether /ECB_RESET polarity matches U5 pin 1 (~MR) and U1 (HD6445CP4) pin 4.
 -----------------------------------------
+```text
+Verify whether /ECB_RESET polarity matches U5 pin 1 (~MR) and U1 (HD6445CP4) pin 4.
+```
 Yes, /ECB_RESET polarity matches both U5 (74HC273 pin 1, ~MR) and U1 (HD6445CP4 pin 4, ~RES). All three are active-low.
 | Signal / Pin | Active State | Normal Run State | Match? |
 |---|---|---|---|
@@ -6207,18 +6228,440 @@ Two Quick Verification Checks During Bring-Up
  * Check the reset pulse on U5 pin 1 and U1 pin 4: Both pins should sit solidly at +5 V (HIGH) during normal operation and drop to 0 V (LOW) only while the MECB reset button is pressed. (If you have a logic probe or oscilloscope, confirm the reset line rises cleanly back to +5 V on release—both 74HC273 and HD6445CP4 are CMOS inputs and expect clean logic levels.)
  * Double-check U1 (HD6445CP4) package pinout: Because U1 is in a PLCC-44 socket rather than a DIP-40, verify against your Hitachi HD6445 datasheet that pin 4 is indeed ~RES (RESET)—on the HD6445 PLCC-44, ~RES is active-low, and while held low it resets the internal horizontal/vertical counters and clears display output until initialized by VIDEO_INIT.
 
-=========================================
 -----------------------------------------
-=========================================
+```text
+Possible correction required. The package for the HD65445 is a PLCC-44. LPSTB is at pin 4 not pin 20.
+
+Similarly DISPTMG is at pin 20. As this is an output and unused it should be marked NC.
+```
+Good catch — that was a pinout mismatch from mixing up the DIP-40 and PLCC-44 footprints on the HD6445/HD6345.
+On the PLCC-44 package for U1 (HD6445CP4):
+| U1 PLCC-44 Pin | Correct Signal | Action / Net |
+|---|---|---|
+| Pin 4 | LPSTB (Light Pen Strobe, input) | Tie to GND (prevents floating strobe triggers) |
+| Pin 20 | DISPTMG (Display Timing, output) | Mark NC (unused output — do not tie to GND!) |
+What to update in your schematic and netlist (MECB_HD6445_Video.net):
+ * Move /ECB_RESET off U1 pin 4 and connect it to the actual ~RES pin on your HD6445CP4 PLCC-44 datasheet pinout (leaving U5 74HC273 pin 1 ~MR on /ECB_RESET).
+ * Connect U1 pin 4 (LPSTB) to GND.
+ * Leave U1 pin 20 (DISPTMG) as NC.
+Since the PLCC-44 pin numbering differs from DIP-40, it is worth doing a quick pin-by-pin pass against your Hitachi HD6445CP4 PLCC-44 datasheet before final copper routing—especially on the power, ~RES, ~CS, R/W, RS, E, HSYNC, VSYNC, and DE pins.
+
 -----------------------------------------
-=========================================
+```text
+Similarly  VSS1 VSS2 should both be grounded, not just one of them 
+```
+Yes, both VSS1 and VSS2 on the HD6445CP4 (PLCC-44) must be tied directly to the GND plane. Leaving one disconnected can cause ground bounce, erratic register writes, or permanent damage from uneven internal return currents.
+Required Update in Your Schematic & Netlist (MECB_HD6445_Video.net)
+ * Both VSS pins to GND:
+   Inside the GND net (net 2), make sure both VSS1 and VSS2 pins on U1 (check the exact pin numbers on your Hitachi HD6445CP4 PLCC-44 datasheet) are explicitly connected to the B.Cu ground plane via short, wide traces or thermal spokes—do not daisy-chain them only internally through the chip.
+ * Decoupling Check:
+   Place a 100 nF ceramic bypass capacitor across VDD (+5V) and each VSS (GND) pin as close to the PLCC-44 socket as practical to keep switching noise out of the CRTC.
+Verification: Run KiCad's DRC (Design Rules Checker) and confirm there are no unconnected ratsnest lines remaining on either VSS1 or VSS2, and test continuity between both pins and the MECB GND bus pin (J1 a32/c32) with a multimeter in continuity mode before powering up.
+
 -----------------------------------------
-=========================================
+```text
+Similarly  VCC1 VCc2 should both be connected to +5V, not just one of them.
+```
+Yes, both VCC1 (VDD1) and VCC2 (VDD2) on the HD6445CP4 (PLCC-44) must be tied directly to +5V, just like both VSS1 and VSS2 must be tied to GND. Leaving either power pin unconnected can starve part of the internal logic, cause erratic behavior, or back-power internal rails through input protection diodes.
+Required Updates Before Final Routing
+ * Connect both VCC pins to +5V:
+   In your schematic and MECB_HD6445_Video.net (Net 1, +5V), verify that both VCC1 and VCC2 on U1 (check the exact pin numbers on your Hitachi HD6445CP4 PLCC-44 datasheet) are routed directly to the +5V rail with short, wide traces (0.5–0.8 mm).
+ * Add dual decoupling:
+   Place a 100 nF ceramic bypass capacitor close to each VCC / VSS pair on the PLCC-44 socket so both supply pins have a clean, low-inductance return path to the GND plane.
+Verification: Run DRC in KiCad to confirm zero unconnected pins on +5V or GND, then use a multimeter in continuity mode to verify both VCC1 and VCC2 have continuity to J1 (a1/c1) and no short to GND (a32/c32) before applying power.
+
 -----------------------------------------
-=========================================
+```text
+The latest netlist is missing the glue logic chip to generate ~VRAM_SEL_E.
+
+The explanation in this area is confusing but it looks like 3 choices fur the glue:
+1. HC00 + HC32
+2. HC02 + HC32
+3. HC27
+```
+Yes, that explanation got muddy across turns. The three options simplify cleanly like this:
+| Option | Chips Needed | How It Works | Verdict |
+|---|---|---|---|
+| 1. 74HC00 + 74HC32 | 2 × DIP-14 | HC32 makes ~VRAM_SEL_E; HC00 is short one inverter for ~ECB_RW, so it still falls short by one gate. | Skip |
+| 2. 74HC02 + 74HC32 | 2 × DIP-14 | HC32 makes ~VRAM_SEL_E (~OE_BUS OR ECB_A14); HC02 (4 NOR gates) makes CPU_VRAM_CYC, ~OE_U10, ~OE_SRAM, and ~WE_SRAM. | Works, 2 chips |
+| 3. 74HC27 only | 1 × DIP-14 | Triple 3-input NOR replaces both chips — combines ~OE_BUS, ECB_A14, and ~MUX_SEL in one gate. | Best — 1 chip |
+Recommended Choice: Single 74HC27 (Wait — Check ~MUX_SEL & Gate Count!)
+Wait: check the exact gate count before committing to 74HC27. It only has 3 gates (pins 1,2,13→12, 3,4,5→6, 9,10,11→8), and you need 4 signals:
+ * CPU_VRAM_CYC = NOR(~OE_BUS, ECB_A14, ~MUX_SEL) (active-high)
+ * ~OE_U10 = NOT(CPU_VRAM_CYC) (active-low)
+ * ~OE_SRAM = NOR(~OE_U10, /ECB_RW) (active-high during CPU write)
+ * ~WE_SRAM = NOT(~OE_SRAM) (active-low during CPU write)
+So 74HC27 alone is 1 gate short for ~WE_SRAM — which is why 74HC02 + 74HC32 (Option 2) is the cleanest zero-compromise choice using standard quad 2-input DIP-14 parts.
+Exact Pin-by-Pin Wiring for Option 2 (74HC32 + 74HC02)
+U14: 74HC32 (Quad 2-Input OR, DIP-14) — Generates ~VRAM_SEL_E
+| Pin | Signal | Connects To |
+|---|---|---|
+| 14 | +5V | Power rail (+ 100 nF bypass cap to pin 7) |
+| 7 | GND | Ground plane |
+| 1 | ~OE_BUS | U3 (ATF22V10) pin 19 |
+| 2 | ECB_A14 | J1 pin a18 |
+| 3 | ~VRAM_SEL_E | U13 (74HC02) pin 2 |
+| 4, 5, 9, 10, 12, 13 | Unused inputs | Tie to GND (prevents floating CMOS inputs) |
+| 6, 8, 11 | Unused outputs | Leave NC |
+U13: 74HC02 (Quad 2-Input NOR, DIP-14) — Generates ~OE_U10, ~OE_SRAM, ~WE_SRAM
+| Pin | Gate / Role | Signal | Connects To |
+|---|---|---|---|
+| 14 | Power | +5V | Power rail (+ 100 nF bypass cap to pin 7) |
+| 7 | Ground | GND | Ground plane |
+| 2 | Gate A In 1 | ~VRAM_SEL_E | U14 (74HC32) pin 3 |
+| 3 | Gate A In 2 | ~MUX_SEL | U3 pin 22 (see note below) |
+| 1 | Gate A Out | CPU_VRAM_CYC | U13 pins 5 & 6 |
+| 5, 6 | Gate B In 1 & 2 | CPU_VRAM_CYC | U13 pin 1 (wired as inverter) |
+| 4 | Gate B Out | ~OE_U10 | U10 (74HC245) pin 19 (~OE) & U13 pin 8 |
+| 8 | Gate C In 1 | ~OE_U10 | U13 pin 4 |
+| 9 | Gate C In 2 | /ECB_RW | J1 pin c22 |
+| 10 | Gate C Out | ~OE_SRAM | U2 (AS6C1008) pin 24 (~OE) & U13 pins 11 & 12 |
+| 11, 12 | Gate D In 1 & 2 | ~OE_SRAM | U13 pin 10 (wired as inverter) |
+| 13 | Gate D Out | ~WE_SRAM | U2 (AS6C1008) pin 29 (~WE) |
+Verification: During an I/O write to $C080 or $C082, ECB_A14 is HIGH, so U14 pin 3 (~VRAM_SEL_E) stays HIGH, keeping U10 pin 19 (~OE_U10) HIGH and U2 pin 29 (~WE_SRAM) HIGH. Only a write to $BC00–$BFFF with VRAM_EN = 1 pulls ~WE_SRAM LOW.
+> Polarity Check on U13 Pin 3: MUX_SEL from U3 pin 22 is HIGH (1) during Phase B (CPU access), so feeding U3 pin 22 through one of the 3 spare OR/NOR gates? Since U14 (74HC32) is all ORs, you'd need ~MUX_SEL (inverted MUX_SEL). If U3 pin 22 is active-high MUX_SEL, you can invert it inside U3 WinCUPL (Pin 22 = !MUX_SEL — flipping the output polarity of U3 pin 22 in software) or use a spare inverter if you have one on the board.
+> 
+
 -----------------------------------------
-=========================================
+```text
+I’ve completed the schematic with the latest additions. Currently trying to get it past the ECB checks.
+
+However, noticed that hard wiring the ECB_A14 line as input to the OR gate (74HC32) to calculate ~VERAM_SEL_E is a potential problem if someone wants to customize the memory map at a later time. 
+
+Can the CPLD pick up ECB_A14 from its inputs and then expose it via a logic equation at an unused CPLD pin. Then this output is fed to the OR gate. 
+
+If CPLD resources are insufficient, could some of its logic be moved to external gates, so that address map customization resides entirely in the CPLD?
+```
+Yes — keeping all address decoding inside U3 (ATF22V10) is the cleanest design so anyone can relocate the I/O or VRAM window just by editing the WinCUPL equations.
+You have two issues to solve:
+ * U3 (ATF22V10) has zero free pins right now (all 24 pins are assigned: 11 inputs on 2–11, 13, 2 inputs on 17–18, 1 clock on 1, 8 outputs/macrocells on 14–16, 19–23, plus GND/VCC).
+ * You actually want ~VRAM_SEL_E itself (not ECB_A14) exported from U3 so the memory map is 100% software-defined.
+The Cleanest Solution: Move ECB_E & ECB_RW Off U3 to Free 2 Macrocell/Input Pins
+Look at why U3 ran out of pins: ECB_E (pin 17) and ECB_RW (pin 18) are only used inside U3 for:
+ * CLK_PAGE = IO_BASE & ECB_A1 & ECB_E & !ECB_RW
+ * OE_BUS = (IO_BASE # VRAM_SEL) & ECB_E
+By moving that simple gating out to the spare gates already sitting unused on U14 (74HC32) and U13 (74HC02), you free pins 17 and 18 on U3 — and U3 can then output ~VRAM_SEL directly while keeping every single address line inside the PLD.
+1. What Changes on U3 (ATF22V10)
+ * Remove: ECB_E from pin 17 and ECB_RW from pin 18.
+ * Add:
+   * Pin 17 (!IO_PAGE_WR): !(IO_BASE & ECB_A1) (active-low decode for $C082–$C083)
+   * Pin 18 (!VRAM_SEL): !(VRAM_EN & ECB_A15 & !ECB_A14 & ECB_A13 & ECB_A12 & ECB_A11 & ECB_A10) (active-low decode for the 1 KB VRAM window — fully customizable in WinCUPL!)
+ * Change Pin 19 (!OE_BUS): Keep as !(IO_BASE # VRAM_SEL) (Wait: OE_BUS still needs to be gated by ECB_E externally so U4 only drives the bus when E is high — see below).
+2. How the Spare Gates on U14 (74HC32) + U13 (74HC02) Finish It (Zero Extra ICs!)
+Because you already have U14 (74HC32, 4 OR gates) on the board, 3 of its 4 gates were unused:
+ * U14 Gate A (~OE_BUS): ~OE_BUS_PLD OR !ECB_E → U4 pin 19 (~OE) (enables MECB transceiver only during E = 1)
+ * U14 Gate B (~VRAM_SEL_E): ~VRAM_SEL OR !ECB_E → U13 (74HC02) pin 2 (replaces the hard-wired ECB_A14 completely!)
+ * U14 Gate C (~CLK_PAGE): ~IO_PAGE_WR OR /ECB_RW → feeds ~CLK_PAGE (active-low during $C082 write; invert with Gate D or U14 OR with !ECB_E so rising edge of E falling latches U5 cleanly)
+> Result: If someone wants to move the VRAM window from $BC00–$BFFF to $8000–$83FF or relocate I/O from $C080 to $C0A0, they only change two lines in MECB_HD6445_U3.pld and reflash the ATF22V10. Not a single trace or jumper on the PCB changes.
+> 
+Alternative: If You Don't Want to Touch U14 Wiring at All
+If you only want to fix the hard-wired ECB_A14 with the absolute minimum change, you can move ECB_A15 and ECB_A14 through the PLD only if you free a pin — which brings you right back to freeing pin 17 (ECB_E) or pin 18 (ECB_RW) as above. Since moving ECB_E and ECB_RW to the spare U14 gates doesn't add any extra ICs, exporting !VRAM_SEL directly from U3 pin 18 is strictly better than exporting raw ECB_A14.
+Verification: In your schematic ERC check, confirm U3 pin 17 and pin 18 are set to Output (or bidirectional/tri-state in KiCad's symbol editor) and have no input-to-output conflicts with J1. Once wired, changing VRAM_SEL in WinCUPL will relocate ~VRAM_SEL_E, ~OE_U10, ~OE_SRAM, ~WE_SRAM, and /MRDY_PLD all together.
+
 -----------------------------------------
-=========================================
+```text
+Give me the exact pin-by-pin wiring for U14 (74HC32) with ECB_E gating ~OE_BUS and ~VRAM_SEL_E.
+```
+Here is the exact pin-by-pin wiring for U14 (74HC32 Quad 2-Input OR, DIP-14) so that ECB_E gates both ~OE_BUS and ~VRAM_SEL_E while keeping all address decoding inside U3 (ATF22V10).
+> Note on ECB_E polarity: Because 74HC32 OR gates require active-low enable inputs (0 OR 0 = 0), feed !ECB_E (inverted ECB_E, active-low when E = 1) into pins 2 and 5.
+> If you don't have !ECB_E on the board yet, you can grab it from any spare inverter — or from U13 (74HC02) if a gate is free.
+> 
+Exact Pin-by-Pin Wiring for U14 (74HC32, DIP-14)
+| U14 Pin | Gate / Role | Signal | Connects To |
+|---|---|---|---|
+| 14 | Power | +5V | Power rail (+ 100 nF decoupling cap to pin 7) |
+| 7 | Ground | GND | Ground plane |
+| 1 | Gate A In 1 | ~OE_BUS_PLD | U3 (ATF22V10) pin 19 (!(IO_BASE # VRAM_SEL)) |
+| 2 | Gate A In 2 | !ECB_E | Inverted ECB_E (0 V when E = 1) |
+| 3 | Gate A Out | ~OE_BUS | U4 (74HCT245) pin 19 (~OE) |
+| 4 | Gate B In 1 | ~VRAM_SEL | U3 (ATF22V10) pin 18 (!(VRAM_EN & ...) ) |
+| 5 | Gate B In 2 | !ECB_E | Tied to U14 pin 2 (0 V when E = 1) |
+| 6 | Gate B Out | ~VRAM_SEL_E | U13 (74HC02) pin 2 (Gate A In 1) |
+| 9 | Gate C In 1 | ~IO_PAGE_WR | U3 (ATF22V10) pin 17 (!(IO_BASE & ECB_A1)) |
+| 10 | Gate C In 2 | /ECB_RW | J1 pin c22 (0 = Write, 1 = Read) |
+| 8 | Gate C Out | ~IO_PAGE_WR_RW | Feeds Gate D pin 12 (or leave unused if CLK_PAGE is still on U3) |
+| 12 | Gate D In 1 | ~IO_PAGE_WR_RW | U14 pin 8 (optional) |
+| 13 | Gate D In 2 | !ECB_E | Tied to U14 pin 2 (optional) |
+| 11 | Gate D Out | ~CLK_PAGE | Invert to clock U5 (74HC273) pin 11 (CP) on rising edge of E falling |
+(If you are not using Gate C or Gate D, tie their unused inputs 9, 10, 12, 13 to GND and leave outputs 8, 11 NC so CMOS inputs never float.)
+Verification Check
+ * Before powering up: With a multimeter in continuity mode, verify U14 pin 14 connects to +5V, pin 7 connects to GND, and there is no short between pins 14 and 7.
+ * During an I/O access ($C080–$C0BF): Probe U14 pin 3 (~OE_BUS) and U14 pin 6 (~VRAM_SEL_E) with a logic probe or scope — ~OE_BUS should pulse LOW when ECB_E = 1, while ~VRAM_SEL_E must stay solidly HIGH (+5V).
+ * During a VRAM access ($BC00–$BFFF with VRAM_EN = 1): Both ~OE_BUS (pin 3) and ~VRAM_SEL_E (pin 6) should pulse LOW (0 V) only while ECB_E is HIGH.
+
 -----------------------------------------
-=========================================
+```text
+Pins 15 and 16 on the PLD are marked as unused. I take it there is a reason for that.
+```
+On an ATF22V10 (DIP-24), pins 15 and 16 are two of the 10 programmable OLMC (Output Logic Macrocell) pins — specifically, they are general-purpose I/O pins just like pins 14 and 17–23. There is no special hardware limitation preventing you from using them as outputs (or inputs).
+In our v1.5 design, they were left unused because we used:
+ * Pin 14: MRDY_PLD
+ * Pin 17: ECB_E (input)
+ * Pin 18: ECB_RW (input)
+ * Pin 19: ~OE_BUS
+ * Pin 20: CLK_PAGE
+ * Pin 21: ~CS_6445
+ * Pin 22: MUX_SEL
+ * Pin 23: CCLK
+With pins 15 and 16 actually free, you don't need to move ECB_E or ECB_RW off the PLD at all, and you don't need U14 (74HC32) either!
+What You Can Do With Pins 15 & 16 Right Now
+Keep ECB_E (pin 17) and ECB_RW (pin 18) right where they are on U3, and assign:
+ * Pin 15 (!VRAM_SEL_E): !(VRAM_EN & ECB_A15 & !ECB_A14 & ECB_A13 & ECB_A12 & ECB_A11 & ECB_A10 & ECB_E)
+   * Feeds straight into U13 (74HC02) pin 2 (Gate A In 1) — eliminates the need for U14 (74HC32) completely and keeps 100% of the address map inside the WinCUPL file.
+ * Pin 16 (!MUX_SEL): !(MUX_SEL) (or simply invert MUX_SEL on pin 22)
+   * Gives you active-low ~MUX_SEL directly for U13 (74HC02) pin 3 (Gate A In 2) with zero extra inverters.
+Verification: Before routing, check your MECB_HD6445_U3.pld WinCUPL header and confirm no PIN 15 or PIN 16 declarations exist, then run WinCUPL compile — all 10 macrocells (pins 14–23) will compile cleanly on a standard ATF22V10 with plenty of product terms to spare (pins 15 and 16 have 10 and 12 product terms respectively, far more than needed for a single decode line).
+
+-----------------------------------------
+```text
+Pins 15 & 16 are not in use according to the file: MECB_HD6445_U3.1.pld
+
+This file compiles, but with a few warnings. As follows in the accompanying screenshot. 
+
+
+```
+Both sets of warnings in your WinCUPL 5.0a screenshot are harmless informational notes (Please note:), not errors—your JEDEC file compiled cleanly in 0 secs.
+1. [0019ca] Please note: indexed and non-indexed vars in range or match expression
+Look at line 83:
+83: CCLK.d = (PIX_CNT:'b'111) # (PIX_CNT:'b'000) # (PIX_CNT:'b'001) # (PIX_CNT:'b'010)
+
+WinCUPL prints this notice whenever a FIELD variable (PIX_CNT) is compared against a literal binary constant ('b'111, 'b'000, etc.) using the match operator (:). Because it mixes an indexed field on the left with a plain constant on the right, WinCUPL flags it as a reminder—it still synthesizes the exact right logic.
+To silence [0019ca] (optional): Write the four states using explicit Boolean terms on Q2, Q1, Q0 instead of the : match operator, or use a range (PIX_CNT:[0..2]).
+2. [0016cb] Please note: no expression assigned to: CCLK.ar / .sp (and MUX_SEL, Q0, Q1)
+Every registered macrocell on an ATF22V10 has two optional control inputs:
+ * .ar = Asynchronous Reset
+ * .sp = Synchronous Preset
+Because your CCLK, MUX_SEL, Q0, and Q1 flip-flops run continuously from DOTCLK without using async reset or sync preset, WinCUPL leaves them disabled (tied to 0 / inactive) and emits this informational note.
+To silence [0016cb] (optional): Add explicit inactive assignments in your .pld file:
+CCLK.ar = 'b'0;    CCLK.sp = 'b'0;
+MUX_SEL.ar = 'b'0; MUX_SEL.sp = 'b'0;
+Q0.ar = 'b'0;      Q0.sp = 'b'0;
+Q1.ar = 'b'0;      Q1.sp = 'b'0;
+
+Note on Pins 15 & 16
+Notice in your [0016cb] list that Q0 and Q1 are registered outputs—they are very likely the two macrocells currently assigned to pins 15 and 16 (or 14/15/16) in MECB_HD6445_U3.1.pld. Before reassigning pins 15 or 16 for !VRAM_SEL_E or !MUX_SEL, check the PIN declarations at the top of MECB_HD6445_U3.1.pld to confirm where Q0 and Q1 are mapped.
+Verification: Open the generated .doc or .lis report file from WinCUPL (MECB_HD6445_U3.1.doc) and check the Pinout diagram near the bottom to see which exact pins Q0, Q1, CCLK, and MUX_SEL occupy.
+
+-----------------------------------------
+```text
+Sorry, I misread the output pins list. 
+
+Q0 & Q1 output to pins 15 & 16 as follows. It’s not clear why these signals are exposed. Presumably it’s a side effect of using the associated microcell. 
+
+Pin 14 = MRDY_PLD ;     /* Open-collector wait stretch -> JP1 -> J1:a21      */
+Pin 15 = Q0 ;           /* Internal Pixel Counter Bit 0 (DOTCLK / 2)         */
+Pin 16 = Q1 ;           /* Internal Pixel Counter Bit 1 (DOTCLK / 4)         */
+Pin 19 = !OE_BUS ;      /* Active-low Enable for U4 (74HCT245 Bus Xcvr)      */
+Pin 20 = CLK_PAGE ;     /* Rising-edge latch clock for U5 (74HC574 Page Reg) */
+Pin 21 = !CS_6445 ;     /* Active-low Chip Select for U1 (HD6445CP4)         */
+Pin 22 = MUX_SEL ;      /* 0 = Phase A (CRTC Fetch), 1 = Phase B (CPU Window)*/
+Pin 23 = CCLK ;         /* 3.147 MHz CRTC Byte Clock (advanced to T7)        */
+/* Pin 24 = +5V */
+
+```
+Your assumption is spot-on: exposing Q0 and Q1 on pins 15 and 16 is purely a hardware side effect of using those two OLMC (Output Logic Macrocell) flip-flops on an ATF22V10.
+On a DIP-24 ATF22V10, there are no buried registers—every D flip-flop sits inside one of the 10 macrocells wired directly to pins 14–23. To build your 3-bit pixel counter (DOTCLK / 8 for CCLK and MUX_SEL), the WinCUPL design has to consume two macrocells for Q0 (DOTCLK / 2) and Q1 (DOTCLK / 4). Because each macrocell feeds an external pin, they show up on pins 15 and 16—even though the rest of your circuit doesn't need to wire to them (leave them NC in the schematic).
+What This Means for Your Address-Decode Fix
+Since pins 15 and 16 are genuinely occupied by Q0 and Q1, you are right back to the zero-extra-IC option for keeping 100% of the memory map inside U3:
+ * Free pins 17 (ECB_E) and 18 (ECB_RW) on U3 by moving that simple gating to the spare gates already on U14 (74HC32).
+ * Reassign pin 17 to !IO_PAGE_WR and pin 18 to !VRAM_SEL.
+ * Keep pins 15 (Q0) and 16 (Q1) as NC on the PCB (they still make great test points for probing 12.587 MHz and 6.294 MHz during bring-up!).
+
+-----------------------------------------
+```text
+Examining the schematic as it stands now, there are no spare inverter gates to generate !ECB_E.
+
+In addition there is an optional use of U14d, in which its output is used to generate ~CLK_PAGE which also needs to be inverted if it’s used to clock U15. 
+
+Unless the logic can be rearranged to recover a gate from U13, it seems another gate is required or an additional PLD to replace 3 74HC packages. 
+
+I am attaching the screenshot of the schematic in case it’s useful. 
+
+```
+Looking at your schematic screenshot, you are completely right—all four NOR gates in U13 (74HC02) are currently in use, and U14 (74LS32) only has OR gates, so there is no spare inverter sitting around on the board right now to generate !ECB_E or to invert ~CLK_PAGE.
+You also have two really clean fixes that avoid adding a fourth 74HC package or a second PLD:
+Option 1: Recover One Gate in U13 (74HC02) — No Extra Chips Required
+If you move ~CLK_PAGE back onto U3 pin 20 (where it already lives in your current schematic) and only need to invert ECB_E to !ECB_E:
+ * Look at U13 (74HC02)—you currently use all 4 gates, two of them as simple inverters (U13B and U13D).
+ * Actually, you don't need to recover a gate from U13 if you just swap U14 (74LS32, Quad 2-Input OR) for a 74HC02 (Quad 2-Input NOR)—or keep U14 as 74HC32 and add a tiny 74HC04 / single-gate 74LVC1G04 inverter for !ECB_E.
+Option 2: Replace U13 + U14 with a Single Second ATF22V10 (Cleanest Long-Term)
+Since you already have an ATF22V10 workflow set up in WinCUPL and want future flexibility for customizing the memory map:
+ * A second ATF22V10 (DIP-24) easily replaces U13 (74HC02) + U14 (74LS32) and still leaves plenty of spare pins and macrocells.
+ * You can move all SRAM/bus control gating (~OE_BUS, ~VRAM_SEL_E, ~OE_U10, ~OE_SRAM, ~WE_SRAM, CLK_PAGE, !ECB_E) into that single chip, shrink the PCB footprint, and eliminate the need for any extra inverter packages.
+Quick Check on Your Screenshot
+A couple of small details spotted in the attached schematic that are worth fixing during your ERC pass:
+ * U14 (74LS32) vs HC: It is labeled 74LS32 in the schematic (U14A–U14E). Mixing LS with CMOS (74HC) outputs is usually fine in this direction, though keeping it 74HC32 or 74HCT32 gives more consistent CMOS switching levels and lower power.
+ * U13 (74HC02) pin 3 (MUX_SEL): As noted in the schematic, U13A pin 3 is wired to MUX_SEL (from U3 pin 22) rather than ~MUX_SEL. Make sure U13A receives ~MUX_SEL (active-low during Phase B) so CPU_VRAM_CYC goes high during the CPU's half of the cycle instead of the CRTC's video fetch.
+ * U15 (74HC273) pin 11 (CLK_PAGE): Currently shown connected directly to U3 pin 20 (CLK_PAGE). If you keep CLK_PAGE on U3 pin 20, you don't need U14D or any inverter for U15 at all.
+If you'd like to drop in a single 74HC04 (or 74HC14) vs. consolidating U13 + U14 into a second ATF22V10, let me know which way you prefer and I can give you the exact pinout and equations.
+
+-----------------------------------------
+```text
+I have created and inserted into the schematic a custom 74HC32 symbol for the sake of consistency. The LS package was just a shortcut. 
+
+It looks like ~MUX_SEL needs its own additional inverter gate. 
+
+I’m inclined to consolidate these logic equations into a PLD to allow capacity to fix any issues that arise later. I’m not sure if the ATF22V10 is overkill and the small ATF 16V8 is sufficient. 
+```
+An ATF16V8 (DIP-20) is more than enough for this glue logic—in fact, it is almost a tailor-made replacement for U13 (74HC02) + U14 (74HC32) + the missing inverters for !ECB_E and !MUX_SEL.
+Pin & Macrocell Count: ATF16V8 vs. Your Glue Logic
+In Simple Mode (purely combinational, no clock needed), an ATF16V8 gives you 10 dedicated inputs (pins 1–9, 11) and 8 programmable I/O macrocells (pins 12–19, each with 8 product terms and selectable active-high/low output polarity).
+Here is everything you need to replace U13, U14, and the extra inverters:
+ * Inputs (6 pins used, 4 completely spare):
+   * ~OE_BUS_PLD (from U3 pin 19)
+   * ~VRAM_SEL (from U3 pin 18)
+   * ~IO_PAGE_WR (from U3 pin 17)
+   * MUX_SEL (from U3 pin 22 — no external inverter needed!)
+   * ECB_E (from J1 pin c29 — no external inverter needed!)
+   * ECB_RW (from J1 pin c22)
+ * Outputs (5 pins used, 3 completely spare):
+   * !OE_BUS → U4 (74HCT245) pin 19
+   * !OE_U10 → U10 (74HC245) pin 19
+   * !OE_SRAM → U2 (AS6C1008) pin 24
+   * !WE_SRAM → U2 (AS6C1008) pin 29
+   * CLK_PAGE → U5/U15 (74HC273) pin 11 (if you moved it off U3)
+That leaves 4 spare inputs and 3 spare macrocells on the ATF16V8 to absorb any future tweaks, polarity flips, or extra gating you might discover during bring-up.
+Why ATF16V8 vs. ATF22V10?
+| Feature | ATF16V8 (DIP-20) | ATF22V10 (DIP-24) |
+|---|---|---|
+| Package Size | Smaller (DIP-20, narrower footprint) | Larger (DIP-24) |
+| Usable Signals | 10 inputs + 8 I/O (18 total) | 11 inputs + 10 I/O (21 total) |
+| Fits This Logic? | Yes, with 7 pins to spare | Yes, with 10 pins to spare |
+| Cost / BOM | Slightly cheaper, widely available | Same one-chip-type BOM as U3 |
+ * Pick the ATF16V8 if you want to save board space on the 100 × 160 mm Eurocard—it easily holds all the glue logic with room to spare.
+ * Pick a second ATF22V10 only if you prefer keeping a single PLD part number on your BOM (and already have extra tubes on the bench).
+WinCUPL Equations (ATF16V8 — Simple Combinational Mode)
+Notice how clean the equations become—no ~MUX_SEL or !ECB_E inverters needed anywhere:
+Name     MECB_HD6445_U13_GLUE ;
+PartNo   U13 ;
+Device   G16V8A ;
+
+/* Inputs */
+PIN 1  = !OE_BUS_PLD ;   /* From U3 pin 19 */
+PIN 2  = !VRAM_SEL ;     /* From U3 pin 18 */
+PIN 3  = !IO_PAGE_WR ;   /* From U3 pin 17 */
+PIN 4  = MUX_SEL ;       /* From U3 pin 22 (1 = Phase B CPU access) */
+PIN 5  = ECB_E ;         /* From J1 pin c29 */
+PIN 6  = ECB_RW ;        /* From J1 pin c22 (1 = Read, 0 = Write) */
+
+/* Outputs (all active-low where prefixed with !) */
+PIN 12 = !OE_BUS ;       /* -> U4 (74HCT245) pin 19 */
+PIN 13 = !OE_U10 ;       /* -> U10 (74HC245) pin 19 */
+PIN 14 = !OE_SRAM ;      /* -> U2 (AS6C1008) pin 24 */
+PIN 15 = !WE_SRAM ;      /* -> U2 (AS6C1008) pin 29 */
+PIN 16 = CLK_PAGE ;      /* -> U5/U15 (74HC273) pin 11 */
+
+/* Equations */
+CPU_VRAM_CYC = VRAM_SEL & MUX_SEL & ECB_E ;
+
+OE_BUS   = OE_BUS_PLD & ECB_E ;
+OE_U10   = CPU_VRAM_CYC ;
+WE_SRAM  = CPU_VRAM_CYC & !ECB_RW ;
+OE_SRAM  = !WE_SRAM ;    /* Low during video fetch & CPU reads; High during writes */
+CLK_PAGE = IO_PAGE_WR & ECB_E & !ECB_RW ;
+
+With this single ATF16V8, you can delete U13 (74HC02), U14 (74HC32), and any separate inverter gates from the schematic, while keeping 100% of the memory map and timing logic software-defined between U3 and the ATF16V8.
+
+-----------------------------------------
+```text
+Ok let’s use the ATF16V8. Please make sure the appropriate functionality is distributed in a logical fashion across the 2 PLD’s so I can update the schematic with a stable pin assignment.
+```
+Here is a clean, stable partition between the two PLDs that keeps 100% of the timing and address decoding in U3 (ATF22V10) and 100% of the bus/SRAM control gating in U13 (ATF16V8).
+This eliminates U14 (74HC32), U13 (74HC02), and any external inverters for !ECB_E or !MUX_SEL, while leaving spare pins on U13 for future adjustments during bring-up.
+Logical Division of Responsibilities
+ * U3 (ATF22V10, DIP-24) — Timing & Address Decoder
+   * Runs the 3-bit pixel clock counter (DOTCLK / 8) for CCLK and MUX_SEL.
+   * Holds all address lines (ECB_A0–A1, A6–A7, A10–A15) and VRAM_EN so the entire memory map ($C080–$C0BF and $BC00–$BFFF) is defined in one file.
+   * Outputs raw, un-gated active-low decode strobes (!VRAM_SEL, !IO_PAGE_WR, !OE_BUS_PLD) plus MRDY_PLD.
+ * U13 (ATF16V8, DIP-20) — Bus & SRAM Control Gatekeeper
+   * Purely combinational (Simple Mode, no clock needed).
+   * Qualifies U3's raw decode strobes with ECB_E, ECB_RW, and MUX_SEL.
+   * Drives all active-low enables (!OE_BUS, !OE_U10, !OE_SRAM, !WE_SRAM) and the U5 (74HC273) latch clock (CLK_PAGE).
+1. Stable Pin Assignment: U3 (ATF22V10, DIP-24)
+| Pin | Direction | Signal | Connects To | Notes |
+|---|---|---|---|---|
+| 1 | Input (CLK) | DOTCLK | Y1 pin 5 | 25.175 MHz pixel clock |
+| 2 | Input | ECB_A0 | J1 pin c5 | Address line |
+| 3 | Input | ECB_A1 | J1 pin c7 | Address line |
+| 4 | Input | VRAM_EN | U5 (74HC273) pin 16 | Q6 page register enable |
+| 5 | Input | ECB_A12 | J1 pin c27 | Address line |
+| 6 | Input | ECB_A15 | J1 pin c28 | Address line |
+| 7 | Input | ECB_A14 | J1 pin a18 | Address line |
+| 8 | Input | ECB_A6 | J1 pin a9 | Address line |
+| 9 | Input | ECB_A7 | J1 pin c9 | Address line |
+| 10 | Input | ECB_A10 | J1 pin c18 | Address line |
+| 11 | Input | ECB_A11 | J1 pin c17 | Address line |
+| 12 | Power | GND | Ground plane | — |
+| 13 | Input | ECB_A13 | J1 pin a29 | Address line |
+| 14 | Output | MRDY_PLD | JP1 pin 1 (MRDY_EN) | Wait-state stretch to J1:a21 |
+| 15 | Output (Reg) | Q0 | NC (Test Point) | Internal counter bit 0 (12.587 MHz) |
+| 16 | Output (Reg) | Q1 | NC (Test Point) | Internal counter bit 1 (6.294 MHz) |
+| 17 | Output | !IO_PAGE_WR | U13 pin 3 | Active-low decode for $C082–$C083 |
+| 18 | Output | !VRAM_SEL | U13 pin 2 | Active-low decode for $BC00–$BFFF |
+| 19 | Output | !OE_BUS_PLD | U13 pin 1 | Active-low !(IO_BASE # VRAM_SEL) |
+| 20 | Output | (Spare) | NC | Freed by moving CLK_PAGE to U13 |
+| 21 | Output | !CS_6445 | U1 (HD6445CP4) pin 38 | Active-low chip select for CRTC |
+| 22 | Output (Reg) | MUX_SEL | U6–U9 pin 1 & U13 pin 4 | 0 = CRTC fetch, 1 = CPU access |
+| 23 | Output (Reg) | CCLK | U1 (HD6445CP4) pin 24 | 3.147 MHz CRTC character clock |
+| 24 | Power | +5V | Power rail (+ 100 nF cap) | — |
+2. Stable Pin Assignment: U13 (ATF16V8, DIP-20)
+| Pin | Direction | Signal | Connects To | Notes |
+|---|---|---|---|---|
+| 1 | Input | !OE_BUS_PLD | U3 pin 19 | Raw card select (IO or VRAM) |
+| 2 | Input | !VRAM_SEL | U3 pin 18 | Raw VRAM window select |
+| 3 | Input | !IO_PAGE_WR | U3 pin 17 | Raw Page Register select |
+| 4 | Input | MUX_SEL | U3 pin 22 | 1 = Phase B CPU slot |
+| 5 | Input | ECB_E | J1 pin c29 | CPU bus E clock |
+| 6 | Input | ECB_RW | J1 pin c22 | 1 = Read, 0 = Write |
+| 7 | Input | (Spare) | Tie to GND | Available for future signal |
+| 8 | Input | (Spare) | Tie to GND | Available for future signal |
+| 9 | Input | (Spare) | Tie to GND | Available for future signal |
+| 10 | Power | GND | Ground plane | — |
+| 11 | Input | (Spare) | Tie to GND | Available for future signal |
+| 12 | Output | !OE_BUS | U4 (74HCT245) pin 19 | Enables MECB bus transceiver |
+| 13 | Output | !OE_U10 | U10 (74HC245) pin 19 | Enables local VRAM data isolator |
+| 14 | Output | !OE_SRAM | U2 (AS6C1008) pin 24 | Disabled (1) only on CPU write |
+| 15 | Output | !WE_SRAM | U2 (AS6C1008) pin 29 | Active (0) only on CPU write |
+| 16 | Output | CLK_PAGE | U5 (74HC273) pin 11 | Latches Page Register on $C082 write |
+| 17 | Output | (Spare) | NC | Available for future logic |
+| 18 | Output | (Spare) | NC | Available for future logic |
+| 19 | Output | (Spare) | NC | Available for future logic |
+| 20 | Power | +5V | Power rail (+ 100 nF cap) | — |
+Schematic Update & Verification Checklist
+ * Remove old glue ICs: Delete the old U13 (74HC02) and U14 (74HC32) symbols from the schematic and place the new ATF16V8 (U13) DIP-20 symbol in their place.
+   * Verification: Confirm no dangling nets remain on U4:19, U10:19, U2:24, U2:29, or U5:11.
+ * Tie spare inputs on U13: Ground pins 7, 8, 9, and 11 on U13 (ATF16V8) so no CMOS inputs float, and leave output pins 17–19 as NC.
+   * Verification: Run KiCad's ERC and confirm zero unconnected-input errors on U13.
+ * Add decoupling: Place a 100 nF ceramic capacitor right across U13 pins 10 (GND) and 20 (+5V).
+   * Verification: Visually confirm short traces to the +5V and GND rails before running DRC.
+
+-----------------------------------------
+```text
+Great. I will start on the schematic alterations shortly. 
+```
+Sounds like a plan—moving U13 (ATF16V8) in to replace the 74HC02/74HC32 glue will make your schematic and PCB routing noticeably cleaner.
+
+-----------------------------------------
+```text
+
+```
+-----------------------------------------
+```text
+
+```
+-----------------------------------------
+```text
+
+```
+-----------------------------------------
+```text
+
+```
+-----------------------------------------
+```text
+
+```
+-----------------------------------------
+```text
+
+```
