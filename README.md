@@ -45,7 +45,7 @@ Currently, drawing of lines, rectangles, circles and text strings is supported.
 |Initial 6309 assembly drawing code| 0.05|:white_check_mark:|
 |Schematic drawn to validate the design & netlist. | 0.10|:white_check_mark:|
 |Updated logic equations compiled. | 0.11|:white_check_mark:|
-|Schematic of improved design & netlist using additional PLD for glue logic. | 0.00||
+|Schematic of improved design & netlist using additional PLD to replace glue logic. | 0.00||
 |Logic equations simulated. | 0.11||
 |PCB artwork. | 0.00||
 |PCB manufacture. | 0.00||
