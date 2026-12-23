@@ -33,4 +33,29 @@ Currently, drawing of lines, rectangles, circles and text strings is supported.
 
 ## Milestones
 
+* Warning: not functional at this time.
+| Item             | Version   | Completed   |
+|:-----------------|----------:|------------:|
+|Component ordering| 0.00|:white_check_mark:|
+|Initial design specification| 0.01|:white_check_mark:|
+|Initial net list| 0.02|:white_check_mark:|
+|Initial logic equations for PLD| 0.03|:white_check_mark:|
+|Initial initialisation 6309 assembly| 0.04|:white_check_mark:|
+|Initial 6309 assembly drawing code| 0.05|:white_check_mark:|
+|Schematic drawn to validate the design & netlist. | 0.10|:white_check_mark:|
+|Updated logic equations compiled. | 0.11|:white_check_mark:|
+|Schematic of improved design & netlist using additional PLD for glue logic. | 0.00||
+|Logic equations simulated. | 0.11||
+|PCB artwork. | 0.00||
+|PCB manufacture. | 0.00||
+|PCB board assembly. | 0.00||
+|PCB testing. | 0.00||
+|Documentation of hardware. | 0.00||
+|Unit testing of software. | 0.00||
+|Integration testing of software. | 0.00||
+|Documentation of software. | 0.00||
+|Example software application. | 0.00||
+|Review. | 0.00||
+
+
 ## Manifest
