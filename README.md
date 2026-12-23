@@ -34,6 +34,7 @@ Currently, drawing of lines, rectangles, circles and text strings is supported.
 ## Milestones
 
 * Warning: not functional at this time.
+
 | Item             | Version   | Completed   |
 |:-----------------|----------:|------------:|
 |Component ordering| 0.00|:white_check_mark:|
