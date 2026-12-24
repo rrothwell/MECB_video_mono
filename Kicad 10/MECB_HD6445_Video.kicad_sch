@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "MECB HD6445CP4 640x480 White-Paper Monochrome Bitmap Video Card")
-		(date "2026-12-17")
-		(rev "1.5")
+		(date "2026-12-24")
+		(rev "2.0")
 		(company "MECB Retro Modular")
 	)
 	(lib_symbols
@@ -7778,7 +7778,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "MECB HD6445CP4 640x480 WHITE-BACKGROUND / BLACK-INK BITMAP VIDEO CARD (100x160mm) - REV 1.5\nI/O BASE: $C080-$C08F | PAGED VRAM WINDOW: $BC00-$BFFF (64 x 1KB PAGES, HARDWARE GATED BY VRAM_EN)\nPOLARITY: 0 = WHITE (0.7V RGB) | 1 = BLACK (0.0V RGB) | DE_RAW -> U12 ~1PRE FOR RETRACE BLACK CLAMP\nNOTE: Use File -> Import -> Netlist (MECB_HD6445_Video.net v1.5) in PCB Editor for complete 103-net pad sync."
+	(text "MECB HD6445CP4 640x480 WHITE-BACKGROUND / BLACK-INK BITMAP VIDEO CARD (100x160mm) - REV 2.0\nI/O BASE: $C080-$C08F | PAGED VRAM WINDOW: $BC00-$BFFF (64 x 1KB PAGES, HARDWARE GATED BY VRAM_EN)\nPOLARITY: 0 = WHITE (0.7V RGB) | 1 = BLACK (0.0V RGB) | DE_RAW -> U12 ~1PRE FOR RETRACE BLACK CLAMP\nNOTE: Use File -> Import -> Netlist (MECB_HD6445_Video.net v2.0) in PCB Editor for complete 103-net pad sync."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects
