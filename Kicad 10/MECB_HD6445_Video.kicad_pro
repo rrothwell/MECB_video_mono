@@ -601,6 +601,10 @@
       {
         "netclass": "Default",
         "pattern": "/~ECB_E"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "MUX_SEL"
       }
     ]
   },
