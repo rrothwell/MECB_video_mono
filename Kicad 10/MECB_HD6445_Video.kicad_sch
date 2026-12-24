@@ -22283,7 +22283,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4e84854e-95de-4387-ad9c-2693e19e4b3e")
-		(property "Reference" "U5"
+		(property "Reference" "U13"
 			(at 109.22 185.928 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22401,7 +22401,7 @@
 		(instances
 			(project "MECB_HD6445_Video"
 				(path "/9f8e7d6c-5b4a-4321-8765-000000000001"
-					(reference "U5")
+					(reference "U13")
 					(unit 1)
 				)
 			)
