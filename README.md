@@ -46,6 +46,7 @@ Currently, drawing of lines, rectangles, circles and text strings is supported.
 |Schematic drawn to validate the design & netlist. | 0.10|:white_check_mark:|
 |Updated logic equations compiled. | 0.11|:white_check_mark:|
 |Schematic of improved design & netlist using additional PLD to replace glue logic. | 0.00||
+|Timing diagrams. | 0.11||
 |Logic equations simulated. | 0.11||
 |PCB artwork. | 0.00||
 |PCB manufacture. | 0.00||
