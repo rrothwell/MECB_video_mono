@@ -1,0 +1,51 @@
+Name     MECB_HD6445_U13 ;
+PartNo   U13 ;
+Date     2026-12-24 ;
+Revision 1.0 ;
+Designer MECB Retro Modular ;
+Company  MECB Retro Modular ;
+Assembly MECB HD6445CP4 Video Card ;
+Location U13 ;
+Device   G16V8A ;
+
+/* *************** INPUT PINS ******************** */
+PIN 1  = !OE_BUS_PLD ;  /* From U3:19 - Raw card select (IO or VRAM)         */
+PIN 2  = !VRAM_SEL ;    /* From U3:18 - Raw $BC00-$BFFF decode               */
+PIN 3  = !IO_PAGE_WR ;  /* From U3:17 - Raw $C082-$C083 decode               */
+PIN 4  = MUX_SEL ;      /* From U3:22 - 0 = CRTC Fetch, 1 = CPU Access       */
+PIN 5  = ECB_E ;        /* From J1:c29 - MECB CPU E clock                    */
+PIN 6  = ECB_RW ;       /* From J1:c22 - 1 = Read, 0 = Write                 */
+PIN 7  = SPARE_IN7 ;    /* Tied to GND on PCB (reserved for future use)      */
+PIN 8  = SPARE_IN8 ;    /* Tied to GND on PCB (reserved for future use)      */
+PIN 9  = SPARE_IN9 ;    /* Tied to GND on PCB (reserved for future use)      */
+/* Pin 10 = GND */
+PIN 11 = SPARE_IN11 ;   /* Tied to GND on PCB (reserved for future use)      */
+
+/* *************** OUTPUT PINS ******************* */
+PIN 12 = !OE_BUS ;      /* To U4:19  (74HCT245 MECB bus transceiver enable)  */
+PIN 13 = !OE_U10 ;      /* To U10:19 (74HC245 local VRAM data isolator)      */
+PIN 14 = !OE_SRAM ;     /* To U2:24  (AS6C1008 SRAM output enable)           */
+PIN 15 = !WE_SRAM ;     /* To U2:29  (AS6C1008 SRAM write enable)            */
+PIN 16 = CLK_PAGE ;     /* To U5/U15:11 (74HC273 Page Reg rising-edge clock) */
+PIN 17 = SPARE_17 ;     /* Spare macrocell (leave NC)                        */
+PIN 18 = SPARE_18 ;     /* Spare macrocell (leave NC)                        */
+PIN 19 = SPARE_19 ;     /* Spare macrocell (leave NC)                        */
+/* Pin 20 = +5V */
+
+/* *************** COMBINATIONAL LOGIC *********** */
+/* Active-high intermediate term for CPU VRAM access during Phase B  */
+CPU_VRAM_CYC = VRAM_SEL & MUX_SEL & ECB_E ;
+
+/* Bus & SRAM control outputs (WinCUPL applies the ! pin inversions) */
+OE_BUS   = OE_BUS_PLD & ECB_E ;        /* Low during any IO/VRAM E=1 */
+OE_U10   = CPU_VRAM_CYC ;              /* Low during Phase B VRAM    */
+WE_SRAM  = CPU_VRAM_CYC & !ECB_RW ;    /* Low only on CPU VRAM write */
+OE_SRAM  = !WE_SRAM ;                  /* High only during writes    */
+
+/* Page register latch clock ($C082-$C083 write, E high)             */
+CLK_PAGE = IO_PAGE_WR & ECB_E & !ECB_RW ;
+
+/* Keep spare outputs in a known inactive state                      */
+SPARE_17 = 'b'0 ;
+SPARE_18 = 'b'0 ;
+SPARE_19 = 'b'0 ;
