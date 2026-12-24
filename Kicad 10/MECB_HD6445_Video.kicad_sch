@@ -2930,162 +2930,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:C_Small"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.254)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "C"
-				(at 0.254 1.778 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "C_Small"
-				(at 0.254 -2.032 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "capacitor cap"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "C_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "C_Small_0_1"
-				(polyline
-					(pts
-						(xy -1.524 0.508) (xy 1.524 0.508)
-					)
-					(stroke
-						(width 0.3048)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.524 -0.508) (xy 1.524 -0.508)
-					)
-					(stroke
-						(width 0.3048)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "C_Small_1_1"
-				(pin passive line
-					(at 0 2.54 270)
-					(length 2.032)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -2.54 90)
-					(length 2.032)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -4532,6 +4376,160 @@
 						(effects
 							(font
 								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "MECB_symbols:C_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C8"
+				(at 4.064 -4.318 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "100nF"
+				(at 1.524 -4.318 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor, small symbol"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "capacitor cap"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508) (xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.508) (xy 1.524 -0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
 							)
 						)
 					)
@@ -17827,7 +17825,7 @@
 		(uuid "ff610eb1-a937-468c-a4d1-372f23455f6c")
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 177.8 177.8 90)
 		(unit 1)
 		(body_style 1)
@@ -17857,7 +17855,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 177.8 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -17906,7 +17904,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 246.38 55.88 90)
 		(unit 1)
 		(body_style 1)
@@ -17936,7 +17934,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 246.38 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -18139,7 +18137,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 111.76 151.13 90)
 		(unit 1)
 		(body_style 1)
@@ -18160,7 +18158,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 119.126 150.368 90)
+			(at 116.078 149.606 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18169,7 +18167,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 111.76 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -21404,7 +21402,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 247.65 114.3 90)
 		(unit 1)
 		(body_style 1)
@@ -21425,7 +21423,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 256.794 115.062 90)
+			(at 251.968 112.776 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21434,7 +21432,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 247.65 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -21919,7 +21917,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_DIP:DIP-20_W7.62mm"
 			(at 172.72 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -22408,7 +22406,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 299.72 135.89 90)
 		(unit 1)
 		(body_style 1)
@@ -22438,7 +22436,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 299.72 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -22718,7 +22716,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 397.51 223.52 90)
 		(unit 1)
 		(body_style 1)
@@ -22748,7 +22746,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 397.51 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -23028,7 +23026,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 144.78 121.92 180)
 		(unit 1)
 		(body_style 1)
@@ -23049,7 +23047,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 149.86 126.238 0)
+			(at 143.256 117.602 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23058,7 +23056,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 144.78 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -23650,7 +23648,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 247.65 172.72 90)
 		(unit 1)
 		(body_style 1)
@@ -23671,7 +23669,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 256.794 173.228 90)
+			(at 251.968 171.196 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23680,7 +23678,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 247.65 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -24194,7 +24192,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 106.68 59.69 90)
 		(unit 1)
 		(body_style 1)
@@ -24225,7 +24223,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 106.68 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -24351,7 +24349,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 307.34 19.05 90)
 		(unit 1)
 		(body_style 1)
@@ -24381,7 +24379,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 307.34 19.05 0)
 			(hide yes)
 			(show_name no)
@@ -24584,7 +24582,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 364.49 54.61 90)
 		(unit 1)
 		(body_style 1)
@@ -24614,7 +24612,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 364.49 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -24833,7 +24831,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 111.76 196.85 90)
 		(unit 1)
 		(body_style 1)
@@ -24854,7 +24852,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 119.126 196.088 90)
+			(at 116.078 195.326 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24863,7 +24861,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 111.76 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -25068,7 +25066,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 298.45 55.88 90)
 		(unit 1)
 		(body_style 1)
@@ -25098,7 +25096,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 298.45 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -25667,7 +25665,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "MECB_symbols:C_Small")
 		(at 247.65 231.14 90)
 		(unit 1)
 		(body_style 1)
@@ -25688,7 +25686,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 256.794 231.902 90)
+			(at 251.968 229.616 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25697,7 +25695,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 247.65 231.14 0)
 			(hide yes)
 			(show_name no)
